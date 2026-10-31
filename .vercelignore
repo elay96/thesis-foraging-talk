@@ -1,0 +1,7 @@
+# the deck ships as one self-contained file; none of the build inputs need to be deployed
+assets/
+mocks/
+tools/
+bento.html
+shotsB/
+*.tar.gz

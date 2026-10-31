@@ -38,3 +38,21 @@ reported as clumpy minus diffuse, so the axis is labelled by group rather than b
 ## Design reference
 
 The bento layout comes from https://dribbble.com/shots/23784886-Bento-Style-Presentation
+
+## Putting it online (Vercel)
+
+The deck is one static file, so there is nothing to build on the server.
+
+```
+npm i -g vercel        # once
+vercel login           # once
+vercel --prod          # from the repo root
+```
+
+`vercel.json` rewrites `/` to `Grove_Bento.html`, so the root URL opens the deck, and
+`.vercelignore` keeps the build inputs out of the deployment, which makes each deploy about
+9 MB instead of 30. Connecting the GitHub repo in the Vercel dashboard instead gives you a
+deploy on every push, with no CLI.
+
+The deck embeds its own fonts, images and the two screen recordings, so it also works offline
+and from a USB stick. Nothing is fetched at runtime.

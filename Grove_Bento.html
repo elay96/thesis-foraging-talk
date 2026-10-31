@@ -36,8 +36,8 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 #stage{position:fixed;left:0;right:0;top:0;bottom:52px;overflow:hidden}
 #frame{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
   transform-origin:0 0;background:var(--page);box-shadow:0 40px 120px rgba(0,0,0,.6)}
-.sl{position:absolute;inset:0;opacity:0;visibility:hidden;background:var(--page);color:var(--ink)}
-.sl.on{opacity:1;visibility:visible}
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;background:var(--page);color:var(--ink);transition:opacity .3s ease,visibility 0s linear .3s}
+.sl.on{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
 
 .cell{position:absolute;background:var(--cell);border-radius:28px;overflow:hidden;padding:52px}
 .cell.center{display:flex;flex-direction:column;justify-content:center}
@@ -78,6 +78,7 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .cell.m .hl{font-size:56px}
 .cell.s .hl{font-size:48px}
 .cell.h .hl{font-size:62px}
+.cell.giant .hl{font-size:158px;line-height:1.0;letter-spacing:-.04em}
 .cell.xl .hl{max-width:1560px}
 .say{font-size:38px;font-weight:400;line-height:1.34;color:var(--say);margin-top:28px;max-width:1560px}
 .cell.m .say{font-size:32px;margin-top:22px}
@@ -306,7 +307,8 @@ function groveLayer(o){
 }
 
 function cell(o){
-  return '<div class="cell '+(o.size||'')+'" style="left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+
+  return '<div class="cell '+(o.size||'')+'"'+(o.attr?' '+o.attr:'')+
+    ' style="left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+
     'px;height:'+o.h+'px">'+
     (o.top||'')+
     (o.hl?'<div class="hl">'+o.hl+'</div>':'')+
@@ -776,7 +778,7 @@ const DECK=[
                   ['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
-      '<div class="nw">M.Sc. thesis &nbsp;·&nbsp; advisors Kinneret Teodorescu and Yoed Kenett</div></div>'+
+      '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
       '<div style="position:absolute;right:52px;bottom:52px">'+
       '<img class="logo" src="'+LOGO+'" alt="Technion"></div>'})},
 
@@ -967,12 +969,12 @@ const DECK=[
     hl:'The manipulation worked.<br>The transfer did not appear.'})},
 
 /* 16 */
-{act:'two readings', html:
+{act:'two readings', steps:1, html:
   cell({x:M,y:M,w:883,h:952,size:'col h',
     top:'<div class="badge">1</div>',
     hl:'It may only work where it was found',
     vis:transferMini(779), visx:'bot'})+
-  cell({x:M+883+G,y:M,w:883,h:952,size:'col h',
+  cell({x:M+883+G,y:M,w:883,h:952,size:'col h st',attr:'data-s="1"',
     top:'<div class="badge">2</div>',
     hl:'Priming may be the wrong instrument',
     body:'<div class="big">People differ in how they search <span class="mk">by far</span> '+
@@ -991,14 +993,13 @@ const DECK=[
 
 /* 26 */
 {act:'thank you', html:
-  cell({x:M,y:M,w:1792,h:952,size:'xl',
+  cell({x:M,y:M,w:1792,h:952,size:'xl giant',
     hl:'Thank you for listening',
     body:pillRow([['Spatial search','var(--c3)'],['Creativity','var(--c5)'],
                   ['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
-      '<div class="nw">M.Sc. thesis &nbsp;·&nbsp; advisors Kinneret Teodorescu and '+
-      'Yoed Kenett</div></div>'+
+      '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
       '<div style="position:absolute;right:52px;bottom:52px">'+
       '<img class="logo" src="'+LOGO+'" alt="Technion"></div>'})}
 ];
@@ -1064,6 +1065,12 @@ function render(replay){
   sj=0;
   void frame.offsetWidth;                 /* drop every running animation first */
   ss[si].classList.add('on');             /* then start this slide's from zero */
+  ss.forEach(function(sl,i){
+    sl.querySelectorAll('video').forEach(function(v){
+      if(i===si){ try{ v.currentTime=0; const q=v.play(); if(q) q.catch(function(){}); }catch(e){} }
+      else { try{ v.pause(); v.currentTime=0; }catch(e){} }
+    });
+  });
   document.getElementById('act').textContent=DECK[si].act;
   document.getElementById('num').textContent=(si+1)+' / '+ss.length;
 }
