@@ -666,6 +666,46 @@ function battery(w){
   return s+'</svg>';
 }
 
+/* slide 25 \u00b7 where the thesis stands: the two finished studies greyed out, the
+   one that is collecting now in green, and the three tasks it puts in front of
+   the same 100 people */
+function thesisArc(w){
+  const steps=[['Study 1','Spatial to creativity','no transfer found',true],
+               ['Study 2','Spatial to information','no transfer found',true],
+               ['Study 3','Is it the person at all?','collecting now',false]];
+  const bw=500, gap=(w-3*bw)/2;
+  let s='<svg viewBox="0 0 '+w+' 640">';
+  steps.forEach(function(st,i){
+    const x=i*(bw+gap), done=st[3];
+    const fill=done?'#EDF1F4':'var(--c7)', ink=done?'#9AA3AB':'#06281C',
+          sub=done?'#AEB6BD':'#0A3A28';
+    s+='<rect x="'+x+'" y="40" width="'+bw+'" height="210" rx="30" fill="'+fill+'"/>'+
+       '<text x="'+(x+40)+'" y="112" font-size="44" font-weight="600" fill="'+ink+'">'+st[0]+'</text>'+
+       '<text x="'+(x+40)+'" y="164" font-size="30" fill="'+ink+'">'+st[1]+'</text>'+
+       '<text x="'+(x+40)+'" y="216" font-size="27" fill="'+sub+'">'+st[2]+'</text>';
+    if(i<2){
+      s+='<path d="M '+(x+bw+18)+' 145 L '+(x+bw+gap-26)+' 145" stroke="#C3CBD3" stroke-width="5"/>'+
+         '<path d="M '+(x+bw+gap-26)+' 133 L '+(x+bw+gap-2)+' 145 L '+(x+bw+gap-26)+' 157 Z" '+
+         'fill="#C3CBD3"/>';
+    }
+  });
+  s+='<text x="0" y="330" font-size="30" fill="#111315">The first two asked whether a prime '+
+       'travels. The third asks whether the thing it was meant to move is stable at all.</text>'+
+     '<line x1="0" y1="404" x2="'+w+'" y2="404" stroke="#DDE1E6" stroke-width="3"/>'+
+     '<text x="0" y="472" font-size="29" font-weight="600" fill="#111315">What the same 100 '+
+       'people do in Study 3</text>';
+  const T=[['Creative Foraging Game','var(--c5)'],['Verbal Fluency Task','var(--c3)'],
+           ['Wikipedia Task','var(--c8)']];
+  const cw=(w-2*52)/3;
+  T.forEach(function(t,i){
+    const x=i*(cw+52);
+    s+='<rect x="'+x+'" y="512" width="'+cw+'" height="104" rx="24" fill="'+t[1]+'"/>'+
+       '<text x="'+(x+cw/2)+'" y="574" text-anchor="middle" font-size="31" font-weight="500" '+
+       'fill="#13171A">'+t[0]+'</text>';
+  });
+  return s+'</svg>';
+}
+
 /* the many kinds of search, all in the one palette */
 function searchKinds(w){
   const K=[['Spatial search','var(--c3)','foraging'],
@@ -976,9 +1016,7 @@ const DECK=[
 {act:'what is running now', html:
   cell({x:M,y:M,w:1792,h:884,
     hl:'Study 3: Ongoing',
-    say:'Is the balance between exploring and exploiting a property of the person? '+
-      'Three search tasks, the same participants, the same three measures asked of each.',
-    vis:battery(1688)})+
+    vis:thesisArc(1688)})+
   '<div class="pagefoot" style="top:986px">100 undergraduates at Indiana University '+
   '&nbsp;·&nbsp; with Peter Todd &nbsp;·&nbsp; one-sided, Benjamini-Hochberg at q = .05</div>'},
 
