@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study 1 Slide Mocks</title>
+<link rel="stylesheet" href="assets/fonts2/embed4.css">
+<style>
+:root{
+  --page:#FFFFFF; --cell:#F4F6F8; --ink:#111315; --mut:#6B737B; --say:#39414A;
+  --c1:#E8615C; --c2:#F6C38A; --c3:#7FD6CB; --c4:#2E96CF;
+  --c5:#F3DC45; --c6:#9A7FEA; --c7:#17B888; --c8:#A9CDF6;
+  --acc:#C8871E; --accink:#8A5A14;
+  --f:"Pop",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#EEF0F3;-webkit-text-size-adjust:100%}
+body{background:#EEF0F3;color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 24px 120px}
+.top{padding-bottom:26px;border-bottom:1px solid #DDE1E6;margin-bottom:38px}
+.top h1{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.top p{color:var(--mut);font-size:17px;line-height:1.62;max-width:72ch;margin-top:14px}
+.top p b{color:var(--ink);font-weight:500}
+
+h2.sec{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:52px 0 6px}
+h2.sec small{display:block;font-size:16px;font-weight:400;color:var(--mut);margin-top:6px;
+  letter-spacing:0}
+.mock{margin-bottom:44px}
+.mock .lab{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;margin-bottom:4px}
+.mock .lab b{font-size:12.5px;font-weight:600;letter-spacing:.08em;background:var(--ink);color:#fff;
+  padding:4px 10px;border-radius:4px}
+.mock .lab h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.mock .lab .rec{font-size:12.5px;font-weight:600;letter-spacing:.06em;background:var(--c7);
+  color:#06281C;padding:4px 10px;border-radius:4px}
+.mock .why{color:var(--mut);font-size:16.5px;line-height:1.6;max-width:74ch;margin:8px 0 18px}
+.mock .why b{color:var(--ink);font-weight:500}
+
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+  background:var(--page);box-shadow:0 2px 4px rgba(16,24,32,.06),0 16px 40px rgba(16,24,32,.12)}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;
+  background:var(--page)}
+.cell{position:absolute;background:var(--cell);border-radius:28px;overflow:hidden;padding:52px}
+.hl{font-size:86px;font-weight:600;letter-spacing:-.034em;line-height:1.06;color:var(--ink)}
+.sub{font-size:38px;font-weight:400;line-height:1.34;color:var(--say);margin-top:20px}
+.foot{position:absolute;left:52px;bottom:48px;font-size:27px;color:var(--mut)}
+.vis{margin-top:40px}
+.vis svg{width:100%;height:auto;display:block}
+.fg{display:block;height:470px;width:auto;max-width:100%;margin:0 auto;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <h1>Study 1, three ways each</h1>
+  <p>Nine frames, all at full slide size, all inside the deck's existing palette and type scale.
+     <b>Everything on the results frames is drawn from your own data</b>: the 212-participant
+     measures file from the 2026-05-25 run, read directly, not retyped. The method and
+     manipulation frames are drawn, not screenshotted.</p>
+  <p>My pick in each set is marked.</p>
+</div>
+
+<h2 class="sec">Slide 13 · Study 1: Method
+  <small>The problem now: a 400-pixel screenshot of a task flow, and a column of three numbers,
+  with half the card empty.</small></h2>
+<div class="mock" id="m1"></div>
+<div class="mock" id="m2"></div>
+<div class="mock" id="m3"></div>
+
+<h2 class="sec">Slide 14 · Study 1: Manipulation Check
+  <small>The problem now: four large numbers in a row with their meaning in small grey print
+  underneath, and no sense of direction or of scale.</small></h2>
+<div class="mock" id="c1"></div>
+<div class="mock" id="c2"></div>
+<div class="mock" id="c3"></div>
+
+<h2 class="sec">Slide 15 · Study 1: Results
+  <small>The problem now: four dots on a scale. It states the nulls but shows neither the
+  participants nor the precision, which is the whole argument.</small></h2>
+<div class="mock" id="r1"></div>
+<div class="mock" id="r2"></div>
+<div class="mock" id="r3"></div>
+
+</div>
+
+<script>
+const D = __PLOT__;
+const W=1688;
+
+function frame(target, tag, title, why, rec, inner){
+  document.getElementById(target).innerHTML =
+    '<div class="lab"><b>'+tag+'</b><h3>'+title+'</h3>'+
+      (rec?'<span class="rec">MY PICK</span>':'')+'</div>'+
+    '<p class="why">'+why+'</p>'+
+    '<div class="stage"><div class="slide">'+inner+'</div></div>';
+}
+const cell = (h, inner) =>
+  '<div class="cell" style="left:64px;top:64px;width:1792px;height:'+h+'px">'+inner+'</div>';
+
+/* ============================ SLIDE 13 ============================ */
+
+/* M1 · the session, drawn as a timeline */
+function m1(){
+  const segs=[['Setup',240,'var(--c8)'],
+               ['Spatial foraging &nbsp;·&nbsp; five rounds',620,'var(--c3)'],
+               ['Creative Foraging Game',620,'var(--c5)']];
+  const tot=segs.reduce((s,x)=>s+x[1],0), gap=10;
+  let x=0, bars='';
+  segs.forEach(function(s){
+    const w=(W-gap*(segs.length-1))*s[1]/tot;
+    bars+='<rect x="'+x.toFixed(0)+'" y="0" rx="20" width="'+w.toFixed(0)+'" height="130" fill="'+s[2]+'"/>'+
+      '<text x="'+(x+28).toFixed(0)+'" y="80" font-size="33" font-weight="500" fill="#13171A">'+s[0]+'</text>';
+    x+=w+gap;
+  });
+  /* the five rounds, ticked inside their own stretch */
+  const r0=(W-gap*2)*240/tot + gap, rw=(W-gap*2)*620/tot;
+  let ticks='';
+  for(let i=1;i<5;i++) ticks+='<line x1="'+(r0+rw*i/5).toFixed(0)+'" y1="18" x2="'+
+    (r0+rw*i/5).toFixed(0)+'" y2="112" stroke="#13171A" stroke-opacity="0.22" stroke-width="3"/>';
+  const split='<g transform="translate(0,214)">'+
+    '<rect x="0" y="0" rx="18" width="'+(W*104/212-6).toFixed(0)+'" height="88" fill="var(--c3)"/>'+
+    '<rect x="'+(W*104/212+6).toFixed(0)+'" y="0" rx="18" width="'+(W*108/212-6).toFixed(0)+
+      '" height="88" fill="var(--c2)"/>'+
+    '<text x="28" y="58" font-size="33" font-weight="600" fill="#13171A">104 clumpy</text>'+
+    '<text x="'+(W-28)+'" y="58" text-anchor="end" font-size="33" font-weight="600" '+
+      'fill="#13171A">108 diffuse</text></g>';
+  return cell(952,
+    '<div class="hl">Study 1: Method</div>'+
+    '<div class="sub">Twelve minutes of spatial foraging, then twelve minutes of shapes.</div>'+
+    '<div class="vis"><svg viewBox="0 0 '+W+' 330">'+bars+ticks+split+'</svg></div>'+
+    '<div class="foot">212 participants on Prolific &nbsp;·&nbsp; the ticks are the five '+
+    'scored rounds &nbsp;·&nbsp; assigned at random to one of the two worlds</div>');
+}
+
+/* M2 · the assignment, drawn as a flow */
+function m2(){
+  function arena(x,y,s,kind){
+    let g='<rect x="'+x+'" y="'+y+'" rx="22" width="'+s+'" height="'+s+'" fill="#0E1113"/>';
+    let seed = kind==='clumpy'?7:23;
+    const R=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+    const pts=[];
+    if(kind==='clumpy'){
+      [[.3,.3],[.72,.68]].forEach(function(c){
+        for(let i=0;i<14;i++){
+          const a=R()*Math.PI*2, r=Math.sqrt(R())*s*0.13;
+          pts.push([x+c[0]*s+Math.cos(a)*r, y+c[1]*s+Math.sin(a)*r]);
+        }});
+    } else {
+      for(let i=0;i<28;i++) pts.push([x+s*(0.08+0.84*R()), y+s*(0.08+0.84*R())]);
+    }
+    g+=pts.map(p=>'<circle cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+
+      '" r="7" fill="#C9E86B"/>').join('');
+    return g;
+  }
+  function pill(x,y,w,h,t,c){
+    return '<rect x="'+x+'" y="'+y+'" rx="'+(h/2)+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'+
+      '<text x="'+(x+w/2)+'" y="'+(y+h/2+13)+'" text-anchor="middle" font-size="34" '+
+      'font-weight="500" fill="#13171A">'+t+'</text>';
+  }
+  const S=300;
+  const g =
+    pill(0,210,330,96,'212 participants','var(--c8)')+
+    '<path d="M 340 240 L 470 150" stroke="#39414A" stroke-width="5" fill="none"/>'+
+    '<path d="M 340 276 L 470 366" stroke="#39414A" stroke-width="5" fill="none"/>'+
+    '<text x="402" y="172" font-size="28" fill="var(--mut)">104</text>'+
+    '<text x="402" y="392" font-size="28" fill="var(--mut)">108</text>'+
+    arena(480,10,S,'clumpy')+arena(480,400,S,'diffuse')+
+    '<text x="800" y="90" font-size="34" font-weight="600">Clumpy world</text>'+
+    '<text x="800" y="480" font-size="34" font-weight="600">Diffuse world</text>'+
+    '<path d="M 1060 160 C 1150 160 1150 355 1180 355" stroke="#39414A" stroke-width="5" fill="none"/>'+
+    '<path d="M 1060 550 C 1150 550 1150 355 1180 355" stroke="#39414A" stroke-width="5" fill="none"/>'+
+    '<path d="M 1180 342 L 1208 355 L 1180 368 Z" fill="#39414A"/>'+
+    pill(1218,307,470,96,'Creative Foraging Game','var(--c5)');
+  return cell(952,
+    '<div class="hl">Study 1: Method</div>'+
+    '<div class="vis"><svg viewBox="0 0 '+W+' 710">'+g+'</svg></div>');
+}
+
+/* M3 · the real screen, big and annotated */
+function m3(){
+  return cell(952,
+    '<div class="hl">Study 1: Method</div>'+
+    '<div class="sub">Five rounds in one of the two worlds, then the shape task.</div>'+
+    '<div class="vis" style="position:relative">'+
+      '<img class="fg" src="__SFGFLOW__" alt="Task flow">'+
+      '<div style="position:absolute;left:0;right:0;bottom:-74px;display:flex;'+
+        'justify-content:space-between;font-size:26px;color:var(--mut)">'+
+        '<span>instructions</span><span>a practice round</span>'+
+        '<span>five scored rounds</span><span>straight into the shapes</span></div>'+
+    '</div>'+
+    '<div class="foot">212 participants &nbsp;·&nbsp; 104 clumpy, 108 diffuse</div>');
+}
+
+/* ============================ SLIDE 14 ============================ */
+const MC=[['Share of time exploiting','53.5%','14.7%',0.535,0.147,1,'+2.30'],
+          ['Length of an exploit bout','22.8s','10.4s',22.8,10.4,30,'+1.53'],
+          ['Length of an explore bout','17.6s','43.0s',17.6,43.0,50,'−2.16'],
+          ['Resources collected','477','124',477,124,520,'+3.44']];
+
+/* C1 · dumbbells on their own axes */
+function c1(){
+  const L=620, R=W-250, step=128;
+  let s='<svg viewBox="0 0 '+W+' '+(MC.length*step+40)+'">';
+  MC.forEach(function(m,i){
+    const y=i*step+58;
+    const xa=L+(R-L)*m[3]/m[5], xb=L+(R-L)*m[4]/m[5];
+    s+='<text x="0" y="'+(y+11)+'" font-size="34" fill="#111315">'+m[0]+'</text>'+
+       '<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#DDE2E7" stroke-width="3"/>'+
+       '<line x1="'+Math.min(xa,xb).toFixed(0)+'" y1="'+y+'" x2="'+Math.max(xa,xb).toFixed(0)+
+         '" y2="'+y+'" stroke="#39414A" stroke-width="7"/>'+
+       '<circle cx="'+xb.toFixed(0)+'" cy="'+y+'" r="17" fill="var(--c2)" stroke="#39414A" stroke-width="3"/>'+
+       '<circle cx="'+xa.toFixed(0)+'" cy="'+y+'" r="17" fill="var(--c3)" stroke="#39414A" stroke-width="3"/>'+
+       '<text x="'+W+'" y="'+(y+11)+'" text-anchor="end" font-size="32" font-weight="600" '+
+         'fill="#111315">d = '+m[6]+'</text>';
+  });
+  return cell(952,
+    '<div class="hl">Study 1: Manipulation Check</div>'+
+    '<div class="sub">Measured inside the spatial task itself.</div>'+
+    '<div class="vis">'+s+'</svg></div>'+
+    '<div class="foot"><span style="color:var(--c3)">●</span> clumpy &nbsp;&nbsp;'+
+      '<span style="color:var(--c2)">●</span> diffuse</div>');
+}
+
+/* C2 · one picture: how the session was spent */
+function c2(){
+  const bw=700, bh=150, gap=104;
+  function bar(y,label,ex,note){
+    const wE=bw*ex, wX=bw*(1-ex);
+    return '<text x="0" y="'+(y-22)+'" font-size="34" font-weight="600" fill="#111315">'+label+'</text>'+
+      '<rect x="0" y="'+y+'" width="'+wE.toFixed(0)+'" height="'+bh+'" fill="var(--c7)" rx="0"/>'+
+      '<rect x="'+wE.toFixed(0)+'" y="'+y+'" width="'+wX.toFixed(0)+'" height="'+bh+'" fill="#DFE5EA"/>'+
+      '<text x="24" y="'+(y+bh/2+14)+'" font-size="40" font-weight="600" fill="#06281C">'+
+        (ex*100).toFixed(1)+'%</text>'+
+      '<text x="0" y="'+(y+bh+40)+'" font-size="28" fill="var(--mut)">'+note+'</text>';
+  }
+  const bars = bar(70,'Clumpy',0.535,'of the session spent working one patch')+
+               bar(70+bh+gap+44,'Diffuse',0.147,'of the session spent working one patch');
+  const right =
+    '<g transform="translate(900,40)">'+
+      '<text x="0" y="0" font-size="30" font-weight="600" fill="#111315">Bout length, seconds</text>'+
+      ['Exploit','Explore'].map(function(k,i){
+        const vals = i===0 ? [22.8,10.4] : [17.6,43.0], mx=50, y=i*170+52;
+        return '<text x="0" y="'+(y+6)+'" font-size="28" fill="var(--mut)">'+k+'</text>'+
+          ['var(--c3)','var(--c2)'].map(function(c,j){
+            const w=520*vals[j]/mx, yy=y+26+j*46;
+            return '<rect x="0" y="'+yy+'" width="'+w.toFixed(0)+'" height="34" rx="8" fill="'+c+'"/>'+
+              '<text x="'+(w+16).toFixed(0)+'" y="'+(yy+26)+'" font-size="27" '+
+              'fill="#111315">'+vals[j].toFixed(1)+'</text>';
+          }).join('');
+      }).join('')+'</g>';
+  return cell(952,
+    '<div class="hl">Study 1: Manipulation Check</div>'+
+    '<div class="sub">The two worlds produced two different sessions.</div>'+
+    '<div class="vis"><svg viewBox="0 0 '+W+' 560">'+bars+right+'</svg></div>'+
+    '<div class="foot">Share of time exploiting: d = 2.30 &nbsp;·&nbsp; resources collected '+
+      '477 against 124, d = 3.44</div>');
+}
+
+/* C3 · four gauges */
+function c3(){
+  const cols=2, cw=(W-80)/cols, ch=300;
+  let s='<svg viewBox="0 0 '+W+' '+(2*ch+40)+'">';
+  MC.forEach(function(m,i){
+    const x=(i%cols)*(cw+80), y=((i/cols)|0)*ch;
+    const t=cw-120, xa=t*m[3]/m[5], xb=t*m[4]/m[5];
+    s+='<text x="'+x+'" y="'+(y+40)+'" font-size="32" fill="var(--mut)">'+m[0]+'</text>'+
+       '<text x="'+x+'" y="'+(y+126)+'" font-size="76" font-weight="600" fill="#111315" '+
+         'font-variant-numeric="tabular-nums">d = '+m[6]+'</text>'+
+       '<line x1="'+x+'" y1="'+(y+176)+'" x2="'+(x+t)+'" y2="'+(y+176)+
+         '" stroke="#DDE2E7" stroke-width="6" stroke-linecap="round"/>'+
+       '<circle cx="'+(x+xb).toFixed(0)+'" cy="'+(y+176)+'" r="15" fill="var(--c2)"/>'+
+       '<circle cx="'+(x+xa).toFixed(0)+'" cy="'+(y+176)+'" r="15" fill="var(--c3)"/>'+
+       '<text x="'+x+'" y="'+(y+222)+'" font-size="27" fill="var(--mut)">'+
+         m[1]+' against '+m[2]+'</text>';
+  });
+  return cell(952,
+    '<div class="hl">Study 1: Manipulation Check</div>'+
+    '<div class="vis">'+s+'</svg></div>');
+}
+
+/* ============================ SLIDE 15 ============================ */
+
+/* R1 · the participants themselves */
+function r1(){
+  const PW=(W-3*44)/4, H=430;
+  let s='<svg viewBox="0 0 '+W+' '+(H+96)+'">';
+  D.forEach(function(m,i){
+    const ox=i*(PW+44);
+    const X=v=>ox+26+(PW-52)*(v-m.lo)/(m.hi-m.lo);
+    s+='<text x="'+ox+'" y="26" font-size="30" font-weight="600" fill="#111315">'+m.label+'</text>';
+    [0,1].forEach(function(k){
+      const y0=70+k*180, col=k?'var(--c2)':'var(--c3)';
+      let seed=17+i*7+k;
+      const R=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+      s+=m.dots[k].map(function(v){
+        return '<circle cx="'+X(v).toFixed(1)+'" cy="'+(y0+40+R()*74).toFixed(1)+
+          '" r="6" fill="'+col+'" fill-opacity="0.85"/>';
+      }).join('');
+      s+='<line x1="'+X(m.q[k][0]).toFixed(1)+'" y1="'+(y0+20)+'" x2="'+X(m.q[k][1]).toFixed(1)+
+         '" y2="'+(y0+20)+'" stroke="#39414A" stroke-width="7" stroke-linecap="round"/>'+
+         '<circle cx="'+X(m.med[k]).toFixed(1)+'" cy="'+(y0+20)+'" r="11" fill="#111315"/>'+
+         '<text x="'+ox+'" y="'+(y0+8)+'" font-size="24" fill="var(--mut)">'+
+         (k?'diffuse':'clumpy')+'</text>';
+    });
+    s+='<text x="'+ox+'" y="'+(H+58)+'" font-size="28" font-weight="600" fill="#111315">d = '+
+       (m.d>0?'+':'−')+Math.abs(m.d).toFixed(2)+'</text>';
+  });
+  return cell(952,
+    '<div class="hl">Study 1: Results</div>'+
+    '<div class="sub">Every participant, in both worlds, on all four measures.</div>'+
+    '<div class="vis">'+s+'</svg></div>'+
+    '<div class="foot">212 participants &nbsp;·&nbsp; bar is the interquartile range, '+
+      'dot is the median</div>');
+}
+
+/* R2 · the two distributions, laid over each other */
+function r2(){
+  const PW=(W-3*44)/4, H=430;
+  let s='<svg viewBox="0 0 '+W+' '+(H+80)+'">';
+  D.forEach(function(m,i){
+    const ox=i*(PW+44), bw=PW-40;
+    const path=(k)=>m.kde[k].map(function(y,j){
+      return (j?'L ':'M ')+(ox+20+bw*j/120).toFixed(1)+' '+(H-40-y*300).toFixed(1);
+    }).join(' ');
+    s+='<text x="'+ox+'" y="26" font-size="30" font-weight="600" fill="#111315">'+m.label+'</text>'+
+       '<line x1="'+(ox+20)+'" y1="'+(H-40)+'" x2="'+(ox+20+bw)+'" y2="'+(H-40)+
+         '" stroke="#C9CFD6" stroke-width="3"/>'+
+       '<path d="'+path(1)+' L '+(ox+20+bw)+' '+(H-40)+' L '+(ox+20)+' '+(H-40)+
+         ' Z" fill="var(--c2)" fill-opacity="0.55"/>'+
+       '<path d="'+path(0)+' L '+(ox+20+bw)+' '+(H-40)+' L '+(ox+20)+' '+(H-40)+
+         ' Z" fill="var(--c3)" fill-opacity="0.55"/>'+
+       '<text x="'+ox+'" y="'+(H+32)+'" font-size="28" font-weight="600" fill="#111315">d = '+
+         (m.d>0?'+':'−')+Math.abs(m.d).toFixed(2)+'</text>';
+  });
+  return cell(952,
+    '<div class="hl">Study 1: Results</div>'+
+    '<div class="sub">Two worlds, four measures, one shape each time.</div>'+
+    '<div class="vis">'+s+'</svg></div>'+
+    '<div class="foot"><span style="color:var(--c3)">●</span> clumpy &nbsp;&nbsp;'+
+      '<span style="color:var(--c2)">●</span> diffuse</div>');
+}
+
+/* R3 · the effect sizes with their intervals */
+function r3(){
+  const L=470, R=W-250, CX=(L+R)/2, SP=(R-L)/2/0.70, X=d=>CX+d*SP;
+  const top=92, step=118;
+  let s='<svg viewBox="0 0 '+W+' '+(top+step*D.length+110)+'">';
+  [-0.6,-0.3,0,0.3,0.6].forEach(function(t){
+    s+='<text class="tick" x="'+X(t).toFixed(0)+'" y="40" text-anchor="middle" font-size="25" '+
+       'fill="var(--mut)">'+(t>0?'+':'')+t.toFixed(1)+'</text>';
+  });
+  const yb=top+step*D.length;
+  s+='<rect x="'+X(-0.38).toFixed(0)+'" y="'+(top-30)+'" width="'+(X(0.38)-X(-0.38)).toFixed(0)+
+     '" height="'+(yb-top+30)+'" fill="var(--accink)" opacity="0.07"/>'+
+     '<line x1="'+X(0)+'" y1="'+(top-30)+'" x2="'+X(0)+'" y2="'+yb+'" stroke="#8E979F" stroke-width="2"/>';
+  D.forEach(function(m,i){
+    const y=top+step*i+24;
+    s+='<text x="0" y="'+(y+11)+'" font-size="34" fill="#111315">'+m.label+'</text>'+
+       '<line x1="'+X(m.ci[0]).toFixed(0)+'" y1="'+y+'" x2="'+X(m.ci[1]).toFixed(0)+'" y2="'+y+
+         '" stroke="#111315" stroke-width="5" stroke-linecap="round"/>'+
+       '<line x1="'+X(m.ci[0]).toFixed(0)+'" y1="'+(y-16)+'" x2="'+X(m.ci[0]).toFixed(0)+
+         '" y2="'+(y+16)+'" stroke="#111315" stroke-width="5"/>'+
+       '<line x1="'+X(m.ci[1]).toFixed(0)+'" y1="'+(y-16)+'" x2="'+X(m.ci[1]).toFixed(0)+
+         '" y2="'+(y+16)+'" stroke="#111315" stroke-width="5"/>'+
+       '<circle cx="'+X(m.d).toFixed(0)+'" cy="'+y+'" r="13" fill="#111315"/>'+
+       '<text x="'+W+'" y="'+(y+11)+'" text-anchor="end" font-size="31" font-weight="500" '+
+         'fill="#4A525A" font-variant-numeric="tabular-nums">'+
+         (m.d>0?'+':'−')+Math.abs(m.d).toFixed(2)+
+         ' &#91;'+m.ci[0].toFixed(2)+', '+(m.ci[1]>0?'+':'')+m.ci[1].toFixed(2)+'&#93;</text>';
+  });
+  s+='<text x="'+L+'" y="'+(yb+66)+'" font-size="27" font-weight="500" fill="var(--accink)">'+
+     'shaded: effects this sample could not have detected &nbsp;·&nbsp; whiskers are 95% intervals</text>';
+  return cell(952,
+    '<div class="hl">Study 1: Results</div>'+
+    '<div class="sub">Four pre-registered measures. Every interval contains zero, and none of '+
+      'them reaches a medium effect.</div>'+
+    '<div class="vis">'+s+'</svg></div>');
+}
+
+frame('m1','M1','The session, drawn as a timeline',
+  'The screenshot goes. The session becomes <b>one band across the slide</b>, with the five '+
+  'scored rounds ticked inside their own stretch and the two tasks sized by how long they '+
+  'actually take. The assignment sits under it as a single split bar, so 104 and 108 are '+
+  'read as a proportion instead of as two numbers in a corner.', true, m1());
+frame('m2','M2','The assignment, drawn as a flow',
+  'The structure of the design, as a picture: 212 splits into two arenas, the arenas differ in '+
+  'one thing only, and both converge on the same second task. <b>The two miniature arenas are '+
+  'generated, not drawn by hand</b>, from the same clumpy and diffuse logic as the forest slides, '+
+  'so the slide repeats a shape the audience has already learned.', false, m2());
+frame('m3','M3','The real screen, big and labelled',
+  'Keep the screenshot but give it the whole card and put plain words under each panel. '+
+  'Cheapest of the three and the most literal. Its weakness is that the screenshot is a '+
+  'low-resolution composite, and at this size that starts to show.', false, m3());
+
+frame('c1','C1','Dumbbells, one axis per measure',
+  'Each measure gets a track, with clumpy and diffuse as two dots and the gap between them drawn '+
+  'as a heavy bar. <b>Direction becomes visible</b>: three measures move one way, the explore '+
+  'bout moves the other, which is exactly what the manipulation was meant to do and is invisible '+
+  'in the current four numbers.', false, c1());
+frame('c2','C2','One picture, one claim',
+  'The manipulation check has one headline: in a clumpy world people spent more than half the '+
+  'session working a single patch, in a diffuse world one seventh. <b>Two stacked bars say that '+
+  'outright</b>, and the bout lengths sit beside them as supporting detail rather than as peers.',
+  true, c2());
+frame('c3','C3','Four gauges',
+  'The closest to what you have now: the effect size stays the large figure, but each one gets a '+
+  'small track underneath showing where the two conditions actually sat. Safe, and it fills the '+
+  'card, but it keeps the problem that four co-equal numbers have no hierarchy.', false, c3());
+
+frame('r1','R1','Every participant, shown',
+  'Four panels, and in each one <b>all 212 participants as dots</b>, clumpy above and diffuse '+
+  'below, with the interquartile bar and the median. The nulls stop being an assertion: the '+
+  'audience sees two clouds sitting on top of each other. Long tails are clipped at the 97th '+
+  'percentile for display, which I would state on the slide.', false, r1());
+frame('r2','R2','The two distributions, overlaid',
+  'The same data as a density per condition, drawn over each other. <b>Four pictures of almost '+
+  'the same shape twice</b>. It is the most immediate of the three and the least precise: it '+
+  'shows the overlap but says nothing about how large an effect you could have caught.',
+  false, r2());
+frame('r3','R3','Effect sizes with their intervals',
+  'What you have now, finished. Each effect size carries its <b>95% confidence interval</b>, '+
+  'computed from your data, and the band of effects the sample could not have detected is '+
+  'shaded rather than marked with two dashed lines. This is the version that answers the '+
+  'question a committee will actually ask, which is not "is it zero" but "how small could you '+
+  'have seen". Every interval contains zero and none reaches 0.45.', true, r3());
+
+function fit(){
+  document.querySelectorAll('.stage').forEach(function(st){
+    const k=st.clientWidth/1920, s=st.querySelector('.slide');
+    if(s) s.style.transform='scale('+k+')';
+  });
+}
+addEventListener('resize',fit); addEventListener('load',fit); fit();
+</script>
+</body>
+</html>

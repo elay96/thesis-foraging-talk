@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spotlight Mocks</title>
+<link rel="stylesheet" href="assets/fonts2/embed4.css">
+<style>
+:root{
+  --page:#FFFFFF; --cell:#F4F6F8; --ink:#111315; --mut:#6B737B; --say:#39414A;
+  --c3:#7FD6CB; --c5:#F3DC45; --c8:#A9CDF6;
+  --f:"Pop",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#EEF0F3;-webkit-text-size-adjust:100%}
+body{background:#EEF0F3;color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px 120px}
+.top{padding-bottom:28px;border-bottom:1px solid #DDE1E6;margin-bottom:40px}
+.top h1{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.top p{color:var(--mut);font-size:17px;line-height:1.6;max-width:70ch;margin-top:14px}
+
+.mock{margin-bottom:56px}
+.mock .lab{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.mock .lab b{font-size:13px;font-weight:600;letter-spacing:.08em;background:var(--ink);color:#fff;
+  padding:4px 11px;border-radius:4px}
+.mock .lab h2{font-size:25px;font-weight:600;letter-spacing:-.02em}
+.mock .why{color:var(--mut);font-size:16.5px;line-height:1.62;max-width:72ch;margin:8px 0 20px}
+.mock .why b{color:var(--ink);font-weight:500}
+
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+  background:var(--page);box-shadow:0 2px 4px rgba(16,24,32,.06),0 18px 44px rgba(16,24,32,.12)}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;
+  background:var(--page)}
+.cell{position:absolute;left:64px;top:64px;width:1792px;height:952px;background:var(--cell);
+  border-radius:28px;overflow:hidden;padding:52px}
+.hl{font-size:86px;font-weight:600;letter-spacing:-.034em;line-height:1.06;color:var(--ink)}
+.dgm{position:absolute;left:52px;top:208px;width:1688px}
+.dgm svg{width:100%;height:auto;display:block}
+.foot{position:absolute;left:52px;bottom:52px;z-index:4}
+.foot b{display:block;font-size:52px;font-weight:600;letter-spacing:-.02em}
+.foot span{display:block;font-size:32px;color:var(--say);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <h1>Three ways to single out one branch</h1>
+  <p>Same slide, same palette, same corner radius, same type scale. The only thing that changes is
+     the mechanism used to say "this one already has evidence behind it". Each frame below is the
+     full 1920 by 1080 slide, scaled to fit.</p>
+</div>
+
+<div class="mock">
+  <div class="lab"><b>A</b><h2>Weight, not darkness</h2></div>
+  <p class="why">Nothing is dimmed. The two branches are told apart by <b>line weight and
+     saturation</b>: the untested branch becomes a thin dashed hairline with a muted box, the tested
+     one a solid heavy arrow with a filled check. The evidence rides in a small white panel docked
+     under the box it belongs to, so the numbers never float free of their claim.
+     This is the most projector-safe of the three: no veil to wash out, and it survives a weak lamp
+     or a bright room.</p>
+  <div class="stage" id="sA"></div>
+</div>
+
+<div class="mock">
+  <div class="lab"><b>B</b><h2>A feathered pool of light</h2></div>
+  <p class="why">What you asked for, done properly. The veil is <b>an ellipse with a long feather,
+     not a rectangle</b>, and it is tinted to the card's own colour rather than black, so the rest of
+     the diagram reads as out of focus instead of switched off. No hard edge appears anywhere, and
+     the headline stays legible because the falloff never reaches full strength at the top.</p>
+  <div class="stage" id="sB"></div>
+</div>
+
+<div class="mock">
+  <div class="lab"><b>C</b><h2>Elevation</h2></div>
+  <p class="why">Depth instead of brightness. The untested branch is <b>desaturated to grey and set
+     flat</b> on the card; the tested one is lifted off it with a shadow tinted to the background hue
+     and a slight scale. The audience reads "one of these is solid" from the fact that it is nearer,
+     which needs no explanation and no legend. Riskiest of the three on a low-contrast projector,
+     because shadows are the first thing a bad lamp eats.</p>
+  <div class="stage" id="sC"></div>
+</div>
+
+</div>
+
+<script>
+const W=1688, H=470, bx=40, bw=470, bh=124, rx=W-bw-40;
+const yS=(H-bh)/2, yC=26, yI=H-bh-26;
+const cA=[bx+bw+12, yS+bh/2-16, rx, yC+bh/2];
+const iA=[bx+bw+12, yS+bh/2+16, rx, yI+bh/2];
+const mid=(a)=>[(a[0]+a[2])/2-3.25, (a[1]+a[3])/2];
+
+function box(x,y,t,fill,txt,extra){
+  return '<rect x="'+x+'" y="'+y+'" rx="54" width="'+bw+'" height="'+bh+'" fill="'+fill+'"'+
+    (extra||'')+'/>'+
+    '<text x="'+(x+bw/2)+'" y="'+(y+bh/2+16)+'" text-anchor="middle" font-size="42" '+
+    'font-weight="500" fill="'+txt+'">'+t+'</text>';
+}
+function arrow(a,stroke,width,dash){
+  const [x1,y1,x2,y2]=a;
+  return '<path d="M '+x1+' '+y1+' C '+((x1+x2)/2)+' '+y1+' '+((x1+x2)/2)+' '+y2+' '+(x2-26)+
+    ' '+y2+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round"'+
+    (dash?' stroke-dasharray="'+dash+'"':'')+'/>'+
+    '<path d="M '+(x2-26)+' '+(y2-13)+' L '+x2+' '+y2+' L '+(x2-26)+' '+(y2+13)+' Z" fill="'+stroke+'"/>';
+}
+function chip(m,glyph,disc,glyphFill,ring){
+  return '<circle cx="'+m[0].toFixed(0)+'" cy="'+m[1].toFixed(0)+'" r="46" fill="'+disc+'"'+
+    (ring?' stroke="'+ring+'" stroke-width="3"':'')+'/>'+
+    '<text x="'+m[0].toFixed(0)+'" y="'+(m[1]+24).toFixed(0)+'" text-anchor="middle" '+
+    'font-size="62" font-weight="600" fill="'+glyphFill+'">'+glyph+'</text>';
+}
+/* the evidence, docked under the box it belongs to */
+function panel(x,y,w){
+  return '<g><rect x="'+x+'" y="'+y+'" rx="22" width="'+w+'" height="96" fill="#FFFFFF" '+
+    'stroke="#DCE2E8" stroke-width="2"/>'+
+    '<text x="'+(x+32)+'" y="'+(y+42)+'" font-size="27" font-weight="600" fill="#111315">'+
+      'Shown twice</text>'+
+    '<text x="'+(x+32)+'" y="'+(y+76)+'" font-size="25" fill="#6B737B">'+
+      '41 in 2008 &nbsp;&#183;&nbsp; 67 in 2010</text></g>';
+}
+
+/* ---------------- A ---------------- */
+function mockA(){
+  const g =
+    box(bx,yS,'Spatial search','var(--c3)','#13171A')+
+    box(rx,yC,'Creativity','#E7E3C4','#6B737B')+
+    box(rx,yI,'Information search','var(--c8)','#13171A')+
+    arrow(cA,'#AEB6BD',4,'2 16')+
+    arrow(iA,'#111315',8)+
+    chip(mid(cA),'?','#EDEFF2','#8A939B','#DDE2E7')+
+    chip(mid(iA),'&#10003;','#2E96CF','#FFFFFF')+
+    panel(rx, yI+bh+22, bw);
+  return frame('One of the two already has evidence',
+    '<svg viewBox="0 0 '+W+' '+(H+140)+'">'+g+'</svg>', '');
+}
+
+/* ---------------- B ---------------- */
+function mockB(){
+  const cx = 1120, cy = yI+bh/2 - 14;
+  const base =
+    box(bx,yS,'Spatial search','var(--c3)','#13171A')+
+    box(rx,yC,'Creativity','var(--c5)','#13171A')+
+    box(rx,yI,'Information search','var(--c8)','#13171A')+
+    arrow(cA,'#39414A',5)+
+    arrow(iA,'#39414A',5)+
+    chip(mid(cA),'?','var(--cell)','#39414A')+
+    chip(mid(iA),'&#10003;','#8FC2F0','#0B0D0F');
+  /* a flat veil over the whole diagram, so no falloff edge can cut through a box,
+     then a feathered pool of light, then the lit branch drawn again on top */
+  const VH = H+90;
+  const veil = '<rect x="0" y="0" width="'+W+'" height="'+VH+
+    '" fill="var(--cell)" opacity="0.86"/>';
+  const glow =
+    '<defs><radialGradient id="pool" r="0.5" cx="0.5" cy="0.5">'+
+      '<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>'+
+      '<stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0.60"/>'+
+      '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>'+
+      '</radialGradient></defs>'+
+    '<ellipse cx="'+cx+'" cy="'+cy+'" rx="540" ry="182" fill="url(#pool)"/>';
+  const lit =
+    arrow(iA,'#39414A',5)+
+    box(rx,yI,'Information search','var(--c8)','#13171A')+
+    chip(mid(iA),'&#10003;','#8FC2F0','#0B0D0F');
+  return frame('One of the two already has evidence',
+    '<svg viewBox="0 0 '+W+' '+VH+'">'+base+veil+glow+lit+'</svg>',
+    '<div class="foot"><b>Already shown, twice</b>'+
+      '<span>41 participants in 2008 &nbsp;&#183;&nbsp; 67 in 2010 '+
+      '&nbsp;&#183;&nbsp; Hills, Todd &amp; Goldstone</span></div>');
+}
+
+/* ---------------- C ---------------- */
+function mockC(){
+  const g =
+    '<defs><filter id="lift" x="-30%" y="-30%" width="160%" height="190%">'+
+      '<feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#5A7490" flood-opacity="0.38"/>'+
+      '</filter></defs>'+
+    box(bx,yS,'Spatial search','var(--c3)','#13171A')+
+    box(rx,yC,'Creativity','#E4E7EA','#8A939B')+
+    arrow(cA,'#C3CAD1',4)+
+    arrow(iA,'#111315',7)+
+    chip(mid(cA),'?','#EDEFF2','#A7AFB6','#E1E5E9')+
+    '<g filter="url(#lift)" transform="translate('+(-bw*0.03)+' '+(-bh*0.03)+') scale(1.06)">'+
+      box(rx/1.06, yI/1.06, 'Information search','var(--c8)','#13171A')+'</g>'+
+    chip(mid(iA),'&#10003;','#2E96CF','#FFFFFF')+
+    panel(rx-10, yI+bh+40, bw+20);
+  return frame('One of the two already has evidence',
+    '<svg viewBox="0 0 '+W+' '+(H+170)+'" style="overflow:visible">'+g+'</svg>', '');
+}
+
+function frame(hl, svg, foot){
+  return '<div class="slide"><div class="cell">'+
+    '<div class="hl">'+hl+'</div>'+
+    '<div class="dgm">'+svg+'</div>'+ foot +
+  '</div></div>';
+}
+
+document.getElementById('sA').innerHTML = mockA();
+document.getElementById('sB').innerHTML = mockB();
+document.getElementById('sC').innerHTML = mockC();
+
+function fit(){
+  document.querySelectorAll('.stage').forEach(function(st){
+    const k = st.clientWidth/1920;
+    const s = st.querySelector('.slide');
+    if(s) s.style.transform = 'scale('+k+')';
+  });
+}
+addEventListener('resize', fit); addEventListener('load', fit); fit();
+</script>
+</body>
+</html>
