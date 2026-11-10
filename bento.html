@@ -43,6 +43,10 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .cell.plate .vis{margin:0;height:100%;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 52px 16px 0}
 .wall,.legend,.verdict{position:absolute;inset:0}
 .wall{transition:opacity .4s ease, filter .4s ease}
+/* the wall and its labels shrink a touch and drop, so the headline's descenders
+   are not covered by the top row of thumbnails */
+.wallcell .wall,.wallcell .legend{transform:translate(3px,34px) scale(.945);
+  transform-origin:0 0}
 .chip{position:absolute;width:240px;background:#FFFFFF;border-radius:12px;padding:7px;
       box-shadow:0 14px 34px rgba(16,20,24,.16), 0 2px 6px rgba(16,20,24,.08)}
 .chip img{display:block;width:100%;height:auto;border-radius:6px}
@@ -535,7 +539,7 @@ function effectCI(w, rows, floor, note, stp, nline, stepped){
   const KEY=(w>=1400)?74:0, top=KEY+74, step=stp||108, head=58;
   let h=top, ys=[];
   rows.forEach(function(m){ if(m.group){ h+=head; ys.push(h); } else { ys.push(h); h+=step; } });
-  const yb=h, H=yb+88;
+  const yb=h, H=yb+((w>=1400)?88:124);
   let s='<svg viewBox="0 0 '+w+' '+H+'">';
   /* the scale, read out loud: away from the middle is a bigger difference.
      A narrow copy of the chart, such as the recap card, leaves the key out. */
@@ -595,6 +599,13 @@ function effectCI(w, rows, floor, note, stp, nline, stepped){
     /* before the click the key names only what is on screen, in the colour it describes */
     s+='<text class="hide1" '+ky+' fill="#E8615C">red: the direction we predicted</text>'+
        '<g class="st" data-s="1"><text '+ky+' fill="var(--mut)">'+full+'</text></g>';
+  } else if(!KEY && hasPred){
+    /* the narrow recap copy cannot fit one line, so the key takes two */
+    const k2 = 'x="'+X(0)+'" y="'+(yb+92)+'" text-anchor="middle" font-size="26" '+
+      'font-weight="500"';
+    s+='<text '+ky+' fill="#E8615C">red: the direction we predicted</text>'+
+       '<text '+k2+' fill="var(--mut)">'+(note? note+' &nbsp;·&nbsp; ' : '')+
+       'shaded: effects this sample could not detect &nbsp;·&nbsp; whiskers: 95% CI</text>';
   } else {
     s+='<text '+ky+' fill="var(--mut)">'+full+'</text>';
   }
