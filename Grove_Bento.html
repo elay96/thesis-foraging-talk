@@ -767,11 +767,13 @@ function battery(w){
 /* slide 26 \u00b7 the design of the study running now. Orders, the fixed middle task,
    the filler and its closing questionnaire all come from AsPredicted #318840. */
 function sessionDesign(w){
-  const T={cfg:['Creative Foraging Game','var(--c5)',430],
-           vft:['Verbal Fluency Task','var(--c3)',410],
-           wik:['Wikipedia Task','var(--c8)',380],
-           fil:['Filler task','#E3E8EC',300]};
-  const ORD=[['cfg','wik','fil','vft'],['vft','wik','fil','cfg']], GP=50;
+  /* every slot is the same width, so A and B stack into four clean columns */
+  const T={cfg:['Creative Foraging Game','var(--c5)'],
+           vft:['Verbal Fluency Task','var(--c3)'],
+           wik:['Wikipedia Task','var(--c8)'],
+           fil:['Filler task','#E3E8EC']};
+  const ORD=[['cfg','wik','fil','vft'],['vft','wik','fil','cfg']], GP=50, X0=54,
+        BW=Math.round((w-X0-3*GP)/4);
   let s='<svg viewBox="0 0 '+w+' 520">'+
     '<text x="0" y="36" font-size="29" font-weight="600" fill="#111315">One session, two '+
       'orders, fifty people in each</text>'+
@@ -781,19 +783,17 @@ function sessionDesign(w){
     const y=86+r*140;
     s+='<text x="0" y="'+(y+64)+'" font-size="27" font-weight="600" fill="var(--mut)">'+
        (r?'B':'A')+'</text>';
-    let x=54;
     row.forEach(function(k,i){
-      const bw=T[k][2];
-      s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="104" rx="26" fill="'+T[k][1]+'"/>'+
-         '<text x="'+(x+bw/2)+'" y="'+(y+64)+'" text-anchor="middle" font-size="29" '+
+      const x=X0+i*(BW+GP);
+      s+='<rect x="'+x+'" y="'+y+'" width="'+BW+'" height="104" rx="26" fill="'+T[k][1]+'"/>'+
+         '<text x="'+(x+BW/2)+'" y="'+(y+64)+'" text-anchor="middle" font-size="28" '+
          'font-weight="500" fill="'+(k==='fil'?'#6B737B':'#13171A')+'">'+T[k][0]+'</text>';
       if(i<3){
-        const ax=x+bw+8;
+        const ax=x+BW+8;
         s+='<path d="M '+ax+' '+(y+52)+' L '+(ax+GP-28)+' '+(y+52)+'" stroke="#C3CBD3" '+
            'stroke-width="4"/><path d="M '+(ax+GP-28)+' '+(y+41)+' L '+(ax+GP-6)+' '+(y+52)+
            ' L '+(ax+GP-28)+' '+(y+63)+' Z" fill="#C3CBD3"/>';
       }
-      x+=bw+GP;
     });
   });
   s+='<line x1="0" y1="398" x2="'+w+'" y2="398" stroke="#DDE1E6" stroke-width="3"/>'+
@@ -1247,7 +1247,7 @@ const DECK=[
     hl:'The manipulation worked.<br>The transfer did not appear.'})},
 
 /* 16 */
-{act:'two readings', steps:1, html:
+{act:'two readings', steps:2, html:
   cell({x:M,y:M,w:883,h:952,size:'col h',
     top:'<div class="badge">1</div>',
     hl:'It may only work where it was found',
@@ -1261,11 +1261,11 @@ const DECK=[
       '<div class="rdh">There is no CESP</div>'+
       '<div class="rdb">The domains never shared one process, so there was nothing for '+
       'the manipulation to carry across.</div></div>'+
-      '<div class="rd"><span class="rdk">2B</span>'+
+      '<div class="rd st" data-s="2"><span class="rdk">2B</span>'+
       '<div class="rdh">There is a CESP, and the prime is too small to move it</div>'+
       '<div class="rdb">People differ in how they search <span class="mk">by far</span> '+
-      'more than ten minutes of foraging can shift.</div></div>',
-    vis:overlapPlot(1100), visx:'bot'})},
+      'more than ten minutes of foraging can shift.</div></div>'+
+      '<div class="vis bot st" data-s="2">'+overlapPlot(1100)+'</div>'})},
 
 /* 25 */
 {act:'what is running now', html:

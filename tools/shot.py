@@ -5,7 +5,7 @@ errs=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1920,"height":1132})
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.goto((here/"Grove_After.html").as_uri()); pg.wait_for_timeout(700)
+    pg.goto((here/"Grove_Bento.html").as_uri()); pg.wait_for_timeout(700)
     n=pg.evaluate("DECK.length")
     for i in range(n):
         pg.evaluate("i=>{si=i;render(true)}", i); pg.wait_for_timeout(250)
