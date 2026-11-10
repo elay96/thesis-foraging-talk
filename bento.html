@@ -49,6 +49,21 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .legend{pointer-events:none}
 .lg{position:absolute;left:52px;width:300px;font-size:30px;font-weight:600;line-height:1.22;
     color:var(--ink)}
+.rd{margin-top:24px}
+.rd .rdk{display:inline-block;background:#1C1E1F;color:#fff;font-size:23px;font-weight:600;
+  letter-spacing:.08em;padding:5px 15px;border-radius:8px}
+.rd .rdh{font-size:40px;font-weight:600;letter-spacing:-.024em;line-height:1.1;margin-top:14px}
+.rd .rdb{font-size:29px;line-height:1.38;color:var(--say);margin-top:12px}
+.rd .rdb .mk{background:var(--c5);border-radius:8px;padding:2px 10px;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fmls{display:flex;gap:30px;margin-top:34px}
+.fml{flex:1;background:#FFFFFF;border-radius:22px;padding:28px 32px}
+.fml .fk{font-size:25px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--mut)}
+.fml .fv{font-size:33px;line-height:1.34;color:var(--ink);margin-top:12px}
+.fml .fv i{font-style:normal;color:var(--mut)}
+.hide1{opacity:1;transition:opacity .3s ease}
+.sl.step1 .hide1{opacity:0}
 .st{opacity:0;transform-origin:50% 50%}
 .chip.st{transform:translateY(-44px) scale(1.04) rotate(0deg)!important}
 .sl.on .st{transition:opacity .34s ease, transform .40s cubic-bezier(.2,1.2,.4,1)}
@@ -77,6 +92,7 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   max-width:1560px;margin-top:48px}
 .vis{margin-top:44px}
 .dgm{position:absolute;left:52px;top:252px;width:1688px}
+.dgm.low{top:336px}
 .dgm svg{width:100%;height:auto;display:block}
 .vis svg{width:100%;height:auto;display:block;overflow:visible}
 .src{font-size:24px;color:var(--mut);margin-top:18px}
@@ -446,22 +462,25 @@ function assignment(w, o){
       'font-weight="500" fill="#13171A">'+label+'</text>';
   }
   /* one axis of symmetry: both pills and the pair of arenas centre on MID */
-  const S=230, MID=360, PH=96, PW=o.pw||340, RW=DESTW, AX=Math.round((PW+(w-RW)-S)/2),
+  const S=200, PH=96, PW=o.pw||340, RW=DESTW, AX=Math.round((PW+(w-RW)-S)/2),
         CXA=AX+S/2;
-  const yTop=70, yBot=420, cTop=yTop+S/2, cBot=yBot+S/2;
+  const yTop=58, yBot=394, cTop=yTop+S/2, cBot=yBot+S/2, MID=Math.round((cTop+cBot)/2);
   const CL=Math.round((PW+AX)/2), CR=Math.round((AX+S+(w-RW))/2);
   function label(y,name,n){
-    return '<text x="'+CXA+'" y="'+y+'" text-anchor="middle" font-size="34" font-weight="600" '+
-      'fill="#111315">'+name+'<tspan fill="var(--mut)" font-weight="400">  ·  n = '+n+'</tspan></text>';
+    return '<text x="'+CXA+'" y="'+y+'" text-anchor="middle" font-size="28" font-weight="400" '+
+      'fill="var(--mut)">'+name+'<tspan>  ·  n = '+n+'</tspan></text>';
   }
-  return '<svg viewBox="0 0 '+w+' 660">'+
+  /* the middle column is one task in two layouts, so it is named once, between them */
+  const colHead='<text x="'+CXA+'" y="'+(MID+14)+'" text-anchor="middle" font-size="42" '+
+      'font-weight="600" letter-spacing="-.02em" fill="#111315">Spatial Search</text>';
+  return '<svg viewBox="0 0 '+w+' 660">'+colHead+
     pill(0,MID-PH/2,PW,PH,TOT,'var(--c8)')+
     '<path d="M '+(PW+8)+' '+MID+' C '+CL+' '+MID+' '+CL+' '+cTop+' '+(AX-8)+' '+cTop+
       '" stroke="#39414A" stroke-width="5" fill="none"/>'+
     '<path d="M '+(PW+8)+' '+MID+' C '+CL+' '+MID+' '+CL+' '+cBot+' '+(AX-8)+' '+cBot+
       '" stroke="#39414A" stroke-width="5" fill="none"/>'+
-    label(yTop-24,'Clumpy world',NA)+
-    label(yBot-24,'Diffuse world',NB)+
+    label(yTop-24,'Clumpy condition',NA)+
+    label(yBot+S+40,'Diffuse condition',NB)+
     arena(AX,yTop,S,'clumpy')+arena(AX,yBot,S,'diffuse')+
     '<path d="M '+(AX+S+8)+' '+cTop+' C '+CR+' '+cTop+' '+CR+' '+MID+' '+(w-RW-38)+' '+MID+
       '" stroke="#39414A" stroke-width="5" fill="none"/>'+
@@ -502,7 +521,7 @@ function sessionSplit(w){
       '<text x="'+(RX+g[2]+36)+'" y="82" font-size="27" fill="#111315">'+g[0]+'</text>';
   }).join('');
   return '<svg viewBox="0 0 '+w+' 470">'+
-    head(0,'Share of the session spent working one patch')+
+    head(0,'Share of circling movement, which is patch exploitation')+
     share(130,'Clumpy',0.535,'var(--c3)')+
     share(330,'Diffuse',0.147,'var(--c2)')+
     head(RX,'Bout length, seconds')+legend+
@@ -511,7 +530,7 @@ function sessionSplit(w){
 }
 
 /* R3 · effect sizes with their 95% intervals, and the band the sample could not reach */
-function effectCI(w, rows, floor, note, stp, nline){
+function effectCI(w, rows, floor, note, stp, nline, stepped){
   const L=470, R=w-290, CX=(L+R)/2, SP=(R-L)/2/0.70, X=d=>CX+d*SP;
   const KEY=(w>=1400)?74:0, top=KEY+74, step=stp||108, head=58;
   let h=top, ys=[];
@@ -533,9 +552,12 @@ function effectCI(w, rows, floor, note, stp, nline){
     s+='<text x="'+X(v).toFixed(0)+'" y="'+(KEY+40)+'" text-anchor="middle" font-size="25" '+
        'fill="var(--mut)" font-variant-numeric="tabular-nums">'+(v>0?'+':'')+v.toFixed(1)+'</text>';
   });
-  s+='<rect x="'+X(-floor).toFixed(0)+'" y="'+(top-30)+'" width="'+(X(floor)-X(-floor)).toFixed(0)+
+  s+=(stepped?'<g class="st" data-s="1">':'')+
+     '<rect x="'+X(-floor).toFixed(0)+'" y="'+(top-30)+'" width="'+(X(floor)-X(-floor)).toFixed(0)+
      '" height="'+(yb-top+30)+'" rx="14" fill="var(--c3)" opacity="0.26"/>'+
+     (stepped?'</g>':'')+
      '<line x1="'+X(0)+'" y1="'+(top-30)+'" x2="'+X(0)+'" y2="'+yb+'" stroke="#8E979F" stroke-width="2"/>';
+  const PX=0.60;                       /* where the prediction dot sits: direction only */
   rows.forEach(function(m,i){
     if(m.group){
       s+='<text x="0" y="'+(ys[i]-6)+'" font-size="27" font-weight="600" fill="var(--mut)" '+
@@ -544,7 +566,12 @@ function effectCI(w, rows, floor, note, stp, nline){
     }
     const y=ys[i]+24;
     s+='<text x="0" y="'+(y+(m.tag?-4:11))+'" font-size="34" fill="#111315">'+m.label+'</text>'+
-       (m.tag?'<text x="0" y="'+(y+33)+'" font-size="24" fill="var(--mut)">'+m.tag+'</text>':'')+
+       (m.tag?'<text x="0" y="'+(y+33)+'" font-size="24" fill="var(--mut)">'+m.tag+'</text>':'');
+    if(m.pred){
+      s+='<circle cx="'+X(m.pred*PX).toFixed(0)+'" cy="'+y+'" r="13" fill="#E8615C"/>';
+    }
+    const g0 = stepped ? '<g class="st" data-s="1">' : '', g1 = stepped ? '</g>' : '';
+    s+=g0+
        '<line x1="'+X(m.ci[0]).toFixed(0)+'" y1="'+y+'" x2="'+X(m.ci[1]).toFixed(0)+'" y2="'+y+
          '" stroke="#111315" stroke-width="5" stroke-linecap="round"/>'+
        '<line x1="'+X(m.ci[0]).toFixed(0)+'" y1="'+(y-16)+'" x2="'+X(m.ci[0]).toFixed(0)+
@@ -555,11 +582,22 @@ function effectCI(w, rows, floor, note, stp, nline){
        '<text x="'+w+'" y="'+(y+11)+'" text-anchor="end" font-size="30" font-weight="500" '+
          'fill="#4A525A" font-variant-numeric="tabular-nums">'+
          (m.d>0?'+':'\u2212')+Math.abs(m.d).toFixed(2)+
-         '  ['+m.ci[0].toFixed(2)+', '+(m.ci[1]>0?'+':'')+m.ci[1].toFixed(2)+']</text>';
+         '  ['+m.ci[0].toFixed(2)+', '+(m.ci[1]>0?'+':'')+m.ci[1].toFixed(2)+']</text>'+g1;
   });
-  s+='<text x="'+X(0)+'" y="'+(yb+58)+'" text-anchor="middle" font-size="26" font-weight="500" '+
-     'fill="var(--mut)">'+(note? note+' &nbsp;·&nbsp; ' : '')+
-     'shaded: effects this sample could not detect &nbsp;·&nbsp; whiskers: 95% CI</text>';
+  const hasPred = rows.some(function(m){ return m.pred; });
+  const full = (note? note+' &nbsp;·&nbsp; ' : '')+
+    (hasPred? '<tspan fill="#E8615C">red: the direction we predicted</tspan>'+
+      ' &nbsp;·&nbsp; ' : '')+
+    'shaded: effects this sample could not detect &nbsp;·&nbsp; whiskers: 95% CI';
+  const ky = 'x="'+X(0)+'" y="'+(yb+58)+'" text-anchor="middle" font-size="26" '+
+    'font-weight="500"';
+  if(stepped && hasPred){
+    /* before the click the key names only what is on screen, in the colour it describes */
+    s+='<text class="hide1" '+ky+' fill="#E8615C">red: the direction we predicted</text>'+
+       '<g class="st" data-s="1"><text '+ky+' fill="var(--mut)">'+full+'</text></g>';
+  } else {
+    s+='<text '+ky+' fill="var(--mut)">'+full+'</text>';
+  }
   return s+'</svg>';
 }
 
@@ -666,43 +704,177 @@ function battery(w){
   return s+'</svg>';
 }
 
-/* slide 25 \u00b7 where the thesis stands: the two finished studies greyed out, the
-   one that is collecting now in green, and the three tasks it puts in front of
-   the same 100 people */
-function thesisArc(w){
-  const steps=[['Study 1','Spatial to creativity','no transfer found',true],
-               ['Study 2','Spatial to information','no transfer found',true],
-               ['Study 3','Is it the person at all?','collecting now',false]];
-  const bw=500, gap=(w-3*bw)/2;
-  let s='<svg viewBox="0 0 '+w+' 640">';
-  steps.forEach(function(st,i){
-    const x=i*(bw+gap), done=st[3];
-    const fill=done?'#EDF1F4':'var(--c7)', ink=done?'#9AA3AB':'#06281C',
-          sub=done?'#AEB6BD':'#0A3A28';
-    s+='<rect x="'+x+'" y="40" width="'+bw+'" height="210" rx="30" fill="'+fill+'"/>'+
-       '<text x="'+(x+40)+'" y="112" font-size="44" font-weight="600" fill="'+ink+'">'+st[0]+'</text>'+
-       '<text x="'+(x+40)+'" y="164" font-size="30" fill="'+ink+'">'+st[1]+'</text>'+
-       '<text x="'+(x+40)+'" y="216" font-size="27" fill="'+sub+'">'+st[2]+'</text>';
-    if(i<2){
-      s+='<path d="M '+(x+bw+18)+' 145 L '+(x+bw+gap-26)+' 145" stroke="#C3CBD3" stroke-width="5"/>'+
-         '<path d="M '+(x+bw+gap-26)+' 133 L '+(x+bw+gap-2)+' 145 L '+(x+bw+gap-26)+' 157 Z" '+
-         'fill="#C3CBD3"/>';
-    }
+/* slide 26 \u00b7 the design of the study running now. Orders, the fixed middle task,
+   the filler and its closing questionnaire all come from AsPredicted #318840. */
+function sessionDesign(w){
+  const T={cfg:['Creative Foraging Game','var(--c5)',430],
+           vft:['Verbal Fluency Task','var(--c3)',410],
+           wik:['Wikipedia Task','var(--c8)',380],
+           fil:['Filler task','#E3E8EC',300]};
+  const ORD=[['cfg','wik','fil','vft'],['vft','wik','fil','cfg']], GP=50;
+  let s='<svg viewBox="0 0 '+w+' 520">'+
+    '<text x="0" y="36" font-size="29" font-weight="600" fill="#111315">One session, two '+
+      'orders, fifty people in each</text>'+
+    '<text x="'+w+'" y="36" text-anchor="end" font-size="26" fill="var(--mut)">the Wikipedia '+
+      'Task is always second</text>';
+  ORD.forEach(function(row,r){
+    const y=86+r*140;
+    s+='<text x="0" y="'+(y+64)+'" font-size="27" font-weight="600" fill="var(--mut)">'+
+       (r?'B':'A')+'</text>';
+    let x=54;
+    row.forEach(function(k,i){
+      const bw=T[k][2];
+      s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="104" rx="26" fill="'+T[k][1]+'"/>'+
+         '<text x="'+(x+bw/2)+'" y="'+(y+64)+'" text-anchor="middle" font-size="29" '+
+         'font-weight="500" fill="'+(k==='fil'?'#6B737B':'#13171A')+'">'+T[k][0]+'</text>';
+      if(i<3){
+        const ax=x+bw+8;
+        s+='<path d="M '+ax+' '+(y+52)+' L '+(ax+GP-28)+' '+(y+52)+'" stroke="#C3CBD3" '+
+           'stroke-width="4"/><path d="M '+(ax+GP-28)+' '+(y+41)+' L '+(ax+GP-6)+' '+(y+52)+
+           ' L '+(ax+GP-28)+' '+(y+63)+' Z" fill="#C3CBD3"/>';
+      }
+      x+=bw+GP;
+    });
   });
-  s+='<text x="0" y="330" font-size="30" fill="#111315">The first two asked whether a prime '+
-       'travels. The third asks whether the thing it was meant to move is stable at all.</text>'+
-     '<line x1="0" y1="404" x2="'+w+'" y2="404" stroke="#DDE1E6" stroke-width="3"/>'+
-     '<text x="0" y="472" font-size="29" font-weight="600" fill="#111315">What the same 100 '+
-       'people do in Study 3</text>';
-  const T=[['Creative Foraging Game','var(--c5)'],['Verbal Fluency Task','var(--c3)'],
-           ['Wikipedia Task','var(--c8)']];
-  const cw=(w-2*52)/3;
-  T.forEach(function(t,i){
-    const x=i*(cw+52);
-    s+='<rect x="'+x+'" y="512" width="'+cw+'" height="104" rx="24" fill="'+t[1]+'"/>'+
-       '<text x="'+(x+cw/2)+'" y="574" text-anchor="middle" font-size="31" font-weight="500" '+
-       'fill="#13171A">'+t[0]+'</text>';
+  s+='<line x1="0" y1="398" x2="'+w+'" y2="398" stroke="#DDE1E6" stroke-width="3"/>'+
+     '<text x="0" y="450" font-size="28" fill="#111315">Every session then ends with a '+
+       'questionnaire about the filler task, which is not part of this study.</text>'+
+     '<text x="0" y="498" font-size="28" fill="#111315">Counterbalancing the two mental '+
+       'search tasks is what rules out task order as the reason for any correlation.</text>';
+  return s+'</svg>';
+}
+
+/* C1a \u00b7 the share of the session spent circling, one bar per condition */
+function shareOnly(w){
+  const LX=300, TW=w-LX-240, TRK='#DFE5EA';
+  function row(y,label,v,fill){
+    return '<text x="0" y="'+(y+92)+'" font-size="44" font-weight="600" fill="#111315">'+
+        label+'</text>'+
+      '<rect x="'+LX+'" y="'+y+'" width="'+TW+'" height="144" rx="22" fill="'+TRK+'"/>'+
+      '<rect x="'+LX+'" y="'+y+'" width="'+(TW*v).toFixed(0)+'" height="144" rx="22" fill="'+
+        fill+'"/>'+
+      '<text x="'+w+'" y="'+(y+96)+'" text-anchor="end" font-size="58" font-weight="600" '+
+        'fill="#111315" font-variant-numeric="tabular-nums">'+(v*100).toFixed(1)+'%</text>';
+  }
+  return '<svg viewBox="0 0 '+w+' 492">'+
+    row(54,'Clumpy',0.535,'var(--c3)')+
+    row(286,'Diffuse',0.147,'var(--c2)')+
+    '<text x="0" y="478" font-size="28" fill="var(--mut)">share of the session spent in '+
+      'circling movement, which is working one patch</text></svg>';
+}
+
+/* C1b \u00b7 what one bout is, drawn, and how long bouts were in each condition */
+function boutExplain(w){
+  const PS=236, BY=56, RX=820, RBW=600, MX=50;
+  let s='<svg viewBox="0 0 '+w+' 520">'+
+    '<rect x="0" y="'+BY+'" width="'+PS+'" height="'+PS+'" rx="20" fill="#FFFFFF"/>'+
+    '<rect x="272" y="'+BY+'" width="'+PS+'" height="'+PS+'" rx="20" fill="#FFFFFF"/>';
+  [[90,112],[115,99],[132,123],[102,138],[126,151],[79,130],[109,162],[141,106]].forEach(
+    function(c){ s+='<circle cx="'+c[0]+'" cy="'+(c[1]+BY-14)+'" r="6" fill="#C9E86B" '+
+      'stroke="#8FB63A" stroke-width="2"/>'; });
+  s+='<path d="M 34 240 C 58 232 70 202 87 185 C 110 162 147 164 154 189 C 162 215 132 232 '+
+     '109 219 C 85 205 90 170 113 155 C 141 136 179 153 179 185 C 179 221 143 247 107 242 '+
+     'C 71 236 58 202 75 174 C 92 146 134 134 160 149" fill="none" stroke="#E8615C" '+
+     'stroke-width="5" stroke-linecap="round"/>';
+  [[306,100],[438,114],[334,200],[466,220],[378,250]].forEach(function(c){
+    s+='<circle cx="'+c[0]+'" cy="'+(c[1]+BY-14)+'" r="6" fill="#C9E86B" stroke="#8FB63A" '+
+       'stroke-width="2"/>'; });
+  s+='<path d="M 292 248 C 358 226 396 162 432 116 C 454 88 476 84 496 96" fill="none" '+
+     'stroke="#2E96CF" stroke-width="5" stroke-linecap="round"/>'+
+     '<text x="118" y="34" text-anchor="middle" font-size="30" font-weight="600" '+
+       'fill="#111315">Circling</text>'+
+     '<text x="390" y="34" text-anchor="middle" font-size="30" font-weight="600" '+
+       'fill="#111315">Travelling</text>'+
+     '<text x="118" y="344" text-anchor="middle" font-size="26" fill="var(--mut)">'+
+       'one patch</text>'+
+     '<text x="390" y="344" text-anchor="middle" font-size="26" fill="var(--mut)">'+
+       'to the next one</text>'+
+     '<text x="0" y="398" font-size="29" fill="#111315">A trained '+
+       '<tspan font-weight="600">classifier</tspan> reads the movement and</text>'+
+     '<text x="0" y="436" font-size="29" fill="#111315">labels every moment as one or the '+
+       'other.</text>'+
+     '<text x="0" y="500" font-size="29" fill="#111315">A <tspan font-weight="600">bout</tspan> '+
+       'is one unbroken spell of either.</text>';
+  function group(y,k,vals){
+    let g='<text x="'+RX+'" y="'+y+'" font-size="34" font-weight="600" fill="#111315">'+k+
+      '</text>';
+    ['var(--c3)','var(--c2)'].forEach(function(c,j){
+      const bwi=RBW*vals[j]/MX, yy=y+26+j*74;
+      g+='<rect x="'+RX+'" y="'+yy+'" width="'+bwi.toFixed(0)+'" height="56" rx="14" fill="'+
+         c+'"/>'+
+         '<text x="'+(RX+bwi+22).toFixed(0)+'" y="'+(yy+41)+'" font-size="38" '+
+         'font-weight="600" fill="#111315" font-variant-numeric="tabular-nums">'+
+         vals[j].toFixed(1)+'</text>';
+    });
+    return g;
+  }
+  s+='<text x="'+RX+'" y="34" font-size="30" font-weight="600" fill="#111315">Bout length, '+
+       'seconds</text>'+
+     [['Clumpy','var(--c3)',0],['Diffuse','var(--c2)',190]].map(function(gg){
+       return '<rect x="'+(RX+gg[2]+330)+'" y="14" width="24" height="24" rx="7" fill="'+gg[1]+
+         '"/><text x="'+(RX+gg[2]+364)+'" y="34" font-size="27" fill="#111315">'+gg[0]+'</text>';
+     }).join('')+
+     group(104,'Exploit',[22.8,10.4])+
+     group(296,'Explore',[17.6,43.0]);
+  return s+'</svg>';
+}
+
+function huntPanels(w){
+  const PS=250, BY=44;
+  function frameBox(x,y){
+    return '<rect x="'+x+'" y="'+y+'" width="'+PS+'" height="'+PS+'" rx="20" fill="#FFFFFF"/>';
+  }
+  let s='<svg viewBox="0 0 '+w+' 430">'+frameBox(0,BY)+frameBox(300,BY);
+  const cl=[[96,118],[122,104],[140,130],[108,146],[134,160],[84,138],[116,172],[150,112]];
+  s+=cl.map(function(c){ return '<circle cx="'+c[0]+'" cy="'+(c[1]+BY-20)+'" r="6" '+
+       'fill="#C9E86B" stroke="#8FB63A" stroke-width="2"/>'; }).join('');
+  s+='<path d="M 36 254 C 62 246 74 214 92 196 '+
+     'C 116 172 156 174 164 200 C 172 228 140 246 116 232 C 90 217 96 180 120 164 '+
+     'C 150 144 190 162 190 196 C 190 234 152 262 114 256 C 76 250 62 214 80 184 '+
+     'C 98 154 142 142 170 158" fill="none" '+
+     'stroke="#E8615C" stroke-width="5" stroke-linecap="round"/>';
+  const df=[[330,96],[470,112],[360,210],[500,232],[404,268]];
+  s+=df.map(function(c){ return '<circle cx="'+c[0]+'" cy="'+(c[1]+BY-20)+'" r="6" '+
+       'fill="#C9E86B" stroke="#8FB63A" stroke-width="2"/>'; }).join('');
+  s+='<path d="M 320 262 C 390 238 430 170 468 120 C 492 90 516 86 536 98" fill="none" '+
+     'stroke="#2E96CF" stroke-width="5" stroke-linecap="round"/>';
+  s+='<text x="125" y="340" text-anchor="middle" font-size="31" font-weight="600" '+
+       'fill="#111315">Circling, in place</text>'+
+     '<text x="125" y="378" text-anchor="middle" font-size="26" fill="var(--mut)">'+
+       'working one patch</text>'+
+     '<text x="425" y="340" text-anchor="middle" font-size="31" font-weight="600" '+
+       'fill="#111315">Travelling, straight</text>'+
+     '<text x="425" y="378" text-anchor="middle" font-size="26" fill="var(--mut)">'+
+       'looking for the next one</text>';
+  const FE=['angular speed','sinuosity, path over displacement','radius of gyration',
+            'first-passage time'];
+  FE.forEach(function(t,i){
+    const y=30+i*66;
+    s+='<rect x="620" y="'+y+'" width="376" height="52" rx="14" fill="#FFFFFF"/>'+
+       '<text x="646" y="'+(y+35)+'" font-size="25" fill="#39414A">'+t+'</text>';
   });
+  s+='<text x="620" y="312" font-size="25" fill="var(--mut)">measured in a rolling '+
+       'window, at every sample of the trace</text>';
+  function arrow(x,y){
+    return '<line x1="'+x+'" y1="'+y+'" x2="'+(x+46)+'" y2="'+y+'" stroke="#8E979F" '+
+      'stroke-width="4"/><path d="M '+(x+40)+' '+(y-11)+' L '+(x+62)+' '+y+' L '+(x+40)+' '+
+      (y+11)+' Z" fill="#8E979F"/>';
+  }
+  s+=arrow(1012,152)+
+     '<rect x="1094" y="78" width="330" height="150" rx="22" fill="#39414A"/>'+
+     '<text x="1259" y="128" text-anchor="middle" font-size="31" font-weight="600" '+
+       'fill="#FFFFFF">classifier</text>'+
+     '<text x="1259" y="166" text-anchor="middle" font-size="24" fill="#C3CBD3">'+
+       'trained on hand-labelled</text>'+
+     '<text x="1259" y="198" text-anchor="middle" font-size="24" fill="#C3CBD3">'+
+       'segments, threshold 0.45</text>'+
+     arrow(1448,152)+
+     '<rect x="1522" y="78" width="166" height="62" rx="18" fill="var(--c1)"/>'+
+     '<text x="1605" y="118" text-anchor="middle" font-size="28" font-weight="600" '+
+       'fill="#FFFFFF">exploit</text>'+
+     '<rect x="1522" y="166" width="166" height="62" rx="18" fill="var(--c4)"/>'+
+     '<text x="1605" y="206" text-anchor="middle" font-size="28" font-weight="600" '+
+       'fill="#FFFFFF">explore</text>';
   return s+'</svg>';
 }
 
@@ -713,11 +885,9 @@ function searchKinds(w){
            ['Information search','var(--c8)','browsing'],
            ['Memory search','var(--c6)','recall'],
            ['Visual search','var(--c2)','looking'],
-           ['Problem solving','var(--c7)','moves'],
-           ['Social search','var(--c1)','people'],
-           ['Choosing options','#FF80E5','bandits']];
-  const cols=2, gx=52, gy=28, bw=(w-gx)/cols, bh=152;
-  let s='<svg viewBox="0 0 '+w+' '+(4*bh+3*gy)+'">';
+           ['Social search','var(--c1)','people']];
+  const cols=2, gx=52, gy=30, bw=(w-gx)/cols, bh=222;
+  let s='<svg viewBox="0 0 '+w+' '+(3*bh+2*gy)+'">';
   K.forEach(function(k,i){
     const x=(i%cols)*(bw+gx), y=((i/cols)|0)*(bh+gy);
     s+='<rect x="'+x+'" y="'+y+'" rx="52" width="'+bw.toFixed(0)+'" height="'+bh+'" fill="'+k[1]+'"/>'+
@@ -853,7 +1023,7 @@ const DECK=[
 /* 4b */
 {act:'search is everywhere', html:
   cell({x:M,y:M,w:1792,h:952,
-    hl:'People search in a great many places',
+    hl:'People search in many places',
     vis:searchKinds(1688)})},
 
 /* 5 */
@@ -864,7 +1034,7 @@ const DECK=[
       ['Stay','var(--c3)',           30,  20, -3],
       ['Move on','var(--c6)',       400,  96,  3],
       ['Keep exploiting','var(--c5)',   890,  10, -3],
-      ['Return to patch','var(--c1)',  1160, 194,  2],
+      ['Explore options','var(--c1)',  1180, 194,  2],
       ['Give up','var(--c7)',        110, 300, -2],
       ['Try elsewhere','var(--c8)',  660, 336,  3]]
       .map(p=>'<span style="left:'+p[2]+'px;top:'+p[3]+'px;background:'+p[1]+
@@ -874,8 +1044,9 @@ const DECK=[
 /* 6 */
 {act:'the test', html:
   cell({x:M,y:M,w:1792,h:952,
-    hl:'Our hypothesis: if a CESP exists, a change in spatial search must travel',
-    body:'<div class="dgm">'+transfer(1688)+'</div>'})},
+    hl:'Our hypothesis: if a CESP exists, a change in spatial search '+
+      'may transfer to other domains',
+    body:'<div class="dgm low">'+transfer(1688)+'</div>'})},
 
 /* 8 */
 {act:'what the literature already shows', html:
@@ -914,35 +1085,46 @@ const DECK=[
 
 /* 10 */
 {act:'study 1 · method', html:
-  cell({x:M,y:M,w:1792,h:952,
+  cell({x:M,y:M,w:1792,h:884,
     hl:'Study 1: Method',
-    vis:assignment(1688)})},
+    vis:assignment(1688)})+
+  '<div class="pagefoot" style="top:986px">Five rounds of two minutes &nbsp;·&nbsp; '+
+  'collecting resources is the only thing the game pays for</div>'},
 
 /* 10 */
-{act:'manipulation check', html:
+{act:'manipulation check · the share', html:
   cell({x:M,y:M,w:1792,h:864,
     hl:'Study 1: Manipulation Check',
-    say:'The two worlds produced two different sessions.',
-    vis:sessionSplit(1688)})+
-  '<div class="pagefoot" style="top:966px">d = 2.30 share of time exploiting &nbsp;·&nbsp; '+
-  'd = 3.44 resources collected &nbsp;·&nbsp; Study 2 run (72 clumpy, 60 diffuse)</div>'},
+    say:'The manipulation produced two search patterns.',
+    vis:shareOnly(1688)})+
+  '<div class="pagefoot" style="top:966px">d = 2.30 &nbsp;·&nbsp; Study 2 run '+
+  '(72 clumpy, 60 diffuse)</div>'},
+
+{act:'manipulation check · the bouts', html:
+  cell({x:M,y:M,w:1792,h:864,
+    hl:'Study 1: Manipulation Check',
+    say:'And the spells they came in were a different length.',
+    vis:boutExplain(1688)})+
+  '<div class="pagefoot" style="top:966px">Mean bout length per participant, averaged over '+
+  'the five rounds &nbsp;·&nbsp; Study 2 run (72 clumpy, 60 diffuse)</div>'},
 
 /* 11 */
-{act:'study 1 · the result', html:
+{act:'study 1 · the result', steps:1, html:
   cell({x:M,y:M,w:1792,h:864,
     hl:'Study 1: Results',
-    say:'We predicted more switching and shorter phases under diffuse. All three '+
-      'pre-registered measures lean that way, and not one is distinguishable from zero.',
-    vis:effectCI(1688, S1, 0.38, null, 80, 'N = 212 \u00b7 104 clumpy, 108 diffuse')})+
+    say:'We predicted more switching and shorter phases in the diffuse condition. '+
+      'Not one of the three pre-registered measures is distinguishable from zero.',
+    vis:effectCI(1688, S1, 0.38, null, 80, 'N = 212 \u00b7 104 clumpy, 108 diffuse',
+      true)})+
   '<div class="pagefoot" style="top:966px">Exploratory, with no predicted direction: '+
   'shapes kept, d = &minus;0.17, 95% CI [&minus;0.44, +0.10]</div>'},
 
 /* 12 */
 {act:'why a second study', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl center',
-    hl:'Maybe creativity was the wrong place to look',
-    body:'<div class="say lead">Information search is explicit. If one process is doing '+
-      'the work, it should show up there.</div>'})},
+    hl:'Maybe creativity is a skill that is too complicated',
+    body:'<div class="say lead">Let\u2019s try information search. It is also an '+
+      'external search, which puts it closer to the manipulation.</div>'})},
 
 /* 13 */
 {act:'the second experiment', html:
@@ -967,27 +1149,32 @@ const DECK=[
     vis:'<img class="fg" style="width:1688px;height:auto;max-height:none" src="'+WTL+
       '" alt="Page visits per participant across the session">'})+
   '<div class="pagefoot" style="top:966px">Ten participants, two questions each, every page '+
-  'visit in order, coloured by topic</div>'},
+  'visit in order, coloured by page</div>'},
 
 /* 15 */
 {act:'study 2 · method', html:
-  cell({x:M,y:M,w:1792,h:952,
+  cell({x:M,y:M,w:1792,h:884,
     hl:'Study 2: Method',
     vis:assignment(1688,{total:'138 participants',na:73,nb:65,
-      dest:'Wikipedia Task',destw:430})})},
+      dest:'Wikipedia Task',destw:430})})+
+  '<div class="pagefoot" style="top:986px">The same spatial task and the same '+
+  'incentive &nbsp;·&nbsp; only the task that follows it changed</div>'},
 
 /* 16 */
-{act:'study 2 · the result', html:
+{act:'study 2 · the result', steps:1, html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 2: Results',
-    say:'We predicted more switching under diffuse. It went the other way, by a hair.',
-    vis:effectCI(1688, S2, 0.48, null, 80, 'N = 138 \u00b7 73 clumpy, 65 diffuse')})},
+    say:'We predicted more switching in the diffuse condition. We found no '+
+      'significant difference. If anything, there were more switches in the '+
+      'clumpy condition.',
+    vis:effectCI(1688, S2, 0.48, null, 74, 'N = 138 \u00b7 73 clumpy, 65 diffuse',
+      true)})},
 
 /* 17 */
 /* 21b */
 {act:'how far we looked', steps:6, html:
   cell({x:M,y:M,w:1792,h:952,size:'plate wallcell',
-    hl:'Study 2: EDA',
+    hl:'Study 2: Exploratory Data Analysis',
     body:'<div class="wall"><div class="chip st" data-s="1" style="left:397px;top:150px;transform:rotate(-2.2deg);transition-delay:0ms"><img src="'+EDA.m1_time_20s+'" alt=""></div><div class="chip st" data-s="1" style="left:537px;top:157px;transform:rotate(0.7deg);transition-delay:55ms"><img src="'+EDA.m2_time_60s+'" alt=""></div><div class="chip st" data-s="1" style="left:705px;top:140px;transform:rotate(3.5deg);transition-delay:110ms"><img src="'+EDA.m3_typing+'" alt=""></div><div class="chip st" data-s="1" style="left:873px;top:147px;transform:rotate(-3.7deg);transition-delay:165ms"><img src="'+EDA.m4_typing_pasting+'" alt=""></div><div class="chip st" data-s="1" style="left:1041px;top:154px;transform:rotate(-0.9deg);transition-delay:220ms"><img src="'+EDA.m5_navigation+'" alt=""></div><div class="chip st" data-s="1" style="left:1181px;top:161px;transform:rotate(2.0deg);transition-delay:275ms"><img src="'+EDA.m10_time_per_page+'" alt=""></div><div class="chip st" data-s="1" style="left:1349px;top:143px;transform:rotate(4.8deg);transition-delay:330ms"><img src="'+EDA.m18_typing_binary+'" alt=""></div><div class="chip st" data-s="1" style="left:1517px;top:150px;transform:rotate(-2.4deg);transition-delay:385ms"><img src="'+EDA.m34_switch_time_psychology+'" alt=""></div><div class="chip st" data-s="2" style="left:376px;top:302px;transform:rotate(0.5deg);transition-delay:0ms"><img src="'+EDA.m8_semantic+'" alt=""></div><div class="chip st" data-s="2" style="left:545px;top:284px;transform:rotate(3.3deg);transition-delay:55ms"><img src="'+EDA.m26_topic_overview+'" alt=""></div><div class="chip st" data-s="2" style="left:712px;top:292px;transform:rotate(-3.9deg);transition-delay:110ms"><img src="'+EDA.m27_trial1+'" alt=""></div><div class="chip st" data-s="2" style="left:881px;top:298px;transform:rotate(-1.0deg);transition-delay:165ms"><img src="'+EDA.m28_trial1+'" alt=""></div><div class="chip st" data-s="2" style="left:1020px;top:305px;transform:rotate(1.8deg);transition-delay:220ms"><img src="'+EDA.m42_bert_clustering+'" alt=""></div><div class="chip st" data-s="2" style="left:1189px;top:288px;transform:rotate(4.6deg);transition-delay:275ms"><img src="'+EDA.m43_clustering_overview+'" alt=""></div><div class="chip st" data-s="2" style="left:1356px;top:295px;transform:rotate(-2.5deg);transition-delay:330ms"><img src="'+EDA.m44_clustering_overview+'" alt=""></div><div class="chip st" data-s="2" style="left:1496px;top:301px;transform:rotate(0.3deg);transition-delay:385ms"><img src="'+EDA.m46_spectral_kmeans+'" alt=""></div><div class="chip st" data-s="3" style="left:384px;top:429px;transform:rotate(3.1deg);transition-delay:0ms"><img src="'+EDA.m11_pca_distance+'" alt=""></div><div class="chip st" data-s="3" style="left:552px;top:436px;transform:rotate(-4.1deg);transition-delay:55ms"><img src="'+EDA.m12_pca7_distance+'" alt=""></div><div class="chip st" data-s="3" style="left:720px;top:443px;transform:rotate(-1.2deg);transition-delay:110ms"><img src="'+EDA.m32_pca_composite+'" alt=""></div><div class="chip st" data-s="3" style="left:860px;top:450px;transform:rotate(1.6deg);transition-delay:165ms"><img src="'+EDA.m38_pca_avg_first+'" alt=""></div><div class="chip st" data-s="3" style="left:1028px;top:432px;transform:rotate(4.4deg);transition-delay:220ms"><img src="'+EDA.m39_pca_pool_first+'" alt=""></div><div class="chip st" data-s="3" style="left:1196px;top:440px;transform:rotate(-2.7deg);transition-delay:275ms"><img src="'+EDA.m40_pca_zscore+'" alt=""></div><div class="chip st" data-s="3" style="left:1364px;top:446px;transform:rotate(0.1deg);transition-delay:330ms"><img src="'+EDA.m48_pca_counts+'" alt=""></div><div class="chip st" data-s="3" style="left:1504px;top:428px;transform:rotate(2.9deg);transition-delay:385ms"><img src="'+EDA.m41_composite_avg+'" alt=""></div><div class="chip st" data-s="4" style="left:391px;top:581px;transform:rotate(-4.2deg);transition-delay:0ms"><img src="'+EDA.m14_diagnostics+'" alt=""></div><div class="chip st" data-s="4" style="left:560px;top:587px;transform:rotate(-1.4deg);transition-delay:55ms"><img src="'+EDA.m19_practice_duration+'" alt=""></div><div class="chip st" data-s="4" style="left:699px;top:594px;transform:rotate(1.4deg);transition-delay:110ms"><img src="'+EDA.m23_practice_vs_exploit+'" alt=""></div><div class="chip st" data-s="4" style="left:868px;top:577px;transform:rotate(4.2deg);transition-delay:165ms"><img src="'+EDA.m25_phase_duration_variants+'" alt=""></div><div class="chip st" data-s="4" style="left:1035px;top:584px;transform:rotate(-2.9deg);transition-delay:220ms"><img src="'+EDA.m50_final_composite_dv+'" alt=""></div><div class="chip st" data-s="4" style="left:1204px;top:590px;transform:rotate(-0.1deg);transition-delay:275ms"><img src="'+EDA.m51_final_composite_dv+'" alt=""></div><div class="chip st" data-s="4" style="left:1343px;top:573px;transform:rotate(2.7deg);transition-delay:330ms"><img src="'+EDA.m52_final_composite_dv+'" alt=""></div><div class="chip st" data-s="4" style="left:1511px;top:580px;transform:rotate(-4.4deg);transition-delay:385ms"><img src="'+EDA.m21_tendency_dist+'" alt=""></div><div class="chip st" data-s="5" style="left:399px;top:714px;transform:rotate(-1.6deg);transition-delay:0ms"><img src="'+EDA.m6_pages+'" alt=""></div><div class="chip st" data-s="5" style="left:538px;top:707px;transform:rotate(1.2deg);transition-delay:55ms"><img src="'+EDA.m7_heatmap+'" alt=""></div><div class="chip st" data-s="5" style="left:707px;top:721px;transform:rotate(4.1deg);transition-delay:110ms"><img src="'+EDA.m11_network+'" alt=""></div><div class="chip st" data-s="5" style="left:874px;top:729px;transform:rotate(-3.1deg);transition-delay:165ms"><img src="'+EDA.m20_trial1+'" alt=""></div><div class="chip st" data-s="5" style="left:1043px;top:735px;transform:rotate(-0.3deg);transition-delay:220ms"><img src="'+EDA.m22_tendency_analysis+'" alt=""></div><div class="chip st" data-s="5" style="left:1182px;top:742px;transform:rotate(2.5deg);transition-delay:275ms"><img src="'+EDA.m24_phase_duration+'" alt=""></div><div class="chip st" data-s="5" style="left:1350px;top:725px;transform:rotate(-4.6deg);transition-delay:330ms"><img src="'+EDA.m31_participant_map+'" alt=""></div><div class="chip st" data-s="5" style="left:1518px;top:731px;transform:rotate(-1.8deg);transition-delay:385ms"><img src="'+EDA.m13_trial1+'" alt=""></div></div><div class="legend"><div class="lg st" data-s="1" style="top:244px">Four ways to define a switch</div><div class="lg st" data-s="2" style="top:389px">Four semantic models</div><div class="lg st" data-s="3" style="top:534px">Seven composite measures</div><div class="lg st" data-s="4" style="top:679px">Six robustness checks</div><div class="lg st" data-s="5" style="top:824px">Other outcomes, and who the person is</div></div>'+
       '<div class="verdict st" data-s="6"><div class="vcard">'+
         '<div class="vhl">80 numbered analyses. 135 charts and reports.</div>'+
@@ -1004,21 +1191,32 @@ const DECK=[
   cell({x:M,y:M,w:883,h:952,size:'col h',
     top:'<div class="badge">1</div>',
     hl:'It may only work where it was found',
-    vis:transferMini(779), visx:'bot'})+
-  cell({x:M+883+G,y:M,w:883,h:952,size:'col h st',attr:'data-s="1"',
+    body:'<div class="big">Priming has only been shown in memory search.</div>'+
+      '<div class="say" style="font-size:29px;margin-top:20px">Anagrams and verbal '+
+      'fluency. We are replicating that result now.</div>',
+    vis:transferMini(980), visx:'bot'})+
+  cell({x:M+883+G,y:M,w:883,h:952,size:'col st',attr:'data-s="1"',
     top:'<div class="badge">2</div>',
-    hl:'Priming may be the wrong instrument',
-    body:'<div class="big">People differ in how they search <span class="mk">by far</span> '+
-      'more than a short prime can move.</div>',
-    vis:overlapPlot(779), visx:'bot'})},
+    body:'<div class="rd"><span class="rdk">2A</span>'+
+      '<div class="rdh">There is no CESP</div>'+
+      '<div class="rdb">The domains never shared one process, so there was nothing for '+
+      'the manipulation to carry across.</div></div>'+
+      '<div class="rd"><span class="rdk">2B</span>'+
+      '<div class="rdh">There is a CESP, and the prime is too small to move it</div>'+
+      '<div class="rdb">People differ in how they search <span class="mk">by far</span> '+
+      'more than ten minutes of foraging can shift.</div></div>',
+    vis:overlapPlot(1100), visx:'bot'})},
 
 /* 25 */
 {act:'what is running now', html:
   cell({x:M,y:M,w:1792,h:884,
     hl:'Study 3: Ongoing',
-    vis:thesisArc(1688)})+
-  '<div class="pagefoot" style="top:986px">100 undergraduates at Indiana University '+
-  '&nbsp;·&nbsp; with Peter Todd &nbsp;·&nbsp; one-sided, Benjamini-Hochberg at q = .05</div>'},
+    say:'Examining whether stable individual differences underlie search in '+
+      'different domains.',
+    vis:sessionDesign(1688)})+
+  '<div class="pagefoot" style="top:986px">100 participants &nbsp;·&nbsp; with Peter '+
+  'Todd &nbsp;·&nbsp; three one-sided Spearman correlations, Benjamini-Hochberg at '+
+  'q = .05</div>'},
 
 /* 26 */
 {act:'thank you', html:

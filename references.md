@@ -20,7 +20,7 @@ at 1920 px wide, outer margin 64, gap between cells 26, dark circular badge `#1C
 | 9 | Hills, Todd & Goldstone (2008, 2010) — 41 and 67 participants |
 | 11 | Hart et al. (2017), *Creative foraging: an experimental paradigm for studying exploration and discovery*, PLOS ONE |
 | 12 | Hart et al. (2018), *Creative exploration as a scale-invariant search on a meaning landscape*, Nature Communications |
-| 18 | Kedrick et al. (2026), *Creative foraging and the explore–exploit trade-off in knowledge networks*, Cognition |
+| 19 | Kedrick et al. (2026), *Creative foraging and the explore–exploit trade-off in knowledge networks*, Cognition |
 
 ## Pre-registrations the slides are built from
 
@@ -30,10 +30,18 @@ at 1920 px wide, outer margin 64, gap between cells 26, dark circular badge `#1C
 - **Study 2 (Wikipedia Task)** — AsPredicted #284638, https://aspredicted.org/85tn5g.pdf.
   One confirmatory measure: the composite switching score (PC1 of three switch counts).
   One-sided Welch t-test; Wikipedia page-duration, topic and writing signals are its components.
-- **Study 3 (Battery)** — `Battery_Experiment_Pre_Registration_V6.docx`.
-  Confirmatory pair: Creative Foraging Game × Verbal Fluency Task, on three measures,
-  one-sided, Benjamini-Hochberg at q = .05. Wikipedia comparisons exploratory.
-  100 undergraduates at Indiana University; 80% power for r = .25, r = .29 after correction.
+- **Study 3 (Battery)** — AsPredicted #318840, filed 20 Oct 2026, and
+  `Battery_Experiment_Pre_Registration_V8.docx`. Three Spearman rank correlations between
+  the Creative Foraging Game and the Verbal Fluency Task, one per dependent variable,
+  one-sided in the positive direction, Benjamini-Hochberg at q = .05. Wikipedia comparisons
+  exploratory. 100 participants, 50 in each order, after exclusion; a university lab sample,
+  with Peter Todd at Indiana.
+  Order: Creative Foraging Game first and Verbal Fluency Task last, or the reverse; the
+  Wikipedia Task is always second, followed by an unrelated filler task; every session ends
+  with a questionnaire for that filler task, which is not part of the study.
+- **The Hills replication** — `Registered_Report_Hills_Replication___Elay_Guez___V3`,
+  spatial foraging into a repeated anagram task, N = 200 on Prolific. This is the replication
+  slide 25 refers to.
 
 ## Data the figures are computed from, not retyped
 
@@ -46,9 +54,43 @@ at 1920 px wide, outer margin 64, gap between cells 26, dark circular badge `#1C
 - **The EDA wall** — 40 charts taken from `wikipedia-task-analysis-engine/output/`, out of
   80 numbered analyses and 135 charts and reports in total.
 
+## How explore and exploit are separated in the spatial task
+
+There is no formula and no threshold on a single number. `m76_apply_model.py` trains a
+gradient-boosted classifier on hand-labelled segments and applies it to movement features:
+angular speed, sinuosity (path over displacement), radius of gyration, first-passage time and
+resource density, each in a rolling window, smoothed, with a decision threshold of 0.45.
+Only what sits on top of those labels is arithmetic:
+
+- **bout length** — the end minus the start of one unbroken run of the same label.
+- **share of circling** — total time labelled exploit over the total labelled time
+  (`pct_time_exploit`). Circling is what drives that label, through angular speed and
+  sinuosity, but the variable is not literally a count of circles.
+
+Slides 14 and 15 say this in those words. Slide 15 names the classifier out loud.
+
+## The Study 2 session timeline
+
+`tools/gen_wiki_timeline.py` builds `assets/gen/wiki_timeline.jpg` from the analysis engine's
+`data/cleaned_new/Game.csv`. It reads that file and writes nothing back to it. Each row opens
+with a grey **page 0**, the stretch from the start of the trial to the first article opened,
+which is the participant reading the question and running the first search; drawing it makes
+every row start flush at zero. Colours are one per article, reused when a participant returns
+to a page they have already read. The ten participants are chosen to span few to many pages.
+
 ## Conventions used in the two results charts
 
 Every effect size is **clumpy minus diffuse**, so the axis can be labelled by group rather than by
 hypothesis: left is higher in diffuse, right is higher in clumpy. The shaded band is the range of
 effects the sample could not have detected: d = 0.38 for Study 1 and d = 0.48 for Study 2, at 80%
 power. Whiskers are 95% confidence intervals.
+
+A red dot marks the predicted side at a fixed ±0.60. It is a direction, not a size. Both charts
+reveal in two steps: the predictions alone, then the measured effects and the band.
+
+Study 2's hypothesis, from AsPredicted #284638: participants in the diffuse condition will
+**switch more** during the Wikipedia Task than participants in the clumpy condition. So every
+switching measure is predicted left of zero. The **reading-only streak** is the mean run of
+consecutive pages with no writing, so more switching makes it shorter and the same hypothesis
+puts it right of zero. That measure is exploratory: the pre-registration names only page
+duration, semantic distance and writing, and the slide says so.

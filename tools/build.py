@@ -1,5 +1,5 @@
 import base64, json, pathlib
-here = pathlib.Path(__file__).parent
+here = pathlib.Path(__file__).parent.parent
 def b64(p, mime): return "data:%s;base64,%s" % (mime, base64.b64encode((here/p).read_bytes()).decode())
 t = (here/"bento.html").read_text()
 t = t.replace('<link rel="stylesheet" href="assets/fonts2/embed4.css">',
