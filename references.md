@@ -20,6 +20,7 @@ at 1920 px wide, outer margin 64, gap between cells 26, dark circular badge `#1C
 | 9 | Hills, Todd & Goldstone (2008, 2010) — 41 and 67 participants |
 | 11 | Hart et al. (2017), *Creative foraging: an experimental paradigm for studying exploration and discovery*, PLOS ONE |
 | 12 | Hart et al. (2018), *Creative exploration as a scale-invariant search on a meaning landscape*, Nature Communications |
+| 13 | Hart et al. (2017), Figure 4, *Creative foraging*, PLOS ONE. Taken from the paper's own PDF, `10.1371/journal.pone.0182133.g004`. The inset bar chart (minimal-to-actual path length ratio) and the figure's one-line caption were painted out; the caption now runs as the slide's subtitle. PLOS ONE is CC BY. |
 | 19 | Kedrick et al. (2026), *Creative foraging and the explore–exploit trade-off in knowledge networks*, Cognition |
 
 ## Pre-registrations the slides are built from

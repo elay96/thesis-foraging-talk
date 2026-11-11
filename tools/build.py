@@ -27,6 +27,7 @@ for key, path, mime in [
     ("__CANOPY_D__","assets/gen/canopy_diffuse.jpg","image/jpeg"),
     ("__CFG__","assets/lib/cfg_strip.jpg","image/jpeg"),
     ("__CFGCAT__","assets/lib/cfg_categories.png","image/png"),
+    ("__CFGPATH__","assets/lib/cfg_paths.png","image/png"),
     ("__SFGFLOW__","assets/lib/sfg_flow.jpg","image/jpeg"),
     ("__SFG__","assets/lib/sfg_arena.png","image/png"),
     ("__WIKI__","assets/lib/m6_pages.jpg","image/jpeg"),
@@ -35,7 +36,7 @@ for key, path, mime in [
     ("__VID_C__","assets/gen/clumpy.mp4","video/mp4"),
     ("__VID_D__","assets/gen/diffuse.mp4","video/mp4")]:
     t = t.replace(key, b64(path, mime))
-for m in ("__MONKEY__","__LOGO","__F_","__BANANA","__CANOPY","__CFG__","__SFG","__WIKI__","__KFT__","__WTL__","__EDA__","__OVL__","__VID_","assets/"):
+for m in ("__MONKEY__","__LOGO","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__EDA__","__OVL__","__VID_","assets/"):
     assert m not in t, "unreplaced "+m
 (here/"Grove_Bento.html").write_text(t)
 print("Grove_Bento.html", (here/"Grove_Bento.html").stat().st_size//1024, "KB")
