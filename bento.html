@@ -68,6 +68,7 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .fml .fv i{font-style:normal;color:var(--mut)}
 .hide1{opacity:1;transition:opacity .3s ease}
 .sl.step1 .hide1{opacity:0}
+.mark{background:linear-gradient(transparent 46%,#9FE3D6 46%,#9FE3D6 86%,transparent 86%);padding:0 .05em}
 .st{opacity:0;transform-origin:50% 50%}
 .chip.st{transform:translateY(-44px) scale(1.04) rotate(0deg)!important}
 .sl.on .st{transition:opacity .34s ease, transform .40s cubic-bezier(.2,1.2,.4,1)}
@@ -912,6 +913,189 @@ function searchKinds(w){
   return s+'</svg>';
 }
 
+/* ---- the opening three: axioms and the decoy ---- */
+function axioms(w, stepped){
+  /* Three axioms, one drawing language. Each option keeps its own colour across
+     the two cards that show options, so A is always red, B always blue, C always
+     yellow. The third card is outlined, because the next slide opens it up. */
+  const BW=(w-2*48)/3, BH=660, EDGE='#C3CDD5', INK='#13171A';
+  const RED='#E8615C', BLU='#2E96CF', YEL='#F5D23F',
+        GOLD='#F0CE52', GOLDS='#D3AC2B';
+
+  function disc(cx,cy,r,fill,label,ring){
+    let g='';
+    if(ring) g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+9)+'" fill="none" stroke="'+
+      fill+'" stroke-width="4" opacity="0.5"/>';
+    g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'"/>';
+    /* yellow needs dark type; red and blue need white */
+    if(label) g+='<text x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle" font-size="38" '+
+      'font-weight="700" fill="'+(fill===YEL?'#6B5A06':'#FFFFFF')+'">'+label+'</text>';
+    return g;
+  }
+  function gt(x,y){
+    return '<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" font-size="50" '+
+      'font-weight="500" fill="#A6B0B8">&gt;</text>';
+  }
+
+  /* 1 · monotonicity: more of the same good beats less of it */
+  function picMore(cx0,cy){
+    const RX=64, RY=19, TH=23, GAP=29, base=cy+46;
+    function stack(cx,n){
+      let g='';
+      for(let i=0;i<n;i++){
+        const y=base-i*GAP;
+        g+='<path d="M '+(cx-RX)+' '+y+' L '+(cx-RX)+' '+(y+TH)+' A '+RX+' '+RY+
+           ' 0 0 0 '+(cx+RX)+' '+(y+TH)+' L '+(cx+RX)+' '+y+' Z" fill="'+GOLDS+'"/>'+
+           '<ellipse cx="'+cx+'" cy="'+y+'" rx="'+RX+'" ry="'+RY+'" fill="'+GOLD+
+           '" stroke="'+GOLDS+'" stroke-width="2.5"/>';
+      }
+      return g;
+    }
+    return stack(cx0-154,5)+gt(cx0,base-52)+stack(cx0+154,2);
+  }
+
+  /* 2 · transitivity: A beats B, B beats C, so A beats C */
+  function picTrans(cx0,cy){
+    const r=38, dx=112, pitch=88, top=cy-142+r;
+    let g=disc(cx0-dx,top,r,RED,'A')+gt(cx0,top)+disc(cx0+dx,top,r,BLU,'B')+
+          disc(cx0-dx,top+pitch,r,BLU,'B')+gt(cx0,top+pitch)+
+          disc(cx0+dx,top+pitch,r,YEL,'C');
+    g+='<line x1="'+(cx0-dx-r-20)+'" y1="'+(top+pitch+60)+'" x2="'+(cx0+dx+r+20)+
+       '" y2="'+(top+pitch+60)+'" stroke="'+EDGE+'" stroke-width="3"/>';
+    g+=disc(cx0-dx,top+2*pitch+32,r,RED,'A')+gt(cx0,top+2*pitch+32)+
+       disc(cx0+dx,top+2*pitch+32,r,YEL,'C');
+    return g;
+  }
+
+  /* 3 · IIA: a yellow newcomer joins, and red still wins */
+  function picCtx(cx0,cy){
+    const r=38, pw=396, ph=112, top=cy-140;
+    function pill(y,cols){
+      let g='<rect x="'+(cx0-pw/2)+'" y="'+y+'" width="'+pw+'" height="'+ph+'" rx="'+
+        (ph/2)+'" fill="#F4F7F9" stroke="'+EDGE+'" stroke-width="3" '+
+        'stroke-dasharray="10 10"/>';
+      const sp=108, x0=cx0-(cols.length-1)*sp/2;
+      cols.forEach(function(c,i){ g+=disc(x0+i*sp,y+ph/2,r,c[0],c[1],i===0); });
+      return g;
+    }
+    let g=pill(top,[[RED,'A'],[BLU,'B']]);
+    g+='<path d="M '+cx0+' '+(top+ph+14)+' L '+cx0+' '+(top+ph+38)+'" stroke="#A6B0B8" '+
+       'stroke-width="5" stroke-linecap="round"/>'+
+       '<path d="M '+(cx0-14)+' '+(top+ph+30)+' L '+cx0+' '+(top+ph+48)+' L '+(cx0+14)+
+       ' '+(top+ph+30)+'" fill="none" stroke="#A6B0B8" stroke-width="5" '+
+       'stroke-linecap="round" stroke-linejoin="round"/>';
+    g+=pill(top+ph+56,[[RED,'A'],[BLU,'B'],[YEL,'C']]);
+    return g;
+  }
+
+  const A=[[['Monotonicity'],'More is better than less.',picMore,null],
+           [['Transitivity'],'Preferences do not loop.',picTrans,null],
+           [['Independence of irrelevant','alternatives (IIA)'],
+            'A new option, same ranking.',picCtx,'#39414A']];
+  let s='<svg viewBox="0 0 '+w+' '+(BH+20)+'">';
+  A.forEach(function(a,i){
+    const x=i*(BW+48), cx0=x+BW/2, tl=a[0], fs=(tl.length>1)?34:40, mark=a[3];
+    let c='<rect x="'+(x+(mark?2:0))+'" y="'+(mark?2:0)+'" width="'+(BW-(mark?4:0))+
+       '" height="'+(BH-(mark?4:0))+'" rx="34" fill="#FFFFFF"'+
+       (mark?' stroke="'+mark+'" stroke-width="3"':'')+'/>';
+    const t0=(tl.length>1)?98:120;
+    tl.forEach(function(l,k){
+      c+='<text x="'+cx0+'" y="'+(t0+k*46)+'" text-anchor="middle" font-size="'+fs+
+         '" font-weight="600" fill="'+(mark?mark:'#111315')+'">'+l+'</text>';
+    });
+    c+='<text x="'+cx0+'" y="214" text-anchor="middle" font-size="30" '+
+       'fill="var(--say)">'+a[1]+'</text>';
+    c+=a[2](cx0, 442);   /* one centre line, 142px of picture either side */
+    /* one card per click: the first is there from the start */
+    s += (stepped && i) ? '<g class="st" data-s="'+i+'">'+c+'</g>' : c;
+  });
+  return s+'</svg>';
+}
+function decoy(w, stepped){
+  /* The Economist subscription study. Two environments, the same two real options
+     in both, and the third one that nobody takes. Figures as reported in Ariely. */
+  const GAP=140, CW1=628, CW2=w-CW1-GAP, PANH=548, BASE=404, RED='#E8615C';
+  const INK='#2F3A42', OFF='#AFB8BF';
+
+  function laptop(cx, by, s, dead){
+    /* screen on a wedge base */
+    const sw=s, sh=s*0.64, body=dead?'#C6CED4':INK, glass=dead?'#E8EDF0':'#DCE6EC';
+    const ty=by-sh-s*0.17;
+    return '<rect x="'+(cx-sw/2)+'" y="'+ty+'" width="'+sw+'" height="'+sh+'" rx="'+
+      (s*0.07)+'" fill="'+body+'"/>'+
+      '<rect x="'+(cx-sw/2+s*0.06)+'" y="'+(ty+s*0.06)+'" width="'+(sw-s*0.12)+
+      '" height="'+(sh-s*0.12)+'" rx="'+(s*0.03)+'" fill="'+glass+'"/>'+
+      '<path d="M '+(cx-sw*0.66)+' '+by+' L '+(cx-sw/2+s*0.02)+' '+(ty+sh)+' L '+
+      (cx+sw/2-s*0.02)+' '+(ty+sh)+' L '+(cx+sw*0.66)+' '+by+' Z" fill="'+body+
+      '" stroke="'+body+'" stroke-width="'+(s*0.07)+'" stroke-linejoin="round"/>';
+  }
+  function paper(cx, by, s, dead){
+    /* a folded newspaper, tilted a touch */
+    const pw=s*0.92, ph=s*1.02, x=cx-pw/2, y=by-ph,
+          edge=dead?'#CFD7DD':'#9EAAB3', fill='#FFFFFF',
+          bar=dead?'#DDE3E8':INK, txt=dead?'#E4E9ED':'#C2CBD2';
+    let g='<g transform="rotate(-5 '+cx+' '+(by-ph/2)+')">'+
+      '<rect x="'+(x+s*0.05)+'" y="'+(y+s*0.05)+'" width="'+pw+'" height="'+ph+'" rx="4" '+
+      'fill="'+(dead?'#EEF2F5':'#E7ECF0')+'"/>'+
+      '<rect x="'+x+'" y="'+y+'" width="'+pw+'" height="'+ph+'" rx="4" fill="'+fill+
+      '" stroke="'+edge+'" stroke-width="2.5"/>'+
+      '<rect x="'+(x+pw*0.12)+'" y="'+(y+ph*0.12)+'" width="'+(pw*0.76)+'" height="'+
+      (ph*0.12)+'" rx="2" fill="'+bar+'"/>';
+    for(let i=0;i<5;i++)
+      g+='<rect x="'+(x+pw*0.12)+'" y="'+(y+ph*(0.34+i*0.11))+'" width="'+
+         (pw*(i===4?0.44:0.76))+'" height="'+(ph*0.055)+'" rx="2" fill="'+txt+'"/>';
+    return g+'</g>';
+  }
+  function both(cx, by, s, dead){
+    return paper(cx-s*0.40, by, s*0.82, dead)+laptop(cx+s*0.40, by, s*0.82, dead);
+  }
+
+  function item(cx, kind, name, price, pct, dead){
+    const S=150;
+    let g = kind==='laptop' ? laptop(cx,BASE,S,dead)
+          : kind==='paper'  ? paper(cx,BASE,S,dead)
+          : both(cx,BASE,S,dead);
+    const ink = dead ? OFF : '#13171A';
+    /* the share sits above the thing it describes */
+    g+='<text x="'+cx+'" y="196" text-anchor="middle" font-size="64" '+
+       'font-weight="700" fill="'+(dead?OFF:RED)+'">'+pct+'</text>'+
+       '<text x="'+cx+'" y="'+(BASE+58)+'" text-anchor="middle" font-size="30" '+
+       'fill="'+ink+'">'+name+'</text>'+
+       '<text x="'+cx+'" y="'+(BASE+106)+'" text-anchor="middle" font-size="34" '+
+       'font-weight="600" fill="'+ink+'">'+price+'</text>';
+    return g;
+  }
+  function panel(x, pw, word, items){
+    let g='<rect x="'+x+'" y="0" width="'+pw+'" height="'+PANH+'" rx="34" '+
+      'fill="#FFFFFF"/>'+
+      /* a quiet number in the corner, nothing more */
+      '<text x="'+(x+48)+'" y="98" font-size="62" font-weight="700" '+
+      'fill="#CBD3D9">'+word+'</text>';
+    const sp = items.length===2 ? 276 : 252;
+    const x0 = x+pw/2-(items.length-1)*sp/2;
+    items.forEach(function(it,i){ g+=item(x0+i*sp, it[0], it[1], it[2], it[3], it[4]); });
+    return g;
+  }
+
+  let s='<svg viewBox="0 0 '+w+' 560">';
+  s+=panel(0,CW1,'1',
+      [['laptop','Digital only','$59','68%',false],
+       ['both','Print + digital','$125','32%',false]]);
+  /* the arrow sits in the middle of the gap, at half the panel height */
+  const ax=CW1+GAP/2, ay=PANH/2;
+  const turn='<path d="M '+(ax-36)+' '+ay+' L '+(ax+36)+' '+ay+'" stroke="'+RED+'" '+
+     'stroke-width="7" stroke-linecap="round"/>'+
+     '<path d="M '+(ax+12)+' '+(ay-24)+' L '+(ax+40)+' '+ay+' L '+(ax+12)+' '+(ay+24)+
+     '" fill="none" '+
+     'stroke="'+RED+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  const right=panel(CW1+GAP,CW2,'2',
+      [['laptop','Digital only','$59','16%',false],
+       ['paper','Print only','$125','0%',true],
+       ['both','Print + digital','$125','84%',false]]);
+  s += stepped ? '<g class="st" data-s="1">'+turn+right+'</g>' : (turn+right);
+  return s+'</svg>';
+}
+
 /* ================================ slides ================================ */
 const M=64, G=26, rc=rng(5), rd=rng(29), rg=rng(17);
 
@@ -997,6 +1181,27 @@ const DECK=[
       '<img class="logo" src="'+LOGO+'" alt="Technion"></div>'})},
 
 /* 2 */
+{act:'the rational consumer', steps:2, html:
+  cell({x:M,y:M,w:1792,h:884,
+    hl:'The rational consumer',
+    vis:axioms(1688,true)})},
+
+/* 3 */
+{act:'the environment decides', steps:1, html:
+  cell({x:M,y:M,w:1792,h:884,
+    hl:'The environment decides',
+    say:'Same options, same prices, different choice (the decoy effect).',
+    vis:decoy(1688,true)})+
+  '<div class="pagefoot" style="top:986px">The Economist &nbsp;·&nbsp; '+
+  'Ariely (2008) &nbsp;·&nbsp; 100 MIT students</div>'},
+
+/* 4 */
+{act:'search has a name', html:
+  cell({x:M,y:M,w:1792,h:952,size:'xl center',
+    hl:'Every choice begins with a search.<br>Evolution researchers named that search '+
+       'in 1966: <span class="mark">foraging</span>.'})},
+
+/* 5 */
 {act:'the grove', html:
   photoCell({x:M,y:M,w:1792,h:952,shot:CANOPY_W,
     hl:'Foraging',
