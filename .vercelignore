@@ -5,3 +5,6 @@ tools/
 bento.html
 shotsB/
 *.tar.gz
+
+# frozen work, kept for the record and never shipped
+_attic/
