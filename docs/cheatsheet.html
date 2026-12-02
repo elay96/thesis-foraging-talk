@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheat Sheet &mdash; הרצאת התזה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9; --card: #ffffff; --text: #1a1a1a; --text-secondary: #5a5a5a;
+    --border: #e8e5e1;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.08); --radius: 12px;
+    --green: #166534; --green-bg: #dcfce7; --green-border: #86efac;
+    --yellow: #854d0e; --yellow-bg: #fef9c3; --yellow-border: #fde047;
+    --red: #991b1b; --red-bg: #fee2e2; --red-border: #fca5a5;
+    --blue: #1e40af; --blue-bg: #dbeafe; --blue-border: #93c5fd;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Heebo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(250,250,249,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 24px; }
+  .nav-inner { max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-inner a { text-decoration: none; font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); white-space: nowrap; padding: 5px 12px; border-radius: 20px; transition: background 0.15s, color 0.15s; }
+  .nav-inner a:hover { background: #f0eee9; color: var(--text); }
+  .nav-sep { color: var(--border); font-size: 0.85rem; user-select: none; }
+
+  .page-body { padding: 40px 24px 80px; }
+  .container { max-width: 880px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 56px; padding-bottom: 40px; border-bottom: 2px solid var(--border); }
+  header h1 { font-family: 'Rubik', sans-serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+  header .subtitle { font-size: 1rem; color: var(--text-secondary); font-weight: 300; }
+
+  .section { margin-bottom: 64px; }
+  .section-heading { font-family: 'Rubik', sans-serif; font-size: 1.45rem; font-weight: 700; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .section-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--text); color: white; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+  .slide-tag { margin-right: auto; font-family: 'Rubik', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); background: #f0eee9; border: 1px solid var(--border); border-radius: 20px; padding: 3px 12px; white-space: nowrap; }
+
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 16px; border: 1px solid var(--border); }
+  .card:hover { box-shadow: var(--shadow-lg); }
+  .card-title { font-family: 'Rubik', sans-serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
+  .card p { color: var(--text-secondary); margin-bottom: 8px; font-size: 0.95rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul, .card ol { margin: 8px 0 0 0; padding-right: 20px; color: var(--text-secondary); font-size: 0.95rem; }
+  .card li { margin-bottom: 8px; }
+  .card strong { color: var(--text); }
+
+  code { direction: ltr; display: inline-block; background: #f4f3f1; border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-family: 'Courier New', Courier, monospace; font-size: 0.86em; color: var(--text); }
+  pre { direction: ltr; text-align: left; background: #f4f3f1; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-family: 'Courier New', Courier, monospace; font-size: 0.88rem; line-height: 1.9; margin: 12px 0; }
+
+  .say { direction: ltr; text-align: left; background: #f4fbf7; border-left: 4px solid var(--green-border); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 12px 0; font-size: 0.98rem; color: #14532d; font-weight: 500; }
+  .say .lbl { display: block; direction: rtl; text-align: right; font-family: 'Rubik', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--green); opacity: 0.75; margin-bottom: 6px; }
+
+  .callout { background: #f4f3f1; border-right: 4px solid var(--border); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 12px 0; font-size: 0.92rem; color: var(--text-secondary); }
+  .callout strong { color: var(--text); }
+  .callout.info { background: var(--blue-bg); border-right-color: var(--blue-border); }
+  .callout.warn { background: var(--yellow-bg); border-right-color: var(--yellow-border); }
+
+  .badge { display: inline-block; font-size: 0.73rem; font-weight: 600; padding: 2px 10px; border-radius: 20px; white-space: nowrap; }
+  .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+  .badge-grey { background: #f0eee9; color: var(--text-secondary); border: 1px solid var(--border); }
+
+  .stat-row { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.93rem; color: var(--text-secondary); margin-bottom: 6px; align-items: center; }
+  .sub-div { margin-top: 14px; padding-right: 14px; border-right: 3px solid var(--yellow-border); }
+  .sub-div strong { color: var(--text); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+  th { font-family: 'Rubik', sans-serif; font-weight: 600; color: var(--text); font-size: 0.82rem; }
+  td.num { direction: ltr; text-align: left; font-family: 'Courier New', Courier, monospace; font-size: 0.86rem; white-space: nowrap; }
+  td strong { color: var(--text); }
+
+  .bottom-line { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid var(--blue-border); border-radius: var(--radius); padding: 24px 28px; margin-bottom: 16px; }
+  .bottom-line .card-title { color: var(--blue); }
+  .bottom-line ol { padding-right: 22px; color: var(--text); }
+  .bottom-line ol li { margin-bottom: 10px; font-size: 0.97rem; line-height: 1.65; }
+
+  .q { font-family: 'Rubik', sans-serif; font-size: 1.02rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .q .qn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); font-size: 0.78rem; margin-left: 8px; }
+
+  @media print { nav { display: none; } .card { box-shadow: none; break-inside: avoid; } body { background: white; } .section { margin-bottom: 36px; } }
+  @media (max-width: 600px) { header h1 { font-size: 1.6rem; } .section-heading { font-size: 1.2rem; } .slide-tag { display: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#bottom-line">שורה תחתונה</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#s1">שקף 1</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#s6">שקף 6</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#s13">שקף 13</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#s15">שקף 15</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#s16">תוצאות 1</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#s22">תוצאות 2</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#faq">שאלות</a>
+    <span class="nav-sep">&middot;</span>
+    <a href="#numbers">מספרים</a>
+  </div>
+</nav>
+
+<div class="page-body">
+<div class="container">
+
+<header>
+  <h1>Cheat Sheet &mdash; הרצאת התזה</h1>
+  <div class="subtitle">מה להגיד על כל שקף, איך כל מדד חושב, ומה ישאלו אותך</div>
+</header>
+
+<section class="section" id="bottom-line">
+  <h2 class="section-heading"><span class="section-num">0</span>שורה תחתונה</h2>
+  <div class="bottom-line">
+    <div class="card-title">שלושת המשפטים שנושאים את כל ההרצאה</div>
+    <ol>
+      <li><strong>המניפולציה עבדה, וחזק.</strong> הסביבה הקלאמפית הכפילה פי שלושה ויותר את הזמן שאנשים בילו בניצול כתם: 53.5% מול 14.7%, d = 2.30. זה לא רמז עדין, זה האפקט הגדול ביותר בכל התזה.</li>
+      <li><strong>ההעברה למטלות האחרות היא אפס.</strong> אף אחד מהמדדים שנרשמו מראש, לא בחיפוש היצירתי ולא בחיפוש המידע, אינו ניתן להבחנה מאפס. רווחי הסמך מצרים את האפקט בכיוון שחזינו לפחות מ-0.33 במחקר 1 ולפחות מ-0.25 במחקר 2.</li>
+      <li><strong>זו אמירה מוגבלת ולא הוכחה.</strong> הטענה היא לא "אין תהליך מרכזי", אלא: אם יש העברה בין מרחבי חיפוש, היא קטנה בהרבה ממה שהספרות מניחה, וסביר שהיא לא נשלטת על ידי אותה ידית.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="s1">
+  <h2 class="section-heading"><span class="section-num">1</span>הפתיחה<span class="slide-tag">שקף 1 &middot; Title</span></h2>
+
+  <div class="card">
+    <div class="card-title">לפני שאתה מתקדם: תריץ את מטלת ה-ANIMALS</div>
+    <p>אל תתחיל מהשקף. תבקש מהקהל לעשות את זה איתך, 45 עד 60 שניות, בראש או בקול. זה מכניס את החדר לקצב ונותן לך תופעה משותפת שאפשר להצביע עליה בכל שאר ההרצאה.</p>
+    <div class="say"><span class="lbl">תגיד</span>
+      "Before I show you anything, do this with me. For the next minute, name as many animals as you can. Out loud, in your head, whatever. Go."
+      <br><br>
+      "&hellip; Stop. Notice what just happened to you. You did not produce animals at a steady rate. You got a burst: dog, cat, horse, cow. Then nothing. Then a jump: shark, dolphin, whale. Burst, pause, jump. You exhausted a patch and you moved."
+      <br><br>
+      "That pattern is the whole talk. The question is whether the thing that made you jump there is the same thing that makes you walk away from a berry bush, or close a Wikipedia tab."
+    </div>
+    <div class="callout info"><strong>למה זה עובד:</strong> מטלת שטף סמנטי מייצרת בדיוק את מבנה האשכול-ומעבר שאתה מודד בכל שלוש המטלות. אם מישהו שואל מאיפה זה, התשובה היא Hills, Jones &amp; Todd (2012), Psychological Review, "Optimal foraging in semantic memory", שהראו שעזיבת אשכול בשטף סמנטי עקבית עם משפט הערך השולי.</div>
+    <div class="callout warn"><strong>תזמון:</strong> אל תיתן לזה לרוץ יותר מדקה, ואל תבקש מאנשים לדווח כמה הם אמרו. המטרה היא תחושה, לא נתונים. מיד אחרי זה תעלה את שקף 2 (the grove).</div>
+  </div>
+</section>
+
+<section class="section" id="s6">
+  <h2 class="section-heading"><span class="section-num">2</span>Social search<span class="slide-tag">שקף 6 &middot; Search is everywhere</span></h2>
+
+  <div class="card">
+    <div class="card-title">הדוגמה שחסרה לך</div>
+    <p>בשקף יש שישה סוגי חיפוש, ולכל אחד מילה אחת. ל-Social search כתוב "people". זו הדוגמה שתגיד עליה.</p>
+    <div class="say"><span class="lbl">תגיד</span>
+      "Social search: you need someone who knows how to do mixed models. You ask the person sitting next to you. They do not know, but they know someone. You ask that person. At some point you stop working your own network and post it to a mailing list. That is leaving a patch."
+    </div>
+    <div class="callout"><strong>גיבוי אם זה לא מתחבר:</strong> גיוס עובדים (לסרוק עוד קורות חיים או להתקדם עם המועמד שבידך), או אפליקציות היכרויות (להמשיך לשוחח עם מי שכבר התאים או להחליק הלאה). שתיהן מוחשיות מיד, רק זכור שהן פחות מתאימות לחדר אקדמי.</div>
+    <div class="callout info"><strong>המשפט שמחבר חזרה:</strong> "Six domains, one shape: work the patch, feel the returns drop, move. The literature treats these as six literatures. My question is whether they are one."</div>
+  </div>
+</section>
+
+<section class="section" id="s13">
+  <h2 class="section-heading"><span class="section-num">3</span>שני השלבים, מצוירים<span class="slide-tag">שקף 13 &middot; Hart et al. 2017, Fig. 4</span></h2>
+
+  <div class="card">
+    <div class="card-title">הגרסה הקצרה, ארבעה משפטים</div>
+    <p>זה השקף הכי טכני בחלק הראשון. אל תספר את כל האלגוריתם מהבמה. תספר מה הציור מראה, תגיד איך זה הופך למספר, ותמשיך.</p>
+    <div class="say"><span class="lbl">תגיד</span>
+      "This is one player's session, from Hart's original paper. Time runs left to right, every grey dot is one move of one block."
+      <br><br>
+      "The coloured dots are the moments they saved a shape to the gallery. When saves come close together, they are working one family of shapes. That is an exploitation cluster. The long loops between clusters, where nothing gets saved, are exploration."
+      <br><br>
+      "So for every player I get two numbers: how long their exploitation runs are, and how long their exploration runs are, both in moves."
+      <br><br>
+      "Those two numbers are what the whole of Study 1 is built on."
+    </div>
+
+    <div class="sub-div">
+      <strong>מה אתה מחפש כאן, במשפט אחד</strong>
+      <div class="say"><span class="lbl">תגיד</span>
+        "What I am looking for is simple: does a diffuse environment make people cut both phases short? If one process governs search everywhere, the environment I set in the spatial game should still be pushing on these two numbers."
+      </div>
+    </div>
+
+    <div class="sub-div">
+      <strong>הנוסחה, אם שואלים</strong>
+      <p>קודם מתקננים את שני המספרים לציוני z על פני כל המדגם, ואז מסובבים אותם ב-45 מעלות:</p>
+<pre>g  (switching rate)    = -(1/&radic;2)&middot;z(median explore steps) - (1/&radic;2)&middot;z(median exploit steps)
+
+&alpha;  (tendency to exploit) =  (1/&radic;2)&middot;z(median exploit steps) - (1/&radic;2)&middot;z(median explore steps)</pre>
+      <p>קריאה בקול: <strong>שני השלבים קצרים = switching rate גבוה.</strong> הסיבוב ב-45 מעלות נותן שני צירים ניצבים מאותם שני מספרים, ו-1/&radic;2 קיים כדי להשאיר את התוצאה באותו קנה מידה כמו גרסת ה-PCA של Hart.</p>
+      <div class="callout warn"><strong>תיקון חשוב שכדאי לומר בעצמך לפני שישאלו:</strong> זה לא ספירה של מעברים ליחידת זמן. זה ציון מורכב מתוקנן. אם תגיד "rate" בלי להסביר, מישהו בחדר ידמיין מעברים לדקה, וזה לא מה שהמדד הזה מודד.</div>
+      <div class="callout"><strong>איך מזוהה אשכול:</strong> השמירות לגלריה הן העוגנים. פערי הזמן בין שמירות עוקבות מקובצים לרצפים לא עולים, פעמיים. אשכול של <strong>שלוש שמירות או יותר</strong> נחשב ניצול, וכל מה שביניהם הוא חקירה. הפרמטר הזה הוא <code>MIN_SAVE_FOR_EXPLOIT: 3</code> בברירת המחדל של CFGpy, לא בחירה שלנו.</div>
+      <div class="callout info"><strong>המספרים במדגם שלך (N = 212):</strong> חציון אורך חקירה 8.25 מהלכים, חציון אורך ניצול 11 מהלכים, חציון 8 אשכולות לשחקן, חציון 46 צורות שנשמרו.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s15">
+  <h2 class="section-heading"><span class="section-num">4</span>בדיקת המניפולציה<span class="slide-tag">שקף 15 &middot; השני הוסתר</span></h2>
+
+  <div class="card">
+    <div class="card-title">למה שקף אחד מספיק</div>
+    <p>שני השקפים אמרו את אותו דבר. הראשון אומר <em>כמה</em> מהזמן אנשים ביזבזו על כתם, השני אומר <em>באיזה אורך מנות</em>. אם הראשון מראה d = 2.30, השני לא מוסיף טענה חדשה, הוא רק מוסיף שלושים שניות ועוד הזדמנות לבלבל. <strong>השני כעת מוסתר בקוד, לא נמחק</strong>, אז אפשר להחזיר אותו בשנייה אם אחד מהמנחים מבקש.</p>
+
+    <div class="say"><span class="lbl">תגיד</span>
+      "Before I show you any result, I owe you proof that the environment did anything at all."
+      <br><br>
+      "A classifier labels every moment of movement as either circling a patch or travelling between patches. In the clumpy world, people spent 53.5% of the session circling. In the diffuse world, 14.7%."
+      <br><br>
+      "That is a Cohen's d of 2.3. It is, by a wide margin, the largest effect in this thesis. The manipulation is not subtle and it is not in question."
+      <br><br>
+      "So everything you see from here on is a null in a setting where the environment definitely moved people."
+    </div>
+
+    <div class="sub-div">
+      <strong>אם שואלים איך מסווגים "circling"</strong>
+      <p>מסווג Gradient Boosting שאומן על קטעים שסומנו ידנית, על 17 מאפייני תנועה: מהירות זוויתית, סינואוזיות, מהירות רגעית ושונותה, מרחק למשאב הקרוב, צפיפות משאבים ברדיוסים 30/60/100, זמן מאז המשאב האחרון, תזוזה ואורך מסלול בשתי שניות, רדיוס הסיבוב, שונות כיוון, ו-first passage time ל-30 ו-50. ההחלטה מוחלקת בחלון של כ-7 שניות, סף 0.45.</p>
+      <div class="callout"><strong>N כאן:</strong> 132 משתתפים, 72 קלאמפי ו-60 דיפיוז. אלה המשתתפים של הרצת מחקר 2 ששיחקו גם את המשחק המרחבי. זה כתוב בפוטר של השקף, אל תברח מזה.</div>
+    </div>
+
+    <div class="sub-div">
+      <strong>הנתון השמור בכיס, אם מבקשים עוד ראיה</strong>
+      <table>
+        <tr><th>מדד</th><th>קלאמפי</th><th>דיפיוז</th><th>d</th></tr>
+        <tr><td>אורך מנת חקירה (שניות)</td><td class="num">17.6</td><td class="num">43.0</td><td class="num">-2.16</td></tr>
+        <tr><td>אורך מנת ניצול (שניות)</td><td class="num">22.8</td><td class="num">10.4</td><td class="num">+1.53</td></tr>
+        <tr><td>מספר מעברים בסבב</td><td class="num">2.44</td><td class="num">1.39</td><td class="num">+1.01</td></tr>
+      </table>
+      <p style="margin-top:10px">כלומר בסביבה הדיפיוזית מנות החקירה ארוכות פי שתיים וחצי, ומנות הניצול קצרות בחצי. בדיוק מה שתיאוריית הליקוט חוזה.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s16">
+  <h2 class="section-heading"><span class="section-num">5</span>תוצאות מחקר 1<span class="slide-tag">שקף 16 (היה 17)</span></h2>
+
+  <div class="card">
+    <div class="card-title">מה חזינו ומה קיבלנו</div>
+    <p>חזינו יותר החלפות ושלבים קצרים יותר בתנאי הדיפיוז. אף אחד משלושת המדדים הרשומים מראש אינו ניתן להבחנה מאפס. <span class="badge badge-grey">N = 212 &middot; 104 clumpy, 108 diffuse</span></p>
+    <table>
+      <tr><th>מדד</th><th>d</th><th>95% CI</th><th>סטטוס</th></tr>
+      <tr><td><strong>Switching rate</strong></td><td class="num">-0.056</td><td class="num">[-0.33, +0.21]</td><td><span class="badge badge-blue">pre-reg</span></td></tr>
+      <tr><td><strong>Number of clusters</strong></td><td class="num">-0.137</td><td class="num">[-0.41, +0.13]</td><td><span class="badge badge-blue">pre-reg</span></td></tr>
+      <tr><td><strong>Tendency to exploit</strong></td><td class="num">+0.020</td><td class="num">[-0.25, +0.29]</td><td><span class="badge badge-blue">pre-reg</span></td></tr>
+      <tr><td>Shapes kept (#galleries)</td><td class="num">-0.170</td><td class="num">[-0.44, +0.10]</td><td><span class="badge badge-grey">exploratory</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">מה כל מדד, ואיך חושב</div>
+    <ol>
+      <li><strong>Switching rate (g).</strong> לא ספירה. לוקחים לכל שחקן את חציון אורך קטעי החקירה ואת חציון אורך קטעי הניצול, שניהם במהלכים, מתקננים ל-z על פני המדגם, ומסובבים ב-45 מעלות: <code>g = -(1/&radic;2)z(explore) - (1/&radic;2)z(exploit)</code>. שני השלבים קצרים נותנים g גבוה.</li>
+      <li><strong>Number of clusters.</strong> כמה אשכולות ניצול נפרדים השחקן ייצר לאורך הסשן, כשאשכול הוא שלוש שמירות גלריה או יותר שצמודות בזמן. זו ספירה פשוטה של פעמים שנכנס לכתם חדש. במדגם: חציון 8, טווח 2 עד 60.</li>
+      <li><strong>Tendency to exploit (&alpha;).</strong> הציר הניצב מאותם שני ציוני z: <code>&alpha; = (1/&radic;2)z(exploit) - (1/&radic;2)z(explore)</code>. &alpha; גבוה פירושו ניצול ארוך יחסית לחקירה, כלומר השחקן נוטה לשבת על כתם.</li>
+      <li><strong>Shapes kept.</strong> כמה צורות נשמרו לגלריה לאורך הסשן. זה מדד חקרני בלי כיוון חזוי, לכן הוא בפוטר ולא בגוף הגרף. חציון 46.</li>
+    </ol>
+    <div class="callout info"><strong>על הצללה האפורה בגרף:</strong> זה טווח האפקטים שהמדגם הזה לא היה יכול לזהות. ב-N = 212 עם חלוקה 104/108, האפקט הקטן ביותר שאפשר לזהות בעוצמה 80% ו-&alpha;=.05 דו-צדדי הוא <strong>d = 0.38</strong>. זה בדיוק מה שהצללה מסמנת.</div>
+    <div class="callout warn"><strong>הניסוח שלא ייתפס:</strong> לא "we found no effect", אלא "we can rule out anything above roughly d = 0.33 in the direction we predicted". הראשון הוא טענה שאי אפשר להוכיח, השני הוא בדיוק מה שהנתונים אומרים.</div>
+  </div>
+</section>
+
+<section class="section" id="s22">
+  <h2 class="section-heading"><span class="section-num">6</span>תוצאות מחקר 2<span class="slide-tag">שקף 22 (היה 23)</span></h2>
+
+  <div class="card">
+    <div class="card-title">מה בדקנו</div>
+    <p>במטלת הוויקיפדיה יחידת הניתוח היא <strong>ביקור בעמוד</strong>. כל ביקור מקבל שלוש תוויות שונות, וכל מדד סופר כמה פעמים התווית משתנה בין עמודים עוקבים. אותה פעולה, שלוש הגדרות שונות של "כתם".</p>
+    <table>
+      <tr><th>מדד</th><th>d</th><th>95% CI</th><th>ממוצעים C / D</th></tr>
+      <tr><td><strong>Composite switching score</strong></td><td class="num">+0.089</td><td class="num">[-0.25, +0.42]</td><td class="num">PC1</td></tr>
+      <tr><td>Switches by page duration</td><td class="num">+0.035</td><td class="num">[-0.30, +0.37]</td><td class="num">2.42 / 2.38</td></tr>
+      <tr><td>Switches by topic</td><td class="num">+0.096</td><td class="num">[-0.24, +0.43]</td><td class="num">4.23 / 4.02</td></tr>
+      <tr><td>Switches by writing</td><td class="num">+0.060</td><td class="num">[-0.27, +0.39]</td><td class="num">2.06 / 1.99</td></tr>
+      <tr><td>Reading-only streak</td><td class="num">+0.130</td><td class="num">[-0.21, +0.47]</td><td class="num">3.53 / 3.26</td></tr>
+    </table>
+    <p style="margin-top:10px"><span class="badge badge-grey">N = 138 &middot; 73 clumpy, 65 diffuse</span> &nbsp; חזינו יותר החלפות בדיפיוז. לא נמצא הבדל מובהק, ואם כבר, הסימן הפוך.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">מה כל מדד, ואיך חושב</div>
+    <ol>
+      <li><strong>Switches by page duration.</strong> עמוד מתויג <code>exploit</code> אם הביקור נמשך יותר מ-60 שניות, אחרת <code>explore</code>. סופרים כמה פעמים התווית מתהפכת לאורך הרצף. ההיגיון: קריאה ארוכה היא עבודה על כתם, דפדוף מהיר הוא תנועה בין כתמים.</li>
+      <li><strong>Switches by topic.</strong> מודל נושאים LDA מקצה לכל ערך את הנושא הסביר ביותר. סופרים כמה פעמים הנושא משתנה בין עמודים עוקבים. כאן "כתם" הוא אזור סמנטי, לא עמוד בודד.</li>
+      <li><strong>Switches by writing.</strong> עמוד מסומן אם המשתתף הקליד או הדביק טקסט בזמן שהיה עליו. סופרים מעברים בין קריאה לכתיבה. ההיגיון: כתיבה היא הפקה מהכתם, קריאה היא איסוף.</li>
+      <li><strong>Composite switching score</strong> <span class="badge badge-blue">pre-registered primary</span>. הרכיב הראשי (PC1) של שלוש הספירות הגולמיות, <strong>בלי תקנון</strong>. זה היה המדד המרכזי שנרשם מראש, ושלושת האחרים הם פירוקו.</li>
+      <li><strong>Reading-only streak</strong> <span class="badge badge-grey">exploratory &middot; כיוון לא נרשם מראש</span>. אורך הרצף הממוצע, <strong>בעמודים</strong>, של עמודים רצופים שבהם לא הוקלד דבר. רווח הסמך הוא bootstrap עם 10,000 דגימות חוזרות מרובדות, בפיקוח על אורך התשובה הסופית.</li>
+    </ol>
+    <div class="callout"><strong>החרגות:</strong> משתתף שהיה לא פעיל ב-50% מהסשן או יותר, משתתף עם פחות משלושה ביקורי עמוד, וחריגים מעבר לשלוש סטיות תקן.</div>
+    <div class="callout info"><strong>הצללה כאן:</strong> ב-N = 138 עם חלוקה 73/65, האפקט המינימלי לזיהוי הוא <strong>d = 0.48</strong>. זה מדגם קטן יותר, ולכן הטווח האפור רחב יותר מאשר במחקר 1. תגיד את זה לפני שמישהו יצביע על זה.</div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <h2 class="section-heading"><span class="section-num">7</span>חמש שאלות שישאלו אותך</h2>
+
+  <div class="card">
+    <div class="q"><span class="qn">1</span>"המניפולציה שלך ענקית אבל כל התוצאות אפס. זה לא פשוט אומר ששתי המטלות לא קשורות, ולא שאין תהליך מרכזי?"</div>
+    <p>זו השאלה החזקה ביותר שאפשר לשאול אותך, ואתה רוצה להיות זה שמנסח אותה.</p>
+    <div class="say"><span class="lbl">תגיד</span>
+      "That is exactly the right question, and I want to be precise about what I am claiming. I am not claiming there is no central process. I am claiming that if a single process governs search across these domains, the environment that moves it enormously in one domain does not move it at all in the other two. My confidence intervals rule out anything above roughly d = 0.33 in Study 1 and d = 0.25 in Study 2, in the predicted direction. That is a bound, not a proof of absence."
+    </div>
+    <div class="callout"><strong>אם דוחפים עוד:</strong> הפניה לשקף "two readings". קריאה א: אין ידית משותפת. קריאה ב: יש ידית, אבל היא לא נגישה דרך מניפולציה סביבתית, ומה שמשותף הוא ברמה מופשטת יותר מהפרמטר שמדדנו.</div>
+  </div>
+
+  <div class="card">
+    <div class="q"><span class="qn">2</span>"היית מתוקף עוצמה לזהות את מה שציפית?"</div>
+    <div class="say"><span class="lbl">תגיד</span>
+      "Yes, for the effect the literature led me to expect, and no, for a small one. Study 1 at N = 212 detects d = 0.38 at 80% power. Study 2 at N = 138 detects d = 0.48. The grey band on each slide is exactly that: the effects this sample could not have seen. Both samples were pre-registered at those sizes."
+    </div>
+    <div class="callout warn"><strong>אל תתגונן.</strong> זו לא חולשה שהסתרת, זה מה שהצללה האפורה בשקף קיימת כדי לומר. העובדה שציירת אותה מראש היא נקודת זכות.</div>
+  </div>
+
+  <div class="card">
+    <div class="q"><span class="qn">3</span>"ה-switching rate שלך הוא באמת rate?"</div>
+    <div class="say"><span class="lbl">תגיד</span>
+      "No, and that is worth saying clearly. It is a standardised composite: I take the median length of exploration runs and the median length of exploitation runs, z-score both across the sample, and rotate them 45 degrees. Short runs on both sides give a high score. I use it because it is the Hart lab's standard measure and it keeps my results comparable to their published work, but it is not a count per minute."
+    </div>
+    <div class="callout info"><strong>אם ישאלו למה לא ספירה פשוטה:</strong> כי מספר המעברים תלוי באורך הסשן ובקצב ההקלקה, והמדד המתוקנן מנקה את שניהם. אתה כן מדווח ספירה נפרדת, <code>#clusters</code>, והיא גם היא אפס.</div>
+  </div>
+
+  <div class="card">
+    <div class="q"><span class="qn">4</span>"למה בכלל לצפות להעברה? האם המיפוי בין כתם פיזי לכתם סמנטי הוא לא רק מטאפורה?"</div>
+    <p>זו שאלה תיאורטית, לא מתודולוגית, ואסור לענות עליה בסטטיסטיקה.</p>
+    <div class="say"><span class="lbl">תגיד</span>
+      "This is the core theoretical commitment, and if it is wrong then my null is uninteresting. The CESP claim is that the same control policy decides when to leave a patch regardless of what the patch is made of, because the organism is solving the same decision problem: diminishing returns in the current location against the cost of moving. If that is right, an environment that changes the shape of diminishing returns should carry. My data say it does not carry, and the honest reading is that either the policy is not shared, or patch structure is not the dimension on which it is shared."
+    </div>
+    <div class="callout"><strong>הנתון שתומך בך כאן:</strong> בדקנו גם קורלציות בין-אישיות אצל 132 המשתתפים שעשו את שתי המטלות. 180 זוגות מדדים, אף אחד לא שורד תיקון FDR, החציון של |&rho;| הוא 0.08 והמקסימום 0.22. גם ברמת הפרט לא מופיע קשר.</div>
+  </div>
+
+  <div class="card">
+    <div class="q"><span class="qn">5</span>"אולי המדדים שלך פשוט רועשים או לא רגישים?"</div>
+    <p>אל תתכחש. יש לך על זה ממצא אמיתי, ועדיף שתביא אותו בעצמך.</p>
+    <div class="say"><span class="lbl">תגיד</span>
+      "This is my most serious limitation and I will not talk around it. In the earlier cohort that answered two separate questions, I could check within-person reliability across the two. The content measures held up: final answer length ICC 0.63, pasted characters 0.51. The sequential measures did not: the reading-streak measure came out at essentially zero, the topic-run measure at 0.07. So for the Wikipedia task I cannot rule out that the switching measures are too noisy to carry a between-subject effect of the size I was looking for."
+      <br><br>
+      "That is exactly why Study 1 matters. The creative foraging measures come from a validated published pipeline, the sample is larger, and they show the same null."
+    </div>
+    <div class="callout warn"><strong>זהירות בניסוח:</strong> בדיקת המהימנות הזו היא על הקוהורט המוקדם עם שתי שאלות (n = 71 עם זוג), לא על 138 של ההרצה הסופית. תגיד את זה במפורש כדי שלא ייראה כאילו אתה מערבב קוהורטות.</div>
+  </div>
+</section>
+
+<section class="section" id="numbers">
+  <h2 class="section-heading"><span class="section-num">8</span>מספרים לזכור בעל פה</h2>
+  <div class="card">
+    <ul>
+      <li><strong>2.30</strong> &mdash; d של בדיקת המניפולציה. 53.5% מול 14.7% מהזמן בתוך כתם.</li>
+      <li><strong>212</strong> משתתפים במחקר 1 (104 קלאמפי, 108 דיפיוז), <strong>138</strong> במחקר 2 (73, 65), <strong>132</strong> עשו את שתי המטלות.</li>
+      <li><strong>0.38</strong> ו-<strong>0.48</strong> &mdash; האפקט המינימלי שאפשר לזהות במחקר 1 ובמחקר 2.</li>
+      <li><strong>3</strong> &mdash; מספר השמירות המינימלי שמגדיר אשכול ניצול ב-CFGpy.</li>
+      <li><strong>60 שניות</strong> &mdash; הסף שמגדיר ביקור בעמוד כניצול במטלת הוויקיפדיה.</li>
+      <li><strong>180 / 0</strong> &mdash; זוגות מדדים שנבדקו בקורלציה בין המטלות, וכמה שרדו FDR.</li>
+    </ul>
+    <div class="callout info"><strong>אם אתה שוכח מספר על הבמה:</strong> תגיד את הכיוון ואת הגודל במילים ("the manipulation effect is above two standard deviations, the transfer effects are indistinguishable from zero") ותחזור למספר המדויק בשאלות. עדיף מאשר לנחש ספרה.</div>
+  </div>
+</section>
+
+</div>
+</div>
+</body>
+</html>
