@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elay Guez &mdash; Thesis Talk</title>
+<style>
+  :root{ --page:#FFFFFF; --cell:#F4F6F8; --ink:#111315; --mut:#6B737B; --line:#E3E7EA; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{ background:var(--page); color:var(--ink); min-height:100vh;
+        display:flex; align-items:center; justify-content:center; padding:32px;
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap{ width:100%; max-width:640px; }
+  h1{ font-size:clamp(28px,5vw,44px); font-weight:800; letter-spacing:-0.03em; line-height:1.08; }
+  .sub{ color:var(--mut); font-size:16px; margin-top:12px; font-weight:400; }
+  .links{ margin-top:36px; display:flex; flex-direction:column; gap:12px; }
+  a.item{ display:flex; align-items:center; justify-content:space-between; gap:16px;
+          background:var(--cell); border:1px solid var(--line); border-radius:18px;
+          padding:20px 24px; text-decoration:none; color:var(--ink);
+          transition:background .15s, transform .15s; }
+  a.item:hover{ background:#ECEFF2; transform:translateY(-1px); }
+  a.item .t{ font-size:18px; font-weight:700; letter-spacing:-0.01em; }
+  a.item .d{ font-size:14px; color:var(--mut); margin-top:3px; }
+  a.item .arrow{ font-size:22px; color:var(--mut); flex:none; }
+  footer{ margin-top:36px; color:var(--mut); font-size:13px; line-height:1.7; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --page:#0E1012; --cell:#191C1F; --ink:#F2F4F6; --mut:#9AA3AB; --line:#2A2F34; }
+    :root:not([data-theme="light"]) a.item:hover{ background:#202428; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Relationship Between Spatial Search, Creativity and Information Search</h1>
+  <div class="sub">Elay Guez &middot; M.Sc. thesis talk &middot; Technion, Faculty of Data and Decision Sciences<br>Advisors: Kinneret Teodorescu and Yoed Kenett</div>
+
+  <div class="links">
+    <a class="item" href="Grove_Bento.html">
+      <span><span class="t">Open the talk</span><span class="d">27 slides &middot; arrows to move, R to replay</span></span>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a class="item" href="docs/cheatsheet.html">
+      <span><span class="t">Presenter cheat sheet</span><span class="d">דף ההסברים: מה להגיד, איך כל מדד חושב, שאלות צפויות</span></span>
+      <span class="arrow">&rarr;</span>
+    </a>
+  </div>
+
+  <footer>The talk is a single self-contained file and works offline once loaded.</footer>
+</div>
+</body>
+</html>
