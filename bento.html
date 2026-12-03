@@ -181,12 +181,11 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   border-radius:18px;overflow:hidden;display:flex;box-shadow:0 12px 34px rgba(0,0,0,.42)}
 .pbar .seg{height:100%;display:flex;align-items:center;justify-content:center;
   font-size:23px;font-weight:600;letter-spacing:.01em;color:#0E1113;overflow:hidden;white-space:nowrap}
-.pbar .seg.e{background:rgba(255,255,255,.88);color:#58626A}
-.pbar .wipe{position:absolute;inset:0;background:rgba(8,11,12,.84);transform-origin:right}
+.pbar .seg.e{background:#FFFFFF;color:#58626A}
+.pbar .seg.x{background:#2FBFA8;color:#07201C}
+.pbar .wipe{position:absolute;inset:0;background:#0B0E10;transform-origin:right}
 .sl.on .pbar .wipe{animation:pwipe var(--dur,14s) linear infinite}
 @keyframes pwipe{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.pcap{position:absolute;left:46px;bottom:146px;z-index:4;font-size:26px;font-weight:500;
-  color:#fff;opacity:.9;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 
 /* the 30-second countdown */
 .cdstage{position:relative;display:flex;flex-direction:column;align-items:center;
@@ -198,13 +197,12 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .cd.done{color:#D83A32;font-size:210px;letter-spacing:-.04em;animation:none}
 @keyframes cdpulse{0%,100%{transform:scale(1);opacity:1}
   46%{transform:scale(1.075);opacity:.62}}
-.cdctl{display:flex;align-items:center;gap:22px;z-index:2}
-.cbtn{font:inherit;display:flex;align-items:center;gap:16px;border:0;cursor:pointer;
-  border-radius:999px;color:#fff;background:#1C1E1F;letter-spacing:-.01em;
-  font-size:34px;font-weight:600;padding:20px 46px}
-.cbtn svg{width:34px;height:34px;display:block;fill:currentColor}
+.cdctl{display:flex;align-items:center;gap:30px;z-index:2}
+.cbtn{display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;
+  border-radius:50%;color:#fff;background:#1C1E1F;width:116px;height:116px;padding:0;flex:none}
+.cbtn svg{width:56px;height:56px;display:block;fill:currentColor}
 .cbtn:hover{background:#34393D}
-.cbtn.stop{background:#D83A32;padding:20px 26px}
+.cbtn.stop{background:#D83A32}
 .cbtn.stop:hover{background:#E8615C}
 .burst{position:absolute;inset:0;pointer-events:none;z-index:1}
 .burst span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);
@@ -255,7 +253,9 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   min-height:var(--lh)}
 .aff img{height:var(--lh);width:auto;display:block;opacity:.88}
 .pplbr{position:absolute;right:52px;bottom:46px}
-.pplbl{position:absolute;left:52px;bottom:40px}
+.pplbl{position:absolute;left:18px;bottom:34px}
+.pplmid{position:absolute;left:52px;right:52px;top:50%;transform:translateY(-6%);justify-content:center}
+.pplmid .pplr{flex-wrap:nowrap}
 .cnr{position:absolute;right:52px;top:52px;height:42px;width:auto;opacity:.9}
 
 .arena{position:relative;border-radius:26px;overflow:hidden;margin:0 auto}
@@ -491,12 +491,13 @@ const PEOPLE={
   tyler:   {n:'Tyler Pfahl',        c:'var(--c3)', img:null, aff:['iu']},
   yuval:   {n:'Yuval Hart',         c:'var(--c5)', img:null, aff:['huji']},
   yoed:    {n:'Yoed N. Kenett',     c:'var(--c6)', img:null, aff:['tech','au']},
-  kinneret:{n:'Kinneret Teodorescu',c:'var(--c1)', img:null, aff:['tech']}
+  kinneret:{n:'Kinneret Teodorescu',c:'var(--c1)', img:null, aff:['tech']},
+  elay:    {n:'Elay Guez',          c:'var(--c4)', img:null, aff:['tech','haifa']}
 };
 function affLogos(keys, h){
   const SRC={tech:[LOGO,'Technion'], iu:[LOGO_IU,'Indiana University'],
              huji:[LOGO_HUJI,'Hebrew University of Jerusalem'],
-             au:[LOGO_AU,'Aarhus University']};
+             au:[LOGO_AU,'Aarhus University'], haifa:[LOGO_HAIFA,'University of Haifa']};
   return '<span class="aff" style="--lh:'+(h||32)+'px">'+keys.map(function(k){
     const q=SRC[k]; return q?'<img src="'+q[0]+'" alt="'+q[1]+'">':'';
   }).join('')+'</span>';
@@ -1242,18 +1243,13 @@ const DECK=[
   photoCell({x:M,y:M,w:883,h:884,shot:CANOPY_C,
     hl:'Clumpy',
     layer:groveLayer({x:0,y:0,w:883,h:884,d:C_D,food:C_FOOD,bs:118,mk:128,
-                      speed:180,dur:17})+
-      '<div class="pcap">few patches, worked right through</div>'+
-      '<div class="pbar" data-auto="1" data-reach="60" data-col="var(--c3)"></div>'})+
+                      speed:180,dur:44})+
+      '<div class="pbar" data-auto="1" data-reach="60"></div>'})+
   photoCell({x:M+883+G,y:M,w:883,h:884,shot:CANOPY_D,
     hl:'Diffuse',
     layer:groveLayer({x:0,y:0,w:883,h:884,d:D_D,food:D_FOOD,bs:62,one:true,mk:128,
-                      speed:205,dur:17})+
-      '<div class="pcap">a bite here, a bite there, never a patch</div>'+
-      '<div class="pbar" data-auto="1" data-reach="38" data-col="var(--c2)"></div>'})+
-  '<div class="pagefoot" style="top:986px">The bar under each walk is that walk: '+
-  'shaded where the forager is at fruit, open where it is travelling '+
-  '&nbsp;\u00b7&nbsp; both run for the same seventeen seconds</div>'},
+                      speed:205,dur:44})+
+      '<div class="pbar" data-auto="1" data-reach="38"></div>'})},
 
 /* 4 */
 {act:'search in memory', html:
@@ -1263,7 +1259,7 @@ const DECK=[
       '<div class="cd" id="cd">30</div>'+
       '<div class="cdctl">'+
         '<button class="cbtn go" id="cdgo" onclick="cdGo()" aria-label="start">'+
-          ICO.play+'<span id="cdgol">Start</span></button>'+
+          ICO.play+'</button>'+
         '<button class="cbtn stop" id="cdstop" onclick="cdStop()" aria-label="stop and reset">'+
           ICO.stop+'</button>'+
       '</div></div>'})},
@@ -1348,7 +1344,7 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 1: Spatial Search &amp; Creative Foraging Game',
     body:'<div class="dgm">'+transfer(1688,'creativity',true)+'</div>'+
-      people(['yuval','yoed'],{size:126,cls:'pplbl',lead:'Task and measures from'})})},
+      people(['yuval','yoed'],{size:180,cls:'pplbl'})})},
 
 /* 9 */
 {act:'the task', html:
@@ -1455,7 +1451,7 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 2: Spatial Search &amp; Wikipedia Task',
     body:'<div class="dgm">'+transfer(1688,'information',true)+'</div>'+
-      people(['peter','tyler'],{size:126,cls:'pplbl',lead:'Designed with'})})},
+      people(['peter','tyler'],{size:180,cls:'pplbl'})})},
 
 /* 13b */
 {act:'study 2 · the task, on screen', html:
@@ -1557,17 +1553,8 @@ const DECK=[
 {act:'thank you', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl giant',
     hl:'Thank you for listening',
-    body:pillRow([['Spatial search','var(--c3)'],['Memory search','var(--c6)'],
-                  ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
-      people(['kinneret','yoed','yuval','peter','tyler'],
-             {size:118,lh:30,style:'position:absolute;left:52px;top:508px'})+
-      '<div style="position:absolute;left:52px;bottom:52px">'+
-      '<div class="nm">Elay Guez</div>'+
-      '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
-      '<div class="logos">'+
-      '<img class="logo" src="'+LOGO+'" alt="Technion">'+
-      '<img class="logo hf" src="'+LOGO_HAIFA+'" alt="University of Haifa">'+
-      '<img class="logo iu" src="'+LOGO_IU+'" alt="Indiana University"></div>'})}
+    body:people(['elay','kinneret','yoed','yuval','peter','tyler'],
+             {size:148,lh:30,w:262,cls:'pplmid'})})}
 ];
 
 /* ---------------- engine ---------------- */
@@ -1614,8 +1601,7 @@ frame.querySelectorAll('.grove').forEach(function(g){
     f.style.setProperty('--dur',dur);
     kept.push([fx,fy]);
   });
-  if(pb && pb.dataset.auto) buildBar(pb, S, kept, +pb.dataset.reach||96,
-                                     pb.dataset.col||'var(--c3)');
+  if(pb && pb.dataset.auto) buildBar(pb, S, kept, +pb.dataset.reach||96);
 });
 
 /* The phase bar is the walk, not an illustration of it. Each sample along the
@@ -1623,7 +1609,7 @@ frame.querySelectorAll('.grove').forEach(function(g){
    exploration otherwise. In the clumpy grove that makes two long stays; in the
    diffuse grove it makes a dozen brief ones. The bar reveals at the same rate
    as the monkey moves, so bar and walk are one timeline. */
-function buildBar(el, S, food, reach, col){
+function buildBar(el, S, food, reach){
   if(!food.length){ el.remove(); return; }
   const N=S.length-1, lab=[];
   for(let i=0;i<=N;i++){
@@ -1653,8 +1639,8 @@ function buildBar(el, S, food, reach, col){
   });
   el.innerHTML=merged.map(function(q){
     const pc=q[1]/(N+1)*100, t=q[0]==='x'?'Exploit':'Explore';
-    return '<div class="seg '+q[0]+'" style="width:'+pc.toFixed(2)+'%'+
-      (q[0]==='x'?';background:'+col:'')+'">'+(pc>13?t:'')+'</div>';
+    return '<div class="seg '+q[0]+'" style="width:'+pc.toFixed(2)+'%">'+
+      (pc>13?t:'')+'</div>';
   }).join('')+'<div class="wipe"></div>';
 }
 
@@ -1672,21 +1658,22 @@ function cdFace(){
   el.textContent=cdN;
   return el;
 }
-function cdIcon(name,label){
+function cdIcon(name){
   const b=document.getElementById('cdgo'); if(!b) return;
-  b.innerHTML=ICO[name]+'<span id="cdgol">'+label+'</span>';
+  b.innerHTML=ICO[name];
+  b.setAttribute('aria-label', name==='pause'?'pause':'start');
 }
 function cdGo(){
   const el=document.getElementById('cd'); if(!el) return;
-  if(cdRun){ clearInterval(cdT); cdT=null; cdRun=false; cdIcon('play','Resume'); return; }
+  if(cdRun){ clearInterval(cdT); cdT=null; cdRun=false; cdIcon('play'); return; }
   if(cdN<=0) cdReset();
-  cdRun=true; cdIcon('pause','Pause'); cdFace();
+  cdRun=true; cdIcon('pause'); cdFace();
   cdT=setInterval(function(){
     const e=document.getElementById('cd');
     if(!e){ clearInterval(cdT); cdT=null; cdRun=false; return; }
     cdN--;
     if(cdN<=0){ clearInterval(cdT); cdT=null; cdRun=false; cdN=0;
-      e.className='cd done'; e.textContent='Time'; cdIcon('play','Again'); cdBurst(); }
+      e.className='cd done'; e.textContent='Time'; cdIcon('play'); cdBurst(); }
     else cdFace();
   },1000);
 }
@@ -1697,7 +1684,7 @@ function cdReset(){
 }
 function cdStop(){
   if(cdT){clearInterval(cdT); cdT=null}
-  cdRun=false; cdReset(); cdIcon('play','Start');
+  cdRun=false; cdReset(); cdIcon('play');
 }
 function cdBurst(){
   const b=document.getElementById('burst'); if(!b) return;
