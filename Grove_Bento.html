@@ -231,6 +231,23 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .pairar .pal{font-size:27px;font-weight:600;color:var(--mut);margin-bottom:14px}
 .pairar .pamid{font-size:38px;color:var(--mut);padding-bottom:10px}
 
+.ppl{display:flex;align-items:center;gap:26px}
+.ppl .ppll{font-size:25px;color:var(--mut);letter-spacing:.01em;white-space:nowrap}
+.ppl .pplr{display:flex;gap:10px}
+.prs{margin:0;text-align:center}
+.prs .fc{margin:0 auto}
+.prs .fc{border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;
+  justify-content:center;position:relative}
+.prs .fc.mock{box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.prs .fc svg{width:100%;height:100%;display:block}
+.prs .fc img{width:100%;height:100%;object-fit:cover;display:block}
+.prs figcaption{margin-top:12px;line-height:1.24}
+.prs figcaption b{display:block;font-size:26px;font-weight:600;color:var(--ink);
+  letter-spacing:-.01em}
+.prs figcaption span{display:block;font-size:20px;color:var(--mut);margin-top:3px}
+.pplbr{position:absolute;right:52px;bottom:46px}
+.pplbl{position:absolute;left:52px;bottom:40px}
+
 .arena{position:relative;border-radius:26px;overflow:hidden;margin:0 auto}
 .arena svg{position:absolute;inset:0;width:100%;height:100%}
 .arena .agent{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -495,6 +512,37 @@ function sfgArena(mode, size){
       dots+'</svg>'+
     '<div class="agent" style="offset-path:path(\''+d+'\');animation-duration:'+dur+
       '"></div></div>';
+}
+
+/* The people behind each piece of the work. `img` is null while we are waiting
+   for the real portraits: swap null for a data URI (and register the file in
+   tools/build.py) and nothing else has to change. */
+const PEOPLE={
+  peter:   {n:'Peter',     s:'Indiana U.',          c:'var(--c8)', img:null},
+  tyler:   {n:'Tyler',     s:'Indiana U.',          c:'var(--c3)', img:null},
+  yuval:   {n:'Yuval',     s:'Hebrew U.',           c:'var(--c5)', img:null},
+  yoed:    {n:'Yoed',      s:'Technion',            c:'var(--c6)', img:null},
+  kinneret:{n:'Kinneret',  s:'Technion',            c:'var(--c1)', img:null}
+};
+function people(keys, o){
+  o=o||{}; const sz=o.size||148, lead=o.lead||'';
+  let s='<div class="ppl'+(o.cls?' '+o.cls:'')+'"'+(o.style?' style="'+o.style+'"':'')+'>';
+  if(lead) s+='<div class="ppll">'+lead+'</div>';
+  s+='<div class="pplr">';
+  keys.forEach(function(k){
+    const q=PEOPLE[k]; if(!q) return;
+    const face = q.img
+      ? '<img src="'+q.img+'" alt="'+q.n+'">'
+      : '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+          '<circle cx="50" cy="37" r="19" fill="#FFFFFF" opacity="0.86"/>'+
+          '<path d="M 16 100 C 16 72 32 60 50 60 C 68 60 84 72 84 100 Z" '+
+            'fill="#FFFFFF" opacity="0.86"/></svg>';
+    s+='<figure class="prs" style="width:'+Math.max(sz,176)+'px">'+
+         '<div class="fc'+(q.img?'':' mock')+'" style="width:'+sz+'px;height:'+sz+
+           'px;background:'+q.c+'">'+face+'</div>'+
+         '<figcaption><b>'+q.n+'</b><span>'+q.s+'</span></figcaption></figure>';
+  });
+  return s+'</div></div>';
 }
 
 function phaseBar(segs, col){
@@ -1315,7 +1363,8 @@ const DECK=[
 {act:'the first experiment', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 1: Spatial Search &amp; Creative Foraging Game',
-    body:'<div class="dgm">'+transfer(1688,'creativity',true)+'</div>'})},
+    body:'<div class="dgm">'+transfer(1688,'creativity',true)+'</div>'+
+      people(['yuval','yoed'],{size:126,cls:'pplbl',lead:'Task and measures from'})})},
 
 /* 9 */
 {act:'the task', html:
@@ -1420,7 +1469,8 @@ const DECK=[
 {act:'the second experiment', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 2: Spatial Search &amp; Wikipedia Task',
-    body:'<div class="dgm">'+transfer(1688,'information',true)+'</div>'})},
+    body:'<div class="dgm">'+transfer(1688,'information',true)+'</div>'+
+      people(['peter','tyler'],{size:126,cls:'pplbl',lead:'Designed with'})})},
 
 /* 13b */
 {act:'study 2 · the task, on screen', html:
@@ -1524,6 +1574,8 @@ const DECK=[
     hl:'Thank you for listening',
     body:pillRow([['Spatial search','var(--c3)'],['Memory search','var(--c6)'],
                   ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
+      people(['kinneret','yoed','yuval','peter','tyler'],
+             {size:124,style:'position:absolute;left:52px;top:556px'})+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
       '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
