@@ -252,12 +252,21 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;z-index:60}
 #bar .sp{flex:1}
 #bar b{color:#C7CED5;font-weight:500}
+#bar .nav{font:inherit;font-size:20px;line-height:1;color:#C7CED5;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);border-radius:8px;width:38px;height:30px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;letter-spacing:0}
+#bar .nav:hover{background:rgba(255,255,255,.22);color:#fff}
+#bar .nav:active{transform:translateY(1px)}
+#bar .nav:focus{outline:none}
 </style>
 </head>
 <body>
 <div id="stage"><div id="frame"></div></div>
 <div id="bar"><span id="act"></span><span class="sp"></span>
-  <span>arrows to move &nbsp; R replay</span><span><b id="num"></b></span></div>
+  <button id="prv" class="nav" title="previous (left arrow)" aria-label="previous">&#8249;</button>
+  <button id="nxt" class="nav" title="next (right arrow)" aria-label="next">&#8250;</button>
+  <span>clicker or arrows &nbsp; R replay &nbsp; F full screen</span>
+  <span><b id="num"></b></span></div>
 
 <script>
 const MK=__MONKEY__;
@@ -1566,14 +1575,23 @@ function back(){
   sj=DECK[si].steps||0; applySteps();
 }
 addEventListener('keydown',function(e){
-  const k=e.key.toLowerCase();
-  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();fwd()}
-  else if(e.key==='ArrowLeft'){e.preventDefault();back()}
+  const k=e.key.toLowerCase(), t=e.target, tag=t&&t.tagName;
+  if(tag==='BUTTON'||tag==='INPUT'||tag==='TEXTAREA'){ if(e.key===' ') return; }
+  /* a presentation clicker sends one of these, depending on the model */
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key==='ArrowDown'||
+     e.key==='Enter'||e.key===' '){e.preventDefault();fwd()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='ArrowUp'||
+          e.key==='Backspace'){e.preventDefault();back()}
   else if(k==='r'){render(true)}
+  else if(k==='f'){ if(document.fullscreenElement) document.exitFullscreen();
+                    else document.documentElement.requestFullscreen(); }
 });
-document.getElementById('stage').onclick=function(e){
-  if(e.clientX>innerWidth/2) fwd(); else back();
-};
+/* Clicking the slide no longer advances it: the slides carry their own
+   controls now (Start on the countdown, video transport), and a stray click
+   must not skip past them. Move with a clicker, the arrow keys, or the two
+   buttons in the bar. */
+document.getElementById('nxt').onclick=function(e){e.preventDefault();fwd()};
+document.getElementById('prv').onclick=function(e){e.preventDefault();back()};
 fit(); render(true);
 </script>
 </body>
