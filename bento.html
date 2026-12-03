@@ -185,17 +185,33 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .pbar .wipe{position:absolute;inset:0;background:rgba(8,11,12,.84);transform-origin:right}
 .sl.on .pbar .wipe{animation:pwipe var(--dur,14s) linear infinite}
 @keyframes pwipe{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.pcap{position:absolute;left:46px;bottom:136px;z-index:4;font-size:26px;font-weight:500;
+.pcap{position:absolute;left:46px;bottom:146px;z-index:4;font-size:26px;font-weight:500;
   color:#fff;opacity:.9;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 
 /* the 30-second countdown */
-.cdwrap{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:40px}
-.cd{font-size:300px;font-weight:700;letter-spacing:-.05em;line-height:1;
-  font-variant-numeric:tabular-nums;color:var(--ink)}
-.cd.done{color:var(--acc);font-size:168px}
-.cdbtn{font:inherit;font-size:36px;font-weight:600;color:#fff;background:#1C1E1F;border:0;
-  border-radius:999px;padding:22px 64px;cursor:pointer;letter-spacing:-.01em}
-.cdbtn:hover{background:#34393D}
+.cdstage{position:relative;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;height:100%;gap:52px}
+.cd{font-size:460px;font-weight:700;letter-spacing:-.055em;line-height:.86;
+  font-variant-numeric:tabular-nums;color:var(--ink);transition:color .18s ease;z-index:2}
+.cd.warn{color:var(--acc)}
+.cd.hot{color:#D83A32;animation:cdpulse .98s ease-in-out infinite}
+.cd.done{color:#D83A32;font-size:210px;letter-spacing:-.04em;animation:none}
+@keyframes cdpulse{0%,100%{transform:scale(1);opacity:1}
+  46%{transform:scale(1.075);opacity:.62}}
+.cdctl{display:flex;align-items:center;gap:22px;z-index:2}
+.cbtn{font:inherit;display:flex;align-items:center;gap:16px;border:0;cursor:pointer;
+  border-radius:999px;color:#fff;background:#1C1E1F;letter-spacing:-.01em;
+  font-size:34px;font-weight:600;padding:20px 46px}
+.cbtn svg{width:34px;height:34px;display:block;fill:currentColor}
+.cbtn:hover{background:#34393D}
+.cbtn.stop{background:#D83A32;padding:20px 26px}
+.cbtn.stop:hover{background:#E8615C}
+.burst{position:absolute;inset:0;pointer-events:none;z-index:1}
+.burst span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);
+  opacity:0;white-space:nowrap;border-radius:999px;padding:12px 26px;font-size:30px;
+  font-weight:500;color:#13171A;transition:transform .72s cubic-bezier(.17,.84,.3,1),
+  opacity .5s ease}
+.burst.on span{opacity:1}
 
 /* task cards for the Hills paradigm, animals version */
 .cards{position:relative;flex:1;min-height:0;margin-top:18px}
@@ -233,9 +249,9 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .prs .fc svg{width:100%;height:100%;display:block}
 .prs .fc img{width:100%;height:100%;object-fit:cover;display:block}
 .prs figcaption{margin-top:12px;line-height:1.24}
-.prs figcaption b{display:block;font-size:22px;font-weight:600;color:var(--ink);
-  letter-spacing:-.012em;white-space:nowrap}
-.aff{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:11px;
+.prs figcaption b{display:block;font-size:26px;font-weight:600;color:var(--ink);
+  letter-spacing:-.014em;white-space:nowrap}
+.aff{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:13px;
   min-height:var(--lh)}
 .aff img{height:var(--lh);width:auto;display:block;opacity:.88}
 .pplbr{position:absolute;right:52px;bottom:46px}
@@ -403,7 +419,8 @@ function groveLayer(o){
       '" width="'+bw.toFixed(1)+'" height="'+bs.toFixed(1)+'"/></g>';
   }).join('');
   const mw=o.mk||130;
-  return '<div class="grove" data-speed="'+(o.speed||150)+'" style="left:'+o.x+'px;top:'+
+  return '<div class="grove" data-speed="'+(o.speed||150)+'"'+
+    (o.dur?' data-dur="'+o.dur+'"':'')+' style="left:'+o.x+'px;top:'+
     o.y+'px;width:'+o.w+'px;height:'+o.h+'px">'+
     '<svg viewBox="0 0 '+o.w+' '+o.h+'">'+
       '<path class="trail" d="'+o.d+'"/>'+nodes+'</svg>'+
@@ -462,6 +479,13 @@ function sfgArena(mode, size){
 /* The people behind each piece of the work. `img` is null while we are waiting
    for the real portraits: swap null for a data URI (and register the file in
    tools/build.py) and nothing else has to change. */
+const ICO={
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2 19 12 8 18.8Z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.1"/>'+
+        '<rect x="13.4" y="5" width="3.6" height="14" rx="1.1"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>'
+};
+
 const PEOPLE={
   peter:   {n:'Peter M. Todd',      c:'var(--c8)', img:null, aff:['iu']},
   tyler:   {n:'Tyler Pfahl',        c:'var(--c3)', img:null, aff:['iu']},
@@ -470,10 +494,10 @@ const PEOPLE={
   kinneret:{n:'Kinneret Teodorescu',c:'var(--c1)', img:null, aff:['tech']}
 };
 function affLogos(keys, h){
-  const SRC={tech:[M_TECH,'Technion'], iu:[M_IU,'Indiana University'],
-             huji:[M_HUJI,'Hebrew University of Jerusalem'],
-             au:[M_AU,'Aarhus University']};
-  return '<span class="aff" style="--lh:'+(h||38)+'px">'+keys.map(function(k){
+  const SRC={tech:[LOGO,'Technion'], iu:[LOGO_IU,'Indiana University'],
+             huji:[LOGO_HUJI,'Hebrew University of Jerusalem'],
+             au:[LOGO_AU,'Aarhus University']};
+  return '<span class="aff" style="--lh:'+(h||32)+'px">'+keys.map(function(k){
     const q=SRC[k]; return q?'<img src="'+q[0]+'" alt="'+q[1]+'">':'';
   }).join('')+'</span>';
 }
@@ -490,7 +514,7 @@ function people(keys, o){
           '<circle cx="50" cy="37" r="19" fill="#FFFFFF" opacity="0.86"/>'+
           '<path d="M 16 100 C 16 72 32 60 50 60 C 68 60 84 72 84 100 Z" '+
             'fill="#FFFFFF" opacity="0.86"/></svg>';
-    s+='<figure class="prs" style="width:'+Math.max(sz,o.w||218)+'px">'+
+    s+='<figure class="prs" style="width:'+Math.max(sz,o.w||256)+'px">'+
          '<div class="fc'+(q.img?'':' mock')+'" style="width:'+sz+'px;height:'+sz+
            'px;background:'+q.c+'">'+face+'</div>'+
          '<figcaption><b>'+q.n+'</b>'+affLogos(q.aff,o.lh)+'</figcaption></figure>';
@@ -1217,25 +1241,32 @@ const DECK=[
 {act:'clumpy · diffuse', html:
   photoCell({x:M,y:M,w:883,h:884,shot:CANOPY_C,
     hl:'Clumpy',
-    layer:groveLayer({x:0,y:0,w:883,h:884,d:C_D,food:C_FOOD,bs:118,mk:128,speed:180})+
-      '<div class="pcap">long stays, and more of them</div>'+
-      phaseBar([['e',17.6],['x',22.8],['e',17.6],['x',22.8],['e',17.6],['x',22.8]],
-               'var(--c3)')})+
+    layer:groveLayer({x:0,y:0,w:883,h:884,d:C_D,food:C_FOOD,bs:118,mk:128,
+                      speed:180,dur:17})+
+      '<div class="pcap">few patches, worked right through</div>'+
+      '<div class="pbar" data-auto="1" data-reach="60" data-col="var(--c3)"></div>'})+
   photoCell({x:M+883+G,y:M,w:883,h:884,shot:CANOPY_D,
     hl:'Diffuse',
-    layer:groveLayer({x:0,y:0,w:883,h:884,d:D_D,food:D_FOOD,bs:62,one:true,mk:128,speed:205})+
-      '<div class="pcap">long walks, and little to stay for</div>'+
-      phaseBar([['e',43.0],['x',10.4],['e',43.0],['x',10.4],['e',13.2]],
-               'var(--c2)')})+
-  '<div class="pagefoot" style="top:986px">Bars are the mean bout lengths '+
-  'measured in the spatial task &nbsp;\u00b7&nbsp; 72 clumpy, 60 diffuse</div>'},
+    layer:groveLayer({x:0,y:0,w:883,h:884,d:D_D,food:D_FOOD,bs:62,one:true,mk:128,
+                      speed:205,dur:17})+
+      '<div class="pcap">a bite here, a bite there, never a patch</div>'+
+      '<div class="pbar" data-auto="1" data-reach="38" data-col="var(--c2)"></div>'})+
+  '<div class="pagefoot" style="top:986px">The bar under each walk is that walk: '+
+  'shaded where the forager is at fruit, open where it is travelling '+
+  '&nbsp;\u00b7&nbsp; both run for the same seventeen seconds</div>'},
 
 /* 4 */
 {act:'search in memory', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl center',
-    hl:'Name as many animals as you can',
-    body:'<div class="cdwrap"><div class="cd" id="cd">30</div>'+
-      '<button class="cdbtn" onclick="startCD(this)">Start</button></div>'})},
+    body:'<div class="cdstage">'+
+      '<div class="burst" id="burst"></div>'+
+      '<div class="cd" id="cd">30</div>'+
+      '<div class="cdctl">'+
+        '<button class="cbtn go" id="cdgo" onclick="cdGo()" aria-label="start">'+
+          ICO.play+'<span id="cdgol">Start</span></button>'+
+        '<button class="cbtn stop" id="cdstop" onclick="cdStop()" aria-label="stop and reset">'+
+          ICO.stop+'</button>'+
+      '</div></div>'})},
 
 {act:'what just happened', steps:2, html:
   cell({x:M,y:M,w:572,h:952,size:'col s',
@@ -1529,7 +1560,7 @@ const DECK=[
     body:pillRow([['Spatial search','var(--c3)'],['Memory search','var(--c6)'],
                   ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
       people(['kinneret','yoed','yuval','peter','tyler'],
-             {size:120,lh:34,style:'position:absolute;left:52px;top:516px'})+
+             {size:118,lh:30,style:'position:absolute;left:52px;top:508px'})+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
       '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
@@ -1562,7 +1593,7 @@ frame.querySelectorAll('.grove').forEach(function(g){
   const p=g.querySelector('path.trail'), w=g.querySelector('.walk');
   const L=Math.ceil(p.getTotalLength());
   p.style.strokeDasharray=L; p.style.setProperty('--len',L);
-  const dur=(L/(+g.dataset.speed||150)).toFixed(1)+'s';
+  const dur=(g.dataset.dur ? (+g.dataset.dur) : (L/(+g.dataset.speed||150))).toFixed(1)+'s';
   p.style.setProperty('--dur',dur); w.style.setProperty('--dur',dur);
   const pb=g.parentElement && g.parentElement.querySelector('.pbar');
   if(pb) pb.style.setProperty('--dur',dur);
@@ -1570,6 +1601,7 @@ frame.querySelectorAll('.grove').forEach(function(g){
   if(!fr.length) return;
   const N=1400, S=[];
   for(let i=0;i<=N;i++) S.push(p.getPointAtLength(L*i/N));
+  const kept=[];
   fr.forEach(function(f){
     const fx=+f.dataset.fx, fy=+f.dataset.fy;
     let best=-1, bd=Infinity;
@@ -1580,20 +1612,108 @@ frame.querySelectorAll('.grove').forEach(function(g){
     if(bd>46){ f.remove(); return; }
     f.classList.add('b'+Math.max(0,Math.min(49,Math.floor(best/N*50))));
     f.style.setProperty('--dur',dur);
+    kept.push([fx,fy]);
   });
+  if(pb && pb.dataset.auto) buildBar(pb, S, kept, +pb.dataset.reach||96,
+                                     pb.dataset.col||'var(--c3)');
 });
 
-/* the 30-second Animals task, run live from the slide */
-let cdT=null;
-function startCD(btn){
+/* The phase bar is the walk, not an illustration of it. Each sample along the
+   path is exploitation when the forager is within reach of some fruit, and
+   exploration otherwise. In the clumpy grove that makes two long stays; in the
+   diffuse grove it makes a dozen brief ones. The bar reveals at the same rate
+   as the monkey moves, so bar and walk are one timeline. */
+function buildBar(el, S, food, reach, col){
+  if(!food.length){ el.remove(); return; }
+  const N=S.length-1, lab=[];
+  for(let i=0;i<=N;i++){
+    let d=Infinity;
+    for(let k=0;k<food.length;k++){
+      const q=Math.hypot(S[i].x-food[k][0], S[i].y-food[k][1]);
+      if(q<d) d=q;
+    }
+    lab.push(d<reach ? 'x' : 'e');
+  }
+  /* smooth away one-sample flickers, then drop runs too short to see */
+  const segs=[]; let cur=lab[0], len=1;
+  for(let i=1;i<=N;i++){
+    if(lab[i]===cur) len++;
+    else { segs.push([cur,len]); cur=lab[i]; len=1; }
+  }
+  segs.push([cur,len]);
+  const MIN=Math.max(6, Math.round(N*0.012)), out=[];
+  segs.forEach(function(q){
+    if(out.length && (q[1]<MIN || q[0]===out[out.length-1][0])) out[out.length-1][1]+=q[1];
+    else out.push([q[0],q[1]]);
+  });
+  const merged=[];
+  out.forEach(function(q){
+    if(merged.length && merged[merged.length-1][0]===q[0]) merged[merged.length-1][1]+=q[1];
+    else merged.push([q[0],q[1]]);
+  });
+  el.innerHTML=merged.map(function(q){
+    const pc=q[1]/(N+1)*100, t=q[0]==='x'?'Exploit':'Explore';
+    return '<div class="seg '+q[0]+'" style="width:'+pc.toFixed(2)+'%'+
+      (q[0]==='x'?';background:'+col:'')+'">'+(pc>13?t:'')+'</div>';
+  }).join('')+'<div class="wipe"></div>';
+}
+
+/* The 30-second Animals task, run live from the slide. Start, pause, stop.
+   The clock turns amber at ten and red at five; at zero the words the room
+   was just producing fly out of the middle. */
+const CDN=30, CDPAL=['var(--c3)','var(--c5)','var(--c8)','var(--c6)','var(--c2)',
+                     'var(--c7)','var(--c1)','var(--c4)'];
+const CDW=['horse','cow','sheep','pig','dog','cat','hamster','shark',
+           'dolphin','whale','lion','zebra','eagle','owl'];
+let cdT=null, cdN=CDN, cdRun=false;
+function cdFace(){
+  const el=document.getElementById('cd'); if(!el) return null;
+  el.className='cd'+(cdN<=5?' hot':(cdN<=10?' warn':''));
+  el.textContent=cdN;
+  return el;
+}
+function cdIcon(name,label){
+  const b=document.getElementById('cdgo'); if(!b) return;
+  b.innerHTML=ICO[name]+'<span id="cdgol">'+label+'</span>';
+}
+function cdGo(){
   const el=document.getElementById('cd'); if(!el) return;
-  if(cdT){clearInterval(cdT);cdT=null}
-  let n=30; el.className='cd'; el.textContent=n; btn.textContent='Restart';
+  if(cdRun){ clearInterval(cdT); cdT=null; cdRun=false; cdIcon('play','Resume'); return; }
+  if(cdN<=0) cdReset();
+  cdRun=true; cdIcon('pause','Pause'); cdFace();
   cdT=setInterval(function(){
-    n--; 
-    if(n<=0){ clearInterval(cdT); cdT=null; el.className='cd done'; el.textContent='Stop'; }
-    else el.textContent=n;
+    const e=document.getElementById('cd');
+    if(!e){ clearInterval(cdT); cdT=null; cdRun=false; return; }
+    cdN--;
+    if(cdN<=0){ clearInterval(cdT); cdT=null; cdRun=false; cdN=0;
+      e.className='cd done'; e.textContent='Time'; cdIcon('play','Again'); cdBurst(); }
+    else cdFace();
   },1000);
+}
+function cdReset(){
+  cdN=CDN;
+  const b=document.getElementById('burst'); if(b){ b.className='burst'; b.innerHTML=''; }
+  cdFace();
+}
+function cdStop(){
+  if(cdT){clearInterval(cdT); cdT=null}
+  cdRun=false; cdReset(); cdIcon('play','Start');
+}
+function cdBurst(){
+  const b=document.getElementById('burst'); if(!b) return;
+  b.innerHTML=CDW.map(function(w,i){
+    return '<span style="background:'+CDPAL[i%CDPAL.length]+'">'+w+'</span>';
+  }).join('');
+  requestAnimationFrame(function(){
+    b.className='burst on';
+    [].slice.call(b.children).forEach(function(s,i){
+      const a=(i/CDW.length)*Math.PI*2 - Math.PI/2;
+      const R=372+((i*53)%128);
+      s.style.transitionDelay=(i*42)+'ms';
+      s.style.transform='translate(-50%,-50%) translate('+(Math.cos(a)*R*1.52).toFixed(0)+
+        'px,'+(Math.sin(a)*R*0.86).toFixed(0)+'px) scale(1)';
+    });
+  });
 }
 
 let sj=0;
