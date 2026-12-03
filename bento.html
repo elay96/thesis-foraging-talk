@@ -233,11 +233,14 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .prs .fc svg{width:100%;height:100%;display:block}
 .prs .fc img{width:100%;height:100%;object-fit:cover;display:block}
 .prs figcaption{margin-top:12px;line-height:1.24}
-.prs figcaption b{display:block;font-size:26px;font-weight:600;color:var(--ink);
-  letter-spacing:-.01em}
-.prs figcaption span{display:block;font-size:20px;color:var(--mut);margin-top:3px}
+.prs figcaption b{display:block;font-size:22px;font-weight:600;color:var(--ink);
+  letter-spacing:-.012em;white-space:nowrap}
+.aff{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:11px;
+  min-height:var(--lh)}
+.aff img{height:var(--lh);width:auto;display:block;opacity:.88}
 .pplbr{position:absolute;right:52px;bottom:46px}
 .pplbl{position:absolute;left:52px;bottom:40px}
+.cnr{position:absolute;right:52px;top:52px;height:42px;width:auto;opacity:.9}
 
 .arena{position:relative;border-radius:26px;overflow:hidden;margin:0 auto}
 .arena svg{position:absolute;inset:0;width:100%;height:100%}
@@ -296,6 +299,8 @@ const LOGO='__LOGO_BLUE__', F_CLUMPY='__F_CLUMPY__', F_DIFFUSE='__F_DIFFUSE__',
       CANOPY_D='__CANOPY_D__', CFG='__CFG__', SFGFLOW='__SFGFLOW__', CFGCAT='__CFGCAT__', SFG='__SFG__',
       WIKI='__WIKI__', KFT='__KFT__', WTL='__WTL__', WT2='__WT2__', WT2M='__WT2M__', VID_C='__VID_C__', VID_D='__VID_D__',
       LOGO_IU='__LOGO_IU__', LOGO_HAIFA='__LOGO_HAIFA__',
+      LOGO_HUJI='__LOGO_HUJI__', LOGO_AU='__LOGO_AU__',
+      M_TECH='__M_TECH__', M_IU='__M_IU__', M_HUJI='__M_HUJI__', M_AU='__M_AU__',
       K_BOOKS='__K_BOOKS__', K_FAN='__K_FAN__', K_JUMPS='__K_JUMPS__',
       K_ARENA_C='__K_ARENA_C__', K_ARENA_D='__K_ARENA_D__', K_CFGVID='__K_CFGVID__';
 const EDA = __EDA__;
@@ -458,12 +463,20 @@ function sfgArena(mode, size){
    for the real portraits: swap null for a data URI (and register the file in
    tools/build.py) and nothing else has to change. */
 const PEOPLE={
-  peter:   {n:'Peter',     s:'Indiana U.',          c:'var(--c8)', img:null},
-  tyler:   {n:'Tyler',     s:'Indiana U.',          c:'var(--c3)', img:null},
-  yuval:   {n:'Yuval',     s:'Hebrew U.',           c:'var(--c5)', img:null},
-  yoed:    {n:'Yoed',      s:'Technion',            c:'var(--c6)', img:null},
-  kinneret:{n:'Kinneret',  s:'Technion',            c:'var(--c1)', img:null}
+  peter:   {n:'Peter M. Todd',      c:'var(--c8)', img:null, aff:['iu']},
+  tyler:   {n:'Tyler Pfahl',        c:'var(--c3)', img:null, aff:['iu']},
+  yuval:   {n:'Yuval Hart',         c:'var(--c5)', img:null, aff:['huji']},
+  yoed:    {n:'Yoed N. Kenett',     c:'var(--c6)', img:null, aff:['tech','au']},
+  kinneret:{n:'Kinneret Teodorescu',c:'var(--c1)', img:null, aff:['tech']}
 };
+function affLogos(keys, h){
+  const SRC={tech:[M_TECH,'Technion'], iu:[M_IU,'Indiana University'],
+             huji:[M_HUJI,'Hebrew University of Jerusalem'],
+             au:[M_AU,'Aarhus University']};
+  return '<span class="aff" style="--lh:'+(h||38)+'px">'+keys.map(function(k){
+    const q=SRC[k]; return q?'<img src="'+q[0]+'" alt="'+q[1]+'">':'';
+  }).join('')+'</span>';
+}
 function people(keys, o){
   o=o||{}; const sz=o.size||148, lead=o.lead||'';
   let s='<div class="ppl'+(o.cls?' '+o.cls:'')+'"'+(o.style?' style="'+o.style+'"':'')+'>';
@@ -477,10 +490,10 @@ function people(keys, o){
           '<circle cx="50" cy="37" r="19" fill="#FFFFFF" opacity="0.86"/>'+
           '<path d="M 16 100 C 16 72 32 60 50 60 C 68 60 84 72 84 100 Z" '+
             'fill="#FFFFFF" opacity="0.86"/></svg>';
-    s+='<figure class="prs" style="width:'+Math.max(sz,176)+'px">'+
+    s+='<figure class="prs" style="width:'+Math.max(sz,o.w||218)+'px">'+
          '<div class="fc'+(q.img?'':' mock')+'" style="width:'+sz+'px;height:'+sz+
            'px;background:'+q.c+'">'+face+'</div>'+
-         '<figcaption><b>'+q.n+'</b><span>'+q.s+'</span></figcaption></figure>';
+         '<figcaption><b>'+q.n+'</b>'+affLogos(q.aff,o.lh)+'</figcaption></figure>';
   });
   return s+'</div></div>';
 }
@@ -1403,7 +1416,8 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,size:'xl center',
     hl:'Maybe creativity is a skill that is too complicated',
     body:'<div class="say lead">Let\u2019s try information search. It is also an '+
-      'external search, which puts it closer to the manipulation.</div>'})},
+      'external search, which puts it closer to the manipulation.</div>'+
+      '<img class="cnr" src="'+LOGO_IU+'" alt="Indiana University">'})},
 
 /* 13 */
 {act:'the second experiment', html:
@@ -1515,7 +1529,7 @@ const DECK=[
     body:pillRow([['Spatial search','var(--c3)'],['Memory search','var(--c6)'],
                   ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
       people(['kinneret','yoed','yuval','peter','tyler'],
-             {size:124,style:'position:absolute;left:52px;top:556px'})+
+             {size:120,lh:34,style:'position:absolute;left:52px;top:516px'})+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
       '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+

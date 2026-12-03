@@ -40,6 +40,12 @@ for key, path, mime in [
     ("__VID_D__","assets/gen/diffuse.mp4","video/mp4"),
     ("__LOGO_IU__","assets/logo/iu.png","image/png"),
     ("__LOGO_HAIFA__","assets/logo/haifa.png","image/png"),
+    ("__LOGO_HUJI__","assets/logo/huji.png","image/png"),
+    ("__LOGO_AU__","assets/logo/aarhus.png","image/png"),
+    ("__M_TECH__","assets/logo/m_tech.png","image/png"),
+    ("__M_IU__","assets/logo/m_iu.png","image/png"),
+    ("__M_HUJI__","assets/logo/m_huji.png","image/png"),
+    ("__M_AU__","assets/logo/m_au.png","image/png"),
     ("__K_BOOKS__","assets/kin/books_head.png","image/png"),
     ("__K_FAN__","assets/kin/branch_fan.png","image/png"),
     ("__K_JUMPS__","assets/kin/word_jumps.png","image/png"),
@@ -47,7 +53,7 @@ for key, path, mime in [
     ("__K_ARENA_D__","assets/kin/arena_diffuse.png","image/png"),
     ("__K_CFGVID__","assets/kin/cfg_demo.mp4","video/mp4")]:
     t = t.replace(key, b64(path, mime))
-for m in ("__MONKEY__","__ARENA__","__LOGO","__K_","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__WT2","__EDA__","__OVL__","__VID_","assets/"):
+for m in ("__MONKEY__","__ARENA__","__LOGO","__M_","__K_","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__WT2","__EDA__","__OVL__","__VID_","assets/"):
     assert m not in t, "unreplaced "+m
 (here/"Grove_Bento.html").write_text(t)
 print("Grove_Bento.html", (here/"Grove_Bento.html").stat().st_size//1024, "KB")
