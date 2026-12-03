@@ -7,6 +7,7 @@ t = t.replace('<link rel="stylesheet" href="assets/fonts2/embed4.css">',
 t = t.replace("__S1__", (here/"assets/study1_deck.json").read_text())
 t = t.replace("__S2__", (here/"assets/study2_deck.json").read_text())
 t = t.replace("__OVL__", (here/"assets/overlap.json").read_text())
+t = t.replace("__ARENA__", (here/"assets/arena.json").read_text())
 eda = {m["n"]: b64("assets/eda/%s.jpg" % m["n"], "image/jpeg")
        for m in json.loads((here/"assets/eda/index.json").read_text())}
 t = t.replace("__EDA__", json.dumps(eda, separators=(",", ":")))
@@ -33,10 +34,20 @@ for key, path, mime in [
     ("__WIKI__","assets/lib/m6_pages.jpg","image/jpeg"),
     ("__KFT__","assets/gen/kft.png","image/png"),
     ("__WTL__","assets/gen/wiki_timeline.jpg","image/jpeg"),
+    ("__WT2__","assets/gen/wiki_two.jpg","image/jpeg"),
+    ("__WT2M__","assets/gen/wiki_two_mini.jpg","image/jpeg"),
     ("__VID_C__","assets/gen/clumpy.mp4","video/mp4"),
-    ("__VID_D__","assets/gen/diffuse.mp4","video/mp4")]:
+    ("__VID_D__","assets/gen/diffuse.mp4","video/mp4"),
+    ("__LOGO_IU__","assets/logo/iu.png","image/png"),
+    ("__LOGO_HAIFA__","assets/logo/haifa.png","image/png"),
+    ("__K_BOOKS__","assets/kin/books_head.png","image/png"),
+    ("__K_FAN__","assets/kin/branch_fan.png","image/png"),
+    ("__K_JUMPS__","assets/kin/word_jumps.png","image/png"),
+    ("__K_ARENA_C__","assets/kin/arena_clumpy.png","image/png"),
+    ("__K_ARENA_D__","assets/kin/arena_diffuse.png","image/png"),
+    ("__K_CFGVID__","assets/kin/cfg_demo.mp4","video/mp4")]:
     t = t.replace(key, b64(path, mime))
-for m in ("__MONKEY__","__LOGO","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__EDA__","__OVL__","__VID_","assets/"):
+for m in ("__MONKEY__","__ARENA__","__LOGO","__K_","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__WT2","__EDA__","__OVL__","__VID_","assets/"):
     assert m not in t, "unreplaced "+m
 (here/"Grove_Bento.html").write_text(t)
 print("Grove_Bento.html", (here/"Grove_Bento.html").stat().st_size//1024, "KB")

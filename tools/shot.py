@@ -8,11 +8,11 @@ with sync_playwright() as p:
     pg.goto((here/"Grove_Bento.html").as_uri()); pg.wait_for_timeout(700)
     n=pg.evaluate("DECK.length")
     for i in range(n):
-        pg.evaluate("i=>{si=i;render(true)}", i); pg.wait_for_timeout(250)
+        pg.evaluate("i=>{si=i;render(true)}", i); pg.wait_for_timeout(700)
         pg.evaluate("""() => { document.getAnimations().forEach(a=>{
           const d=a.effect&&a.effect.getTiming&&a.effect.getTiming().duration;
           if(typeof d==='number'&&isFinite(d)){a.currentTime=d*0.62;a.pause();}}); }""")
-        pg.wait_for_timeout(250)
+        pg.wait_for_timeout(700)
         pg.locator("#frame").screenshot(path=str(here/("shotsB/%02d.png"%(i+1))))
     over=pg.evaluate("""() => { const out=[];
       document.querySelectorAll('.sl').forEach((s,i)=>{

@@ -175,6 +175,64 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .nm{font-size:62px;font-weight:600;letter-spacing:-.03em}
 .nw{font-size:30px;font-weight:400;color:var(--mut);line-height:1.5;margin-top:14px}
 .logo{height:76px;width:auto;display:block}
+.logos{position:absolute;right:52px;bottom:52px;display:flex;align-items:center;gap:40px}
+/* explore / exploit phase bar, drawn under a condition panel */
+.pbar{position:absolute;left:46px;right:46px;bottom:40px;height:84px;z-index:4;
+  border-radius:18px;overflow:hidden;display:flex;box-shadow:0 12px 34px rgba(0,0,0,.42)}
+.pbar .seg{height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:23px;font-weight:600;letter-spacing:.01em;color:#0E1113;overflow:hidden;white-space:nowrap}
+.pbar .seg.e{background:rgba(255,255,255,.88);color:#58626A}
+.pbar .wipe{position:absolute;inset:0;background:rgba(8,11,12,.84);transform-origin:right}
+.sl.on .pbar .wipe{animation:pwipe var(--dur,14s) linear infinite}
+@keyframes pwipe{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.pcap{position:absolute;left:46px;bottom:136px;z-index:4;font-size:26px;font-weight:500;
+  color:#fff;opacity:.9;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+
+/* the 30-second countdown */
+.cdwrap{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:40px}
+.cd{font-size:300px;font-weight:700;letter-spacing:-.05em;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.cd.done{color:var(--acc);font-size:168px}
+.cdbtn{font:inherit;font-size:36px;font-weight:600;color:#fff;background:#1C1E1F;border:0;
+  border-radius:999px;padding:22px 64px;cursor:pointer;letter-spacing:-.01em}
+.cdbtn:hover{background:#34393D}
+
+/* task cards for the Hills paradigm, animals version */
+.cards{position:relative;flex:1;min-height:0;margin-top:18px}
+.card2{position:absolute;background:#fff;border:3px solid #D7DEE4;border-radius:20px;
+  padding:24px 28px;width:430px;box-shadow:0 16px 40px rgba(14,17,19,.10)}
+.card2 .ch{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.card2 .ci{font-size:29px;color:var(--say);margin-top:10px;line-height:1.42}
+
+.ar2{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;margin-top:22px}
+.ar2 svg.hills{display:block;border-radius:14px;box-shadow:0 10px 30px rgba(14,17,19,.10)}
+.mcn{display:flex;align-items:baseline;gap:22px;margin-top:30px;flex:none}
+.mcn .mcv{font-size:104px;font-weight:700;letter-spacing:-.04em;line-height:1;
+  font-variant-numeric:tabular-nums}
+.mcn .mcl{font-size:28px;color:var(--mut);line-height:1.3}
+.vd{background:#1C1E1F;color:#fff;border-radius:999px;padding:26px 68px;font-size:72px;
+  font-weight:700;letter-spacing:-.03em;box-shadow:0 22px 60px rgba(14,17,19,.34)}
+.vid.cfgv{width:1100px;height:528px;object-fit:contain;border-radius:22px;background:#000}
+
+.imgfill{flex:1;width:100%;display:flex;align-items:center;justify-content:center;
+  min-height:0;margin-top:26px}
+.imgfill img{width:100%;height:100%;object-fit:contain;border-radius:14px}
+.pairar{flex:1;display:flex;align-items:center;justify-content:center;gap:34px;margin-top:20px}
+.pairar .pa{text-align:center}
+.pairar .pal{font-size:27px;font-weight:600;color:var(--mut);margin-bottom:14px}
+.pairar .pamid{font-size:38px;color:var(--mut);padding-bottom:10px}
+
+.arena{position:relative;border-radius:26px;overflow:hidden;margin:0 auto}
+.arena svg{position:absolute;inset:0;width:100%;height:100%}
+.arena .agent{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;
+  border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 0 24px rgba(255,255,255,.7)}
+.sl.on .arena .agent{animation-name:go;animation-timing-function:linear;animation-iteration-count:infinite}
+
+.slot{border:4px dashed #C3CBD3;border-radius:34px;min-height:560px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#FBFCFD}
+.slot .t{font-size:40px;font-weight:600;color:#8E979F;letter-spacing:-.02em}
+.slot .s{font-size:28px;color:#A9B2BA}
+.logo.hf{height:96px}
+.logo.iu{height:52px}
 .fg{display:block;max-width:100%;max-height:470px;width:auto;height:auto;
   border-radius:14px;margin:0 auto}
 
@@ -210,7 +268,10 @@ const LOGO='__LOGO_BLUE__', F_CLUMPY='__F_CLUMPY__', F_DIFFUSE='__F_DIFFUSE__',
       BS=['__BANANA_S1__','__BANANA_S2__','__BANANA_S3__','__BANANA_S4__'],
       BAR=[1.067,1.013,0.979,0.947], CANOPY_W='__CANOPY_W__', CANOPY_C='__CANOPY_C__',
       CANOPY_D='__CANOPY_D__', CFG='__CFG__', SFGFLOW='__SFGFLOW__', CFGCAT='__CFGCAT__', SFG='__SFG__',
-      WIKI='__WIKI__', KFT='__KFT__', WTL='__WTL__', VID_C='__VID_C__', VID_D='__VID_D__';
+      WIKI='__WIKI__', KFT='__KFT__', WTL='__WTL__', WT2='__WT2__', WT2M='__WT2M__', VID_C='__VID_C__', VID_D='__VID_D__',
+      LOGO_IU='__LOGO_IU__', LOGO_HAIFA='__LOGO_HAIFA__',
+      K_BOOKS='__K_BOOKS__', K_FAN='__K_FAN__', K_JUMPS='__K_JUMPS__',
+      K_ARENA_C='__K_ARENA_C__', K_ARENA_D='__K_ARENA_D__', K_CFGVID='__K_CFGVID__';
 const EDA = __EDA__;
 const S2 = __S2__;
 const OVL = __OVL__;
@@ -319,6 +380,65 @@ function groveLayer(o){
       '<img src="'+MONKEY+'" alt=""></div></div>';
 }
 
+/* A phase bar: alternating explore and exploit runs, in seconds, that reveals
+   left to right in step with the monkey's walk above it. Lengths are the mean
+   bout lengths measured in the manipulation check, not decoration. */
+const ARENA=__ARENA__;
+
+/* The spatial task, drawn rather than filmed: resources as discs, the player
+   as a moving dot on a looping path. Replaces the screen recording so that it
+   survives Zoom compression and scales with the slide. */
+/* The Hills, Todd & Goldstone arenas, redrawn as vector so they stay sharp at
+   slide size. Clumpy: four dense squares. Diffuse: the same quantity of
+   resource spread evenly. */
+const HDOTS='363.1,372.3;350.7,40.1;235.3,170.7;211.6,58.0;81.7,178.7;92.9,182.7;17.5,40.9;280.6,169.8;204.9,289.9;145.9,30.1;308.7,234.2;260.6,246.5;380.8,147.3;299.8,149.6;227.7,261.6;128.7,40.9;190.0,283.7;234.8,179.8;254.7,77.9;76.6,132.2;321.3,83.1;51.9,45.9;23.0,113.8;228.0,323.1;135.0,149.9;118.8,125.0;306.6,218.8;107.2,49.1;309.0,279.5;326.2,99.4;217.5,360.8;235.6,371.1;72.2,382.4;29.5,167.8;17.0,318.9;271.9,381.9;317.1,372.3;214.8,387.5;295.6,140.9;382.2,152.8;82.2,37.1;186.9,83.5;366.5,373.0;90.9,47.7;211.1,73.2;216.8,320.1;105.2,170.0;353.9,178.8;139.6,350.7;320.5,351.7;272.1,166.4;274.1,326.7;253.6,99.6;121.4,165.3;304.3,221.9;219.2,325.4;49.6,250.4;135.7,222.8;328.8,103.4;373.4,38.2;223.8,216.1;98.3,223.4;188.8,180.6;283.9,9.5;152.8,309.7;62.5,341.1;86.2,269.6;74.5,180.5;170.3,39.4;276.6,192.4;272.6,215.0;221.5,210.0;122.4,353.1;41.2,344.6;339.6,199.2;306.3,266.6;240.3,120.0;130.7,142.2;124.0,376.5;139.1,156.8;169.1,321.5;191.5,220.6;106.1,114.8;42.2,91.4;109.3,335.3;200.9,50.4;185.7,54.4;225.4,177.8;337.6,107.6;334.7,103.1;385.3,251.5;24.4,318.0;113.8,147.1;64.3,329.6;42.7,291.5;160.0,268.9;120.5,38.1;359.4,259.4;73.2,382.9;358.1,78.1;15.3,242.6;61.4,289.0;188.0,280.3;226.8,304.0;323.5,239.5;235.1,133.5;59.5,43.5;337.1,87.1;171.8,129.6;245.9,212.8;337.9,175.4;147.0,258.1;294.0,363.4;127.7,348.4;384.9,385.2;57.6,154.0;305.2,327.1;23.2,159.7;286.1,299.2;213.5,88.9;164.2,30.5;129.2,172.1;324.0,234.3;167.1,102.4;129.1,265.6;179.1,74.5;323.5,229.0;379.5,214.0;247.3,172.2;241.6,360.8;384.8,261.8;173.2,32.1;330.6,158.3;154.9,29.9;21.1,158.0;382.3,292.4;280.2,264.7;112.8,72.8;239.3,32.4;233.8,205.6;216.3,54.6;34.0,189.7;63.9,254.3;126.9,246.3;296.1,240.9;212.1,83.8;141.3,383.5;111.1,117.2;197.4,217.6;311.6,121.4;377.7,16.5;311.5,226.8;354.0,66.8;272.7,371.7;264.1,51.2;361.6,380.3;50.5,325.7;38.5,39.2;313.4,284.4;375.6,250.7;204.5,112.5;228.0,389.1;256.3,344.2;83.8,290.2;289.0,35.2;323.0,75.6;91.5,31.5;262.5,62.6;382.7,8.0;318.8,299.5;226.6,227.6;314.4,252.4;61.5,314.0;143.9,232.2;204.8,355.1;167.1,335.7;39.4,133.2;265.5,243.0;327.6,87.8;316.8,313.5;62.9,61.7;232.0,382.6;243.7,172.3;202.6,318.9;208.6,214.1;235.8,365.9;315.4,330.2;110.2,238.5;324.1,283.8;373.5,359.4;57.0,203.1;145.4,86.8;200.3,385.7;303.0,46.1;103.1,149.9;347.9,184.4;69.3,219.3;102.9,22.7;235.6,388.5;306.0,290.7;66.6,223.7;252.6,299.5;179.5,28.5;364.2,110.0;291.6,186.3;307.2,137.7;43.5,172.4;192.3,312.3;163.0,263.9;152.5,289.3;74.9,345.9;370.6,17.1;337.6,306.8;274.1,48.7;289.4,304.3;248.5,378.0;371.6,251.3;363.2,63.2;122.5,211.5;208.7,373.9;252.2,246.6;246.6,371.1;161.8,291.9;238.5,162.5;138.2,67.0;12.2,137.0;123.3,39.2;194.4,142.7;363.6,307.7;263.4,333.2;113.5,52.7;242.1,95.4;386.3,171.2;348.3,102.4;44.0,248.8;274.1,106.3;363.9,381.7;271.9,384.8;385.5,64.9;288.5,294.5;289.0,138.4;216.6,233.8;334.4,27.8;152.1,128.9;312.0,52.8;31.7,52.3;52.6,175.1;340.4,144.4;46.8,265.3;135.7,227.3;295.1,183.1;289.6,245.9;335.1,300.7;354.1,294.6;116.4,201.8;304.6,309.3;288.5,331.7;324.6,215.8;254.0,24.8;191.3,287.1;358.8,333.8;176.7,96.2;348.1,260.4;81.6,22.5;345.2,229.5;50.0,388.1;233.5,299.3;317.7,106.3;208.6,74.1;243.2,174.9;311.4,52.5;86.9,156.6;8.6,164.1;377.6,340.4;77.1,327.4;94.4,100.0;252.8,120.9;85.3,40.9;75.9,81.9;358.2,24.1;215.4,89.5;284.6,9.2;150.6,291.3;17.9,166.0;133.2,193.9;249.4,38.7;340.5,111.7;304.5,59.0;44.0,82.4;40.2,103.2;61.6,41.2;335.1,210.9;198.7,203.2;319.2,25.6;25.4,263.8;10.7,202.2;248.0,334.2;8.3,162.4;128.2,230.8;20.7,297.5;375.5,218.7;263.8,328.7;332.0,322.6;195.1,41.7;313.1,332.0;277.2,128.8;382.4,247.2;128.0,309.9;94.1,100.4;355.6,29.2;342.0,160.4;227.7,273.3;354.6,92.4;43.7,204.7;94.1,170.9;50.3,42.6;225.9,27.9;110.4,157.1;44.5,317.3;354.2,20.3;317.8,75.5;288.1,31.3;294.3,366.1;107.5,71.4;138.7,338.2;307.6,68.2;354.3,291.8;375.5,381.5;68.8,287.4;17.4,81.6;214.0,97.6;91.8,145.4;184.4,360.5;231.2,221.5;284.2,80.3;316.5,300.9;320.7,180.9;216.1,36.7;184.1,255.2;372.8,352.1;138.3,298.4;336.7,377.1;269.3,134.6;343.4,14.2;225.9,183.9;347.0,246.5;85.0,71.6;21.8,296.9;308.8,151.4;93.9,222.1;83.1,210.2;139.9,130.5;273.4,103.5;135.3,224.5;369.7,65.7;125.7,112.7;129.0,195.3;323.0,77.6;284.0,173.9;227.6,201.0;239.5,76.9;244.6,162.4;309.1,236.8;164.6,387.0;76.8,13.3;55.3,272.9;43.3,290.4;41.9,122.2;247.0,16.0;174.2,391.7;287.5,157.5;356.8,226.6;319.4,140.0;154.5,277.0;300.2,274.0;65.7,169.8;130.2,96.9;52.7,295.3;62.3,143.9;15.2,278.6;248.1,38.0;372.9,390.1;296.0,317.4;278.2,16.5;112.9,98.9;16.3,253.1;235.0,147.1;295.3,98.0;115.8,52.2;98.3,334.7;196.2,290.9;341.2,263.9;146.7,379.4;38.8,166.6;347.9,270.0;143.8,325.6;299.0,285.8;110.3,269.1;259.8,330.6;205.0,364.8;284.5,88.4;230.1,83.4;245.1,133.0;391.2,139.4;311.3,329.0;151.4,234.2;97.4,152.1;176.7,281.2;203.1,69.8;257.2,206.2;209.7,179.1;340.8,259.2;262.1,200.5;162.3,172.0;268.7,176.2;34.7,92.8;28.5,26.9;146.0,153.1;183.3,85.2;97.5,179.7;119.5,108.2;196.8,301.2;31.3,13.2;180.0,351.4;250.7,148.1;381.5,268.7;325.0,331.4;22.9,82.8;311.7,158.2;353.7,35.3;368.2,246.3;166.0,326.6;213.6,184.4;78.8,309.0;64.2,123.2;41.8,14.1;122.1,25.0;188.2,141.2;14.9,186.1;118.0,96.9;215.8,135.7;28.9,365.5;381.1,99.0;261.2,232.7;103.5,214.7;109.9,113.7;182.1,25.3;96.3,385.8;303.7,135.3;390.7,134.3;334.9,131.8;351.3,181.6;342.8,60.6;159.5,140.3;308.2,340.3;60.1,165.5;74.3,33.3;58.0,36.3;123.9,173.4;355.4,258.3;300.1,134.9;131.5,166.2;97.4,15.7;113.8,364.5;27.6,201.5;97.1,300.8;22.6,203.9;286.4,185.5;63.1,349.3;15.4,363.8;322.2,347.4;340.4,150.0;248.4,188.5;232.6,153.9;336.2,126.2;223.5,34.2;30.5,347.9;145.0,151.8;386.5,285.4;67.7,216.5;193.5,240.1;112.7,113.9;370.8,236.9;219.5,273.6;296.8,76.7;308.6,193.4;65.8,129.5;388.5,332.5;354.9,200.2;252.3,160.2;290.1,213.7;145.3,383.3;200.4,23.5;320.7,44.8;115.5,182.0;89.3,180.5;176.9,211.6;258.4,271.2;27.3,99.1;52.8,135.8;183.5,335.1;13.4,319.1;67.8,292.4;333.8,386.7;229.0,29.3;118.4,175.3;267.0,379.9;344.6,32.2;57.4,258.2;87.5,232.1;203.5,217.3;142.1,357.5;120.7,146.6;70.1,119.3;59.0,253.5;15.9,101.2;318.3,335.2;138.4,290.1;319.0,257.7;246.5,297.5;130.7,135.1;106.4,96.7;205.1,215.1;81.3,40.8;17.5,89.8;67.9,246.5;319.7,213.2;255.3,169.7;36.6,294.9;302.1,64.7;127.2,270.1;279.0,71.0;156.6,156.1;217.6,322.9;64.2,152.4;362.3,76.1;75.8,309.8;247.6,190.8;184.1,31.9;254.1,109.6;177.5,364.7;198.4,159.6;143.4,117.3;245.3,283.1;52.3,9.7;159.7,71.6;237.9,69.8;201.7,190.2;381.7,130.9;108.6,137.6;261.1,100.3;100.8,281.1;211.3,35.4;333.0,56.7;121.8,217.7;183.3,302.0;64.9,259.4;76.8,52.6;276.4,306.0;49.4,20.8;85.1,228.7;20.2,373.0;15.0,293.0;317.1,155.5;321.0,75.4;305.6,228.7;334.9,312.9;310.2,339.7;105.7,20.1;73.8,295.0;206.8,197.5;189.7,17.6;363.6,226.5;232.7,197.8;347.7,189.5;215.0,314.6;64.9,325.1;247.8,135.7;65.0,205.8;120.7,8.7;324.7,295.2;353.5,300.8;163.9,359.0;100.3,107.0;188.0,268.3;46.1,30.1;365.7,13.3;293.1,188.1;376.6,337.9;186.2,218.0;275.6,108.4;15.5,388.5;216.8,315.2;214.7,37.2;47.5,98.1;378.7,321.3;120.4,179.4;379.8,202.1;129.6,211.0;72.8,226.7;35.5,207.8;50.6,23.1;298.0,201.9;69.3,161.1;348.9,146.7;112.9,192.4;351.8,244.5;189.9,249.0;143.4,366.9;112.6,92.0;195.2,315.5;304.5,261.7;8.8,314.9;358.1,56.3;83.4,91.9;58.0,63.9;200.8,274.8;186.4,215.5;271.8,324.8;381.5,279.2'.split(';').map(function(q){return q.split(',')});
+function hillsArena(mode, size){
+  const S=400;
+  let body='';
+  if(mode==='c'){
+    [[268,52],[316,52],[36,300],[96,300]].forEach(function(d){
+      body+='<rect x="'+d[0]+'" y="'+d[1]+'" width="62" height="62" rx="4" fill="#15181A" '+
+            'transform="rotate(45 '+(d[0]+31)+' '+(d[1]+31)+')"/>';
+    });
+  } else {
+    HDOTS.forEach(function(q){
+      body+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.4" fill="#15181A"/>';
+    });
+  }
+  return '<svg class="hills" viewBox="0 0 '+S+' '+S+'" style="width:'+size+'px;height:'+size+'px">'+
+    '<rect x="1" y="1" width="'+(S-2)+'" height="'+(S-2)+'" rx="8" fill="#FFFFFF" '+
+      'stroke="#C9D1D8" stroke-width="2"/>'+ body +
+    '<path d="M 200 190 L 208 208 L 200 204 L 192 208 Z" fill="#2F6BD8"/></svg>';
+}
+
+function sfgArena(mode, size){
+  const S=760, A=ARENA, pts=(mode==='c'?A.C_PTS:A.D_PTS), d=(mode==='c'?A.C_PATH:A.D_PATH);
+  const col=(mode==='c'?'var(--c3)':'var(--c2)'), dur=(mode==='c'?'17s':'20s');
+  let dots='';
+  pts.forEach(function(q,i){
+    dots+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="7.5" fill="'+col+'" opacity="'+
+      (0.55+0.45*((i*37)%7)/6).toFixed(2)+'"/>';
+  });
+  return '<div class="arena" style="width:'+size+'px;height:'+size+'px">'+
+    '<svg viewBox="0 0 '+S+' '+S+'">'+
+      '<rect x="0" y="0" width="'+S+'" height="'+S+'" rx="26" fill="#0E1113"/>'+
+      '<path d="'+d+'" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="3"/>'+
+      dots+'</svg>'+
+    '<div class="agent" style="offset-path:path(\''+d+'\');animation-duration:'+dur+
+      '"></div></div>';
+}
+
+function phaseBar(segs, col){
+  const tot=segs.reduce(function(a,b){return a+b[1]},0);
+  let s='<div class="pbar">';
+  segs.forEach(function(g){
+    const pc=(g[1]/tot*100), lab=g[0]==='x'?'Exploit':'Explore';
+    s+='<div class="seg '+g[0]+'" style="width:'+pc.toFixed(2)+'%'+
+       (g[0]==='x'?';background:'+col:'')+'">'+(pc>13?lab:'')+'</div>';
+  });
+  return s+'<div class="wipe"></div></div>';
+}
+
 function cell(o){
   return '<div class="cell '+(o.size||'')+'"'+(o.attr?' '+o.attr:'')+
     ' style="left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+
@@ -383,9 +503,9 @@ function transfer(w, focus, tick){
      are the two we went and tested. */
   const H=480, bx=40, bw=470, bh=110, rx=w-bw-40;
   const yS=(H-bh)/2;
-  const DST=[['creativity','Creativity','var(--c5)',35],
-             ['information','Information search','var(--c8)',185],
-             ['memory','Memory search','var(--c6)',335]];
+  const DST=[['memory','Memory search','var(--c6)',35],
+             ['creativity','Creativity','var(--c5)',185],
+             ['information','Information search','var(--c8)',335]];
   function box(x,y,t,c){
     return '<rect x="'+x+'" y="'+y+'" rx="52" width="'+bw+'" height="'+bh+'" fill="'+c+'"/>'+
       '<text x="'+(x+bw/2)+'" y="'+(y+bh/2+15)+'" text-anchor="middle" font-size="40" '+
@@ -618,9 +738,9 @@ function effectCI(w, rows, floor, note, stp, nline, stepped){
    branches we went and looked at held in grey */
 function transferMini(w){
   const H=330, bw=330, bh=72, sw=250, rx=w-bw, yS=(H-bh)/2;
-  const DST=[['Creativity','#E3E8EC','#9AA3AB',12,false],
-             ['Information search','#E3E8EC','#9AA3AB',129,false],
-             ['Memory search','var(--c6)','#13171A',246,true]];
+  const DST=[['Memory search','var(--c6)','#13171A',12,true],
+             ['Creativity','#E3E8EC','#9AA3AB',129,false],
+             ['Information search','#E3E8EC','#9AA3AB',246,false]];
   function box(x,y,t,fill,ink){
     return '<rect x="'+x+'" y="'+y+'" rx="36" width="'+bw+'" height="'+bh+'" fill="'+fill+'"/>'+
       '<text x="'+(x+bw/2)+'" y="'+(y+bh/2+11)+'" text-anchor="middle" font-size="27" '+
@@ -722,7 +842,7 @@ function battery(w){
 function sessionDesign(w){
   /* every slot is the same width, so A and B stack into four clean columns */
   const T={cfg:['Creative Foraging Game','var(--c5)'],
-           vft:['Verbal Fluency Task','var(--c3)'],
+           vft:['Animals Task','var(--c6)'],
            wik:['Wikipedia Task','var(--c8)'],
            fil:['Filler task','#E3E8EC']};
   const ORD=[['cfg','wik','fil','vft'],['vft','wik','fil','cfg']], GP=50, X0=54,
@@ -893,21 +1013,19 @@ function huntPanels(w){
 
 /* the many kinds of search, all in the one palette */
 function searchKinds(w){
-  const K=[['Spatial search','var(--c3)','foraging'],
-           ['Creative search','var(--c5)','ideas'],
-           ['Information search','var(--c8)','browsing'],
-           ['Memory search','var(--c6)','recall'],
-           ['Visual search','var(--c2)','looking'],
-           ['Social search','var(--c1)','people']];
-  const cols=2, gx=52, gy=30, bw=(w-gx)/cols, bh=222;
-  let s='<svg viewBox="0 0 '+w+' '+(3*bh+2*gy)+'">';
+  const K=[['Spatial search','var(--c3)','Spatial Task'],
+           ['Memory search','var(--c6)','Animals Task'],
+           ['Creative search','var(--c5)','Creative Foraging Game'],
+           ['Information search','var(--c8)','Wikipedia Task']];
+  const cols=2, gx=52, gy=34, bw=(w-gx)/cols, bh=306;
+  let s='<svg viewBox="0 0 '+w+' '+(2*bh+gy)+'">';
   K.forEach(function(k,i){
     const x=(i%cols)*(bw+gx), y=((i/cols)|0)*(bh+gy);
     s+='<rect x="'+x+'" y="'+y+'" rx="52" width="'+bw.toFixed(0)+'" height="'+bh+'" fill="'+k[1]+'"/>'+
-       '<text x="'+(x+52)+'" y="'+(y+bh/2+16)+'" font-size="44" font-weight="500" '+
+       '<text x="'+(x+56)+'" y="'+(y+bh/2-8)+'" font-size="46" font-weight="600" '+
        'fill="#13171A">'+k[0]+'</text>'+
-       '<text x="'+(x+bw-52)+'" y="'+(y+bh/2+14)+'" text-anchor="end" font-size="32" '+
-       'fill="#13171A" opacity="0.62">'+k[2]+'</text>';
+       '<text x="'+(x+56)+'" y="'+(y+bh/2+42)+'" font-size="32" '+
+       'fill="#13171A" opacity="0.6">'+k[2]+'</text>';
   });
   return s+'</svg>';
 }
@@ -988,13 +1106,15 @@ const DECK=[
 {act:'title', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl',
     hl:'The Relationship Between Spatial Search, Creativity and Information Search',
-    body:pillRow([['Spatial search','var(--c3)'],['Creativity','var(--c5)'],
-                  ['Information search','var(--c8)']])+
+    body:pillRow([['Spatial search','var(--c3)'],['Memory search','var(--c6)'],
+                  ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
       '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
-      '<div style="position:absolute;right:52px;bottom:52px">'+
-      '<img class="logo" src="'+LOGO+'" alt="Technion"></div>'})},
+      '<div class="logos">'+
+      '<img class="logo" src="'+LOGO+'" alt="Technion">'+
+      '<img class="logo hf" src="'+LOGO_HAIFA+'" alt="University of Haifa">'+
+      '<img class="logo iu" src="'+LOGO_IU+'" alt="Indiana University"></div>'})},
 
 /* 2 */
 {act:'the grove', html:
@@ -1005,35 +1125,61 @@ const DECK=[
       'Princeton University Press</div>'})},
 
 /* 3 */
+{act:'explore and exploit', steps:2, html:
+  cell({x:M,y:M,w:883,h:586,size:'col h',
+    top:'<div class="badge" style="background:var(--c3);color:#13171A">E</div>',
+    hl:'Explore',
+    body:'<div class="big">Leave what you have and go and look somewhere else.</div>'+
+      '<div class="say" style="font-size:29px;margin-top:18px">Walking between palms. '+
+      'It costs time and it is the only way to find the next patch.</div>'})+
+  cell({x:M+883+G,y:M,w:883,h:586,size:'col h st',attr:'data-s="1"',
+    top:'<div class="badge" style="background:var(--c2);color:#13171A">X</div>',
+    hl:'Exploit',
+    body:'<div class="big">Work the patch you are already standing in.</div>'+
+      '<div class="say" style="font-size:29px;margin-top:18px">Picking this palm clean. '+
+      'It is cheap, and it runs out.</div>'})+
+  cell({x:M,y:M+586+G,w:1792,h:340,size:'m st',attr:'data-s="2"',
+    hl:'Foraging is that choice, made over and over',
+    say:'How often an animal flips between the two is its '+
+      '<span class="mk">switching rate</span>. One number, and the only thing this talk '+
+      'follows from here on.'})},
+
 {act:'clumpy · diffuse', html:
-  photoCell({x:M,y:M,w:883,h:952,shot:CANOPY_C,
+  photoCell({x:M,y:M,w:883,h:884,shot:CANOPY_C,
     hl:'Clumpy',
-    layer:groveLayer({x:0,y:0,w:883,h:952,d:C_D,food:C_FOOD,bs:118,mk:128,speed:180})})+
-  photoCell({x:M+883+G,y:M,w:883,h:952,shot:CANOPY_D,
+    layer:groveLayer({x:0,y:0,w:883,h:884,d:C_D,food:C_FOOD,bs:118,mk:128,speed:180})+
+      '<div class="pcap">long stays, and more of them</div>'+
+      phaseBar([['e',17.6],['x',22.8],['e',17.6],['x',22.8],['e',17.6],['x',22.8]],
+               'var(--c3)')})+
+  photoCell({x:M+883+G,y:M,w:883,h:884,shot:CANOPY_D,
     hl:'Diffuse',
-    layer:groveLayer({x:0,y:0,w:883,h:952,d:D_D,food:D_FOOD,bs:62,one:true,mk:128,speed:205})})},
+    layer:groveLayer({x:0,y:0,w:883,h:884,d:D_D,food:D_FOOD,bs:62,one:true,mk:128,speed:205})+
+      '<div class="pcap">long walks, and little to stay for</div>'+
+      phaseBar([['e',43.0],['x',10.4],['e',43.0],['x',10.4],['e',13.2]],
+               'var(--c2)')})+
+  '<div class="pagefoot" style="top:986px">Bars are the mean bout lengths '+
+  'measured in the spatial task &nbsp;\u00b7&nbsp; 72 clumpy, 60 diffuse</div>'},
 
 /* 4 */
-{act:'the task', html:
-  cell({x:M,y:M,w:883,h:864,hl:'Clumpy',
-    vis:'<video class="vid" src="'+VID_C+'" autoplay muted loop playsinline></video>'})+
-  cell({x:M+883+G,y:M,w:883,h:864,hl:'Diffuse',
-    vis:'<video class="vid" src="'+VID_D+'" autoplay muted loop playsinline></video>'})+
-  '<div class="pagefoot" style="top:966px">The Spatial Foraging Game, as a participant saw it '+
-  '&nbsp;·&nbsp; one round in each condition</div>'},
+{act:'search in memory', html:
+  cell({x:M,y:M,w:1792,h:952,size:'xl center',
+    hl:'Name as many animals as you can',
+    body:'<div class="cdwrap"><div class="cd" id="cd">30</div>'+
+      '<button class="cdbtn" onclick="startCD(this)">Start</button></div>'})},
 
-{act:'and there it is, in the data', html:
-  cell({x:M,y:M,w:883,h:864,hl:'Clumpy',
-    vis:'<img class="fg big" src="'+F_CLUMPY+'" alt="Hills, Todd and Goldstone 2008, clumpy">'})+
-  cell({x:M+883+G,y:M,w:883,h:864,hl:'Diffuse',
-    vis:'<img class="fg big" src="'+F_DIFFUSE+'" alt="Hills, Todd and Goldstone 2008, diffuse">'})+
-  '<div class="pagefoot" style="top:966px">Hills, Todd &amp; Goldstone (2008), Figure 1b '+
-  '&nbsp;·&nbsp; one participant in each condition, the same arena, the resources '+
-  'redistributed</div>'},
+{act:'what just happened', steps:2, html:
+  cell({x:M,y:M,w:572,h:952,size:'col s',
+    hl:'You did not search at a steady rate',
+    body:'<div class="imgfill"><img src="'+K_BOOKS+'" alt="searching memory"></div>'})+
+  cell({x:M+572+G,y:M,w:572,h:952,size:'col s st',attr:'data-s="1"',
+    hl:'You worked one shelf',
+    body:'<div class="imgfill"><img src="'+K_FAN+'" alt="animal categories"></div>',
+    say:'Horse, cow, sheep, pig. Then nothing.'})+
+  cell({x:M+2*(572+G),y:M,w:572,h:952,size:'col s st',attr:'data-s="2"',
+    hl:'Then you jumped',
+    body:'<div class="imgfill"><img src="'+K_JUMPS+'" alt="jumps between clusters"></div>',
+    say:'Duck to lion is not a small step. It is leaving a patch.'})},
 
-/* 5 · the task itself. Replace the placeholder with the recording:
-      <video src="task.mp4" autoplay muted loop playsinline></video> */
-/* 4b */
 {act:'search is everywhere', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'People search in many places',
@@ -1042,7 +1188,7 @@ const DECK=[
 /* 5 */
 {act:'the question', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl',
-    hl:'Is one search process behind all of them? (CESP)',
+    hl:'Is one Central Executive Search Process<br>behind all of them?',
     body:'<div class="cloud">'+[
       ['Stay','var(--c3)',           30,  20, -3],
       ['Move on','var(--c6)',       400,  96,  3],
@@ -1074,17 +1220,60 @@ const DECK=[
         '&nbsp;\u00b7&nbsp; Hills, Todd &amp; Goldstone</div></div>'})},
 
 /* 10 */
+{act:'how it was tested before', html:
+  cell({x:M,y:M,w:883,h:884,size:'col h',
+    hl:'First the environment',
+    body:'<div class="pairar">'+
+      '<div class="pa"><div class="pal">Diffuse</div>'+hillsArena('d',352)+'</div>'+
+      '<div class="pamid">or</div>'+
+      '<div class="pa"><div class="pal">Clumpy</div>'+hillsArena('c',352)+'</div></div>'})+
+  cell({x:M+883+G,y:M,w:883,h:884,size:'col h',
+    hl:'Then a search inside memory',
+    body:'<div class="cards">'+
+      '<div class="card2" style="left:0;top:6px">'+
+        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
+        '<div class="ci">horse&nbsp;&middot;&nbsp;cow&nbsp;&middot;&nbsp;sheep&nbsp;&middot;&nbsp;pig</div></div>'+
+      '<div class="card2" style="left:102px;top:152px">'+
+        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
+        '<div class="ci">dog&nbsp;&middot;&nbsp;cat&nbsp;&middot;&nbsp;hamster</div></div>'+
+      '<div class="card2" style="left:204px;top:298px">'+
+        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
+        '<div class="ci">shark&nbsp;&middot;&nbsp;dolphin&nbsp;&middot;&nbsp;whale</div></div></div>',
+    say:'The patches are the categories people fall into without being told to.'})+
+  '<div class="pagefoot" style="top:986px">After Hills, Todd &amp; Goldstone (2008), who used '+
+  'anagrams &nbsp;\u00b7&nbsp; the Animals Task is the version we are running now</div>'},
+
 {act:'the first experiment', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 1: Spatial Search &amp; Creative Foraging Game',
     body:'<div class="dgm">'+transfer(1688,'creativity',true)+'</div>'})},
 
 /* 9 */
+{act:'the task', html:
+  cell({x:M,y:M,w:883,h:864,hl:'Clumpy',
+    vis:sfgArena('c',700), visx:'bot'})+
+  cell({x:M+883+G,y:M,w:883,h:864,hl:'Diffuse',
+    vis:sfgArena('d',700), visx:'bot'})+
+  '<div class="pagefoot" style="top:966px">The Spatial Foraging Game, as a participant saw it '+
+  '&nbsp;\u00b7&nbsp; same arena, same twelve minutes, the resources redistributed</div>'},
+
+{act:'and there it is, in the data', html:
+  cell({x:M,y:M,w:883,h:864,hl:'Clumpy',
+    vis:'<img class="fg big" src="'+F_CLUMPY+'" alt="Hills, Todd and Goldstone 2008, clumpy">'})+
+  cell({x:M+883+G,y:M,w:883,h:864,hl:'Diffuse',
+    vis:'<img class="fg big" src="'+F_DIFFUSE+'" alt="Hills, Todd and Goldstone 2008, diffuse">'})+
+  '<div class="pagefoot" style="top:966px">Hills, Todd &amp; Goldstone (2008), Figure 1b '+
+  '&nbsp;·&nbsp; one participant in each condition, the same arena, the resources '+
+  'redistributed</div>'},
+
+/* 5 · the task itself. Replace the placeholder with the recording:
+      <video src="task.mp4" autoplay muted loop playsinline></video> */
+/* 4b */
 {act:'study 1 · the creative task', html:
   cell({x:M,y:M,w:1792,h:864,
     hl:'Study 1: Creative Foraging Game',
     say:'Ten squares, one move at a time. Keep the shapes you like.',
-    vis:'<img class="fg mid" src="'+CFG+'" alt="Creative Foraging Game">'})+
+    vis:'<video class="vid cfgv" src="'+K_CFGVID+'" autoplay muted loop playsinline></video>'})+
   '<div class="pagefoot" style="top:966px">Hart et al. (2017), Creative foraging: an '+
   'experimental paradigm for studying exploration and discovery, PLOS ONE</div>'},
 
@@ -1114,14 +1303,22 @@ const DECK=[
   'collecting resources is the only thing the game pays for</div>'},
 
 /* 10 */
-{act:'manipulation check · the share', html:
-  cell({x:M,y:M,w:1792,h:864,
-    hl:'Study 1: Manipulation Check',
-    say:'The manipulation produced two search patterns.',
-    vis:shareOnly(1688)})+
-  '<div class="pagefoot" style="top:966px">d = 2.30 &nbsp;·&nbsp; Study 2 run '+
-  '(72 clumpy, 60 diffuse)</div>'},
+{act:'manipulation check · the share', steps:1, html:
+  cell({x:M,y:M,w:883,h:884,size:'col',hl:'Clumpy',
+    body:'<div class="ar2">'+hillsArena('c',470)+'</div>'+
+      '<div class="mcn"><span class="mcv" style="color:var(--c7)">53.5%</span>'+
+      '<span class="mcl">of the session<br>inside a patch</span></div>'})+
+  cell({x:M+883+G,y:M,w:883,h:884,size:'col',hl:'Diffuse',
+    body:'<div class="ar2">'+hillsArena('d',470)+'</div>'+
+      '<div class="mcn"><span class="mcv" style="color:var(--accink)">14.7%</span>'+
+      '<span class="mcl">of the session<br>inside a patch</span></div>'})+
+  '<div class="verdict st" data-s="1" style="position:absolute;left:64px;right:64px;top:404px;'+
+  'height:176px"><div class="vd">d = 2.30</div></div>'+
+  '<div class="pagefoot" style="top:986px">Arenas after Hills, Todd &amp; Goldstone (2008) '+
+  '&nbsp;\u00b7&nbsp; percentages are our own classifier on 132 participants, 72 clumpy, '+
+  '60 diffuse</div>'},
 
+/* REMOVED 2026-12 per Elay: second manipulation-check slide.
 {act:'manipulation check · the bouts', html:
   cell({x:M,y:M,w:1792,h:864,
     hl:'Study 1: Manipulation Check',
@@ -1129,6 +1326,8 @@ const DECK=[
     vis:boutExplain(1688)})+
   '<div class="pagefoot" style="top:966px">Mean bout length per participant, averaged over '+
   'the five rounds &nbsp;·&nbsp; Study 2 run (72 clumpy, 60 diffuse)</div>'},
+
+*/
 
 /* 11 */
 {act:'study 1 · the result', steps:1, html:
@@ -1155,6 +1354,15 @@ const DECK=[
     body:'<div class="dgm">'+transfer(1688,'information',true)+'</div>'})},
 
 /* 13b */
+{act:'study 2 · the task, on screen', html:
+  cell({x:M,y:M,w:1792,h:864,
+    hl:'Study 2: The Wikipedia Task',
+    say:'An open question, a closed encyclopaedia, and ten minutes.',
+    vis:'<div class="slot"><div class="t">Screenshot of the task</div>'+
+      '<div class="s">run locally from KLAB &nbsp;\u00b7&nbsp; the capybara question</div></div>'})+
+  '<div class="pagefoot" style="top:966px">Participants answer in their own words while every '+
+  'page visit, dwell time and keystroke is recorded</div>'},
+
 {act:'study 2 · the task', html:
   cell({x:M,y:M,w:1792,h:884,size:'plate',
     hl:'Study 2: Wikipedia Task',
@@ -1168,10 +1376,11 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:864,
     hl:'Study 2: Wikipedia Task',
     say:'A session is a sequence of pages. Some people stay, some keep moving.',
-    vis:'<img class="fg" style="width:1688px;height:auto;max-height:none" src="'+WTL+
-      '" alt="Page visits per participant across the session">'})+
-  '<div class="pagefoot" style="top:966px">Ten participants, two questions each, every page '+
-  'visit in order, coloured by page</div>'},
+    vis:'<img class="fg" style="width:1688px;height:auto;max-height:none" src="'+WT2+
+      '" alt="Two participants, every page visit in order">'})+
+  '<div class="pagefoot" style="top:966px">Two participants, both questions each, every page '+
+  'visit in order and coloured by page &nbsp;\u00b7&nbsp; P55 opened one article and stayed, '+
+  'P194 opened nineteen</div>'},
 
 /* 15 */
 {act:'study 2 · method', html:
@@ -1212,24 +1421,24 @@ const DECK=[
 {act:'two readings', steps:2, html:
   cell({x:M,y:M,w:883,h:952,size:'col h',
     top:'<div class="badge">1</div>',
-    hl:'It may only work where it was found',
-    body:'<div class="big">Priming has only been shown in memory search.</div>'+
-      '<div class="say" style="font-size:29px;margin-top:20px">Anagrams and verbal '+
-      'fluency. We are replicating that result now.</div>',
-    vis:transferMini(980), visx:'bot'})+
-  cell({x:M+883+G,y:M,w:883,h:952,size:'col st',attr:'data-s="1"',
-    top:'<div class="badge">2</div>',
-    body:'<div class="rd"><span class="rdk">2A</span>'+
+    hl:'The null is real',
+    body:'<div class="rd"><span class="rdk">1A</span>'+
       '<div class="rdh">There is no CESP</div>'+
       '<div class="rdb">The domains never shared one process, so there was nothing for '+
       'the manipulation to carry across.</div></div>'+
-      '<div class="rd st" data-s="2"><span class="rdk">2B</span>'+
-      '<div class="rdh">There is a CESP, and the prime is too small to move it</div>'+
-      '<div class="rdb">People differ in how they search <span class="mk">by far</span> '+
-      'more than ten minutes of foraging can shift.</div></div>'+
-      '<div class="vis bot st" data-s="2">'+overlapPlot(1100)+'</div>'})},
+      '<div class="rd st" data-s="1"><span class="rdk">1B</span>'+
+      '<div class="rdh">It may only work where it was found</div>'+
+      '<div class="rdb">Shown only in <span class="mk">memory search</span>, twice, '+
+      'in small samples.</div></div>'+
+      '<div class="vis bot st" data-s="1">'+transferMini(1180)+'</div>'})+
+  cell({x:M+883+G,y:M,w:883,h:952,size:'col st',attr:'data-s="2"',
+    top:'<div class="badge">2</div>',
+    hl:'There is a CESP, and the prime is too small to move it',
+    body:'<div class="say" style="font-size:29px;margin-top:18px">People differ in how they '+
+      'search <span class="mk">by far</span> more than ten minutes of foraging can shift.</div>',
+    vis:'<img class="fg" style="width:100%;height:auto;max-height:none;border-radius:16px" '+
+      'src="'+WT2M+'" alt="the same two sessions, compact">', visx:'bot'})},
 
-/* 25 */
 {act:'what is running now', html:
   cell({x:M,y:M,w:1792,h:884,
     hl:'Study 3: Ongoing',
@@ -1244,13 +1453,15 @@ const DECK=[
 {act:'thank you', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl giant',
     hl:'Thank you for listening',
-    body:pillRow([['Spatial search','var(--c3)'],['Creativity','var(--c5)'],
-                  ['Information search','var(--c8)']])+
+    body:pillRow([['Spatial search','var(--c3)'],['Memory search','var(--c6)'],
+                  ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
       '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
-      '<div style="position:absolute;right:52px;bottom:52px">'+
-      '<img class="logo" src="'+LOGO+'" alt="Technion"></div>'})}
+      '<div class="logos">'+
+      '<img class="logo" src="'+LOGO+'" alt="Technion">'+
+      '<img class="logo hf" src="'+LOGO_HAIFA+'" alt="University of Haifa">'+
+      '<img class="logo iu" src="'+LOGO_IU+'" alt="Indiana University"></div>'})}
 ];
 
 /* ---------------- engine ---------------- */
@@ -1278,6 +1489,8 @@ frame.querySelectorAll('.grove').forEach(function(g){
   p.style.strokeDasharray=L; p.style.setProperty('--len',L);
   const dur=(L/(+g.dataset.speed||150)).toFixed(1)+'s';
   p.style.setProperty('--dur',dur); w.style.setProperty('--dur',dur);
+  const pb=g.parentElement && g.parentElement.querySelector('.pbar');
+  if(pb) pb.style.setProperty('--dur',dur);
   const fr=[].slice.call(g.querySelectorAll('.hidden-fruit'));
   if(!fr.length) return;
   const N=1400, S=[];
@@ -1294,6 +1507,19 @@ frame.querySelectorAll('.grove').forEach(function(g){
     f.style.setProperty('--dur',dur);
   });
 });
+
+/* the 30-second Animals task, run live from the slide */
+let cdT=null;
+function startCD(btn){
+  const el=document.getElementById('cd'); if(!el) return;
+  if(cdT){clearInterval(cdT);cdT=null}
+  let n=30; el.className='cd'; el.textContent=n; btn.textContent='Restart';
+  cdT=setInterval(function(){
+    n--; 
+    if(n<=0){ clearInterval(cdT); cdT=null; el.className='cd done'; el.textContent='Stop'; }
+    else el.textContent=n;
+  },1000);
+}
 
 let sj=0;
 function applySteps(){
