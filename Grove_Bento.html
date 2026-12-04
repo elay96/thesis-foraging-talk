@@ -31,8 +31,8 @@
   --c5:#F3DC45; --c6:#9A7FEA; --c7:#17B888; --c8:#A9CDF6;
   /* the two phases, everywhere they appear: the session bar on slide 3, the
      walk bars on slide 4, the hops on slide 6. Change them here only. */
-  --ex:#FFFFFF; --exi:#58626A; --exl:#D7DEE4; --exd:#AEB8C0;
-  --xp:#2FBFA8; --xpi:#07201C;
+  --ex:var(--c8); --exi:#13171A; --exl:#C3CBD3; --exd:#7FA8DA;
+  --xp:var(--c2); --xpi:#13171A;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#0B0D0F;overflow:hidden}
@@ -98,7 +98,8 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .sl.step6 .hl{opacity:.16}
 
 .hl{font-size:86px;font-weight:600;letter-spacing:-.034em;line-height:1.06;color:var(--ink)}
-.hl .hlk{box-shadow:inset 0 -.22em 0 var(--c5)}
+.hl .hlk{background:var(--c5);border-radius:12px;padding:0 .1em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl .hlm{color:var(--mut);font-weight:500}
 .cell.m .hl{font-size:56px}
 .cell.s .hl{font-size:48px}
@@ -712,7 +713,7 @@ function switchMarks(x,y,w,segs,attr){
 const TRK=[['horse','f'],['cow','f'],['pig','f'],
            ['shark','s'],['whale','s'],['dolphin','s'],
            ['lion','w'],['zebra','w']];
-const TINT={f:'#EDE6FD',s:'#FBEBD3',w:'#DCEEFA'};
+const TINT={f:'#EDE6FD',s:'#D9F0EB',w:'#E3E7EB'};
 function trackSVG(W){
   const FS=32, PAD=23, GIN=17, GOUT=108, CY=272, CH=88, BT=404, BH=96;
   const wd=TRK.map(function(q){ return q[0].length*17.4+PAD*2; });
@@ -721,16 +722,18 @@ function trackSVG(W){
     total+=wd[i];
     if(i<TRK.length-1) total+=(TRK[i+1][1]===q[1]?GIN:GOUT);
   });
-  let x=(W-total)/2; const box=[];
+  let x=0; const box=[];
   TRK.forEach(function(q,i){
     box.push({x:x,w:wd[i],c:q[1],t:q[0]});
     x+=wd[i]+(i<TRK.length-1?(TRK[i+1][1]===q[1]?GIN:GOUT):0);
   });
-  let s='<svg viewBox="0 0 '+W+' 510" style="width:'+W+'px;height:510px">';
+  const VW=total+40, VH=456;
+  let s='<svg viewBox="-20 54 '+VW+' '+VH+'" style="width:'+W+'px;height:'+
+    Math.round(VH*W/VW)+'px">';
   for(let i=0;i<box.length-1;i++){
     const a=box[i], b=box[i+1], same=(a.c===b.c);
     const x1=a.x+a.w/2, x2=b.x+b.w/2, rise=same?68:182, mx=(x1+x2)/2;
-    const col=same?'var(--xp)':'#1C1E1F';
+    const col=same?'var(--xp)':'var(--exd)';
     s+='<path d="M '+x1.toFixed(1)+' '+(CY-6)+' Q '+mx.toFixed(1)+' '+(CY-6-rise)+' '+
        x2.toFixed(1)+' '+(CY-6)+'" fill="none" stroke="'+col+'" stroke-width="'+
        (same?5:7)+'" stroke-linecap="round"'+(same?'':' stroke-dasharray="21 18"')+'/>';
@@ -757,7 +760,7 @@ function trackSVG(W){
   s+='<clipPath id="bclip"><rect x="'+x0.toFixed(1)+'" y="'+BT+'" width="'+(x1-x0).toFixed(1)+
      '" height="'+BH+'" rx="20"/></clipPath><g clip-path="url(#bclip)">'+
      '<rect x="'+x0.toFixed(1)+'" y="'+BT+'" width="'+(x1-x0).toFixed(1)+'" height="'+BH+
-     '" fill="#FFFFFF" stroke="#D7DEE4" stroke-width="2"/>';
+     '" fill="var(--ex)" stroke="var(--exl)" stroke-width="2"/>';
   runs.forEach(function(r){
     s+='<rect x="'+r[0].toFixed(1)+'" y="'+BT+'" width="'+(r[1]-r[0]).toFixed(1)+
        '" height="'+BH+'" fill="var(--xp)"/>'+
@@ -766,7 +769,7 @@ function trackSVG(W){
   });
   for(let i=0;i<runs.length-1;i++){
     s+='<text x="'+((runs[i][1]+runs[i+1][0])/2).toFixed(1)+'" y="'+(BT+BH/2+10)+
-       '" text-anchor="middle" font-size="23" font-weight="600" fill="#58626A" '+
+       '" text-anchor="middle" font-size="23" font-weight="600" fill="var(--exi)" '+
        'font-family="var(--f)">Explore</text>';
   }
   return s+'</g></svg>';
@@ -852,15 +855,18 @@ function transfer(w, focus, tick){
   /* one source, three destinations. The tick marks the only branch with prior evidence:
      spatial to memory search (Hills, Todd & Goldstone). Creativity and information search
      are the two we went and tested. */
-  const H=480, bx=40, bw=470, bh=110, rx=w-bw-186;
+  const H=512, bx=40, bw=470, bh=110, rx=w-bw-60;
   const yS=(H-bh)/2;
-  const DST=[['memory','Memory search','var(--c6)',35],
-             ['creativity','Creativity','var(--c5)',185],
-             ['information','Information search','var(--c8)',335]];
-  function box(x,y,t,c){
+  const DST=[['memory','Memory search','var(--c6)',24,'Animals Task'],
+             ['creativity','Creativity','var(--c5)',188,'Creative Foraging Game'],
+             ['information','Information search','var(--c8)',352,'Wikipedia Task']];
+  /* each box names the task that measures it, in grey underneath */
+  function box(x,y,t,c,task){
     return '<rect x="'+x+'" y="'+y+'" rx="52" width="'+bw+'" height="'+bh+'" fill="'+c+'"/>'+
       '<text x="'+(x+bw/2)+'" y="'+(y+bh/2+15)+'" text-anchor="middle" font-size="40" '+
-      'font-weight="500" fill="#13171A">'+t+'</text>';
+      'font-weight="500" fill="#13171A">'+t+'</text>'+
+      (task ? '<text x="'+(x+bw/2)+'" y="'+(y+bh+36)+'" text-anchor="middle" '+
+        'font-size="25" fill="var(--mut)">'+task+'</text>' : '');
   }
   function arrow(a,dim){
     const x1=a[0],y1=a[1],x2=a[2],y2=a[3], c=dim?'#C3CBD3':'#39414A';
@@ -885,29 +891,13 @@ function transfer(w, focus, tick){
     return (tick && isMem) ? chip(mid(arr[i]),'\u2713','#17B888','#FFFFFF')
                            : chip(mid(arr[i]),'?',QD,'#39414A');
   }
-  /* a thumbnail of the animal clusters beside the memory branch, so nobody has
-     to remember what the Animals Task was two slides later */
-  /* a reminder of what the memory task actually is, pinned beside its box and
-     drawn last so the focus veil never dims it */
-  const my=DST.findIndex(function(d){return d[0]==='memory'});
-  const tagY=DST[my][3]+bh/2, tx=rx+bw+26;
-  const WRD=[['horse','var(--c3)'],['dog','var(--c5)'],['shark','var(--c8)']];
-  let memTag='';
-  WRD.forEach(function(q,i){
-    const y=tagY-62+i*40;
-    memTag+='<rect x="'+tx+'" y="'+y+'" rx="16" width="128" height="32" fill="'+q[1]+'"/>'+
-      '<text x="'+(tx+64)+'" y="'+(y+23)+'" text-anchor="middle" font-size="22" '+
-      'font-weight="500" fill="#13171A">'+q[0]+'</text>';
-  });
-  memTag+='<text x="'+(tx+64)+'" y="'+(tagY+84)+'" text-anchor="middle" font-size="24" '+
-    'fill="var(--mut)">Animals Task</text>';
-  const spatial = box(bx,yS,'Spatial search','var(--c3)');
+  const spatial = box(bx,yS,'Spatial search','var(--c3)','Spatial Task');
   let base = spatial;
   DST.forEach(function(d,i){ base += arrow(arr[i],false); });
-  DST.forEach(function(d,i){ base += box(rx,d[3],d[1],d[2]); });
+  DST.forEach(function(d,i){ base += box(rx,d[3],d[1],d[2],d[4]); });
   DST.forEach(function(d,i){ base += chipFor(i); });
 
-  if(!focus) return '<svg viewBox="0 0 '+w+' '+H+'">'+base+memTag+'</svg>';
+  if(!focus) return '<svg viewBox="0 0 '+w+' '+H+'">'+base+'</svg>';
 
   const k = DST.findIndex(function(d){ return d[0]===focus; });
   const cy = DST[k][3]+bh/2;
@@ -923,8 +913,9 @@ function transfer(w, focus, tick){
       '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>'+
       '</radialGradient></defs>'+
     '<ellipse cx="1120" cy="'+cy+'" rx="540" ry="82" fill="url(#pool)"/>';
-  const lit = spatial + arrow(arr[k],false) + box(rx,DST[k][3],DST[k][1],DST[k][2]) + chipFor(k);
-  return '<svg viewBox="0 0 '+w+' '+H+'">'+base+veil+glow+lit+memTag+'</svg>';
+  const lit = spatial + arrow(arr[k],false) +
+    box(rx,DST[k][3],DST[k][1],DST[k][2],DST[k][4]) + chipFor(k);
+  return '<svg viewBox="0 0 '+w+' '+H+'">'+base+veil+glow+lit+'</svg>';
 }
 
 /* M2 · the assignment, drawn: 212 splits into two worlds and converges on one task */
@@ -1559,10 +1550,12 @@ const DECK=[
 
 {act:'from spatial search to memory search', html:
   cell({x:M,y:M,w:1792,h:952,
-    hl:'From spatial search to memory search',
-    body:'<div style="position:absolute;left:52px;top:215px">'+trackSVG(1328)+'</div>'+
+    hl:'<span style="max-width:1180px;display:inline-block">'+
+      'From spatial search to memory search</span>',
+    body:'<div style="position:absolute;left:52px;top:300px;width:1688px">'+
+      trackSVG(1688)+'</div>'+
       '<img class="kbook" src="'+K_BOOKS+'" alt="searching memory" '+
-        'style="right:52px;bottom:58px;width:350px">'})},
+        'style="right:46px;top:34px;width:286px">'})},
 
 {act:'search is everywhere', html:
   cell({x:M,y:M,w:1792,h:952,
@@ -1572,7 +1565,8 @@ const DECK=[
 /* 5 */
 {act:'the question', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl',
-    hl:'Is one <span class="hlk">Central Executive Search Process</span> <span class="hlm">(CESP)</span> behind all of them?',
+    hl:'Our Main Question: Is one <span class="hlk">Central Executive Search '+
+      'Process</span> <span class="hlm">(CESP)</span> behind all of them?',
     body:'<div class="cloud">'+[
       ['Stay','var(--c3)',           30,  20, -3],
       ['Move on','var(--c6)',       400,  96,  3],
@@ -1581,8 +1575,7 @@ const DECK=[
       ['Give up','var(--c7)',        110, 300, -2],
       ['Try elsewhere','var(--c8)',  660, 336,  3]]
       .map(p=>'<span style="left:'+p[2]+'px;top:'+p[3]+'px;background:'+p[1]+
-        ';transform:rotate('+p[4]+'deg)">'+p[0]+'</span>').join('')+'</div>',
-    say:'The same handful of decisions, whatever is being searched.'})},
+        ';transform:rotate('+p[4]+'deg)">'+p[0]+'</span>').join('')+'</div>'})},
 
 /* 6 */
 {act:'the test', html:
@@ -1603,23 +1596,9 @@ const DECK=[
         'Two experiments in all: 41 participants in 2008 and 67 in 2010 '+
         '&nbsp;\u00b7&nbsp; Hills, Todd &amp; Goldstone</div></div>'})},
 
-/* 10 */
-{act:'the task', html:
-  cell({x:M,y:M,w:883,h:864,hl:'Clumpy',
-    vis:sfgArena('c',700), visx:'bot'})+
-  cell({x:M+883+G,y:M,w:883,h:864,hl:'Diffuse',
-    vis:sfgArena('d',700), visx:'bot'})+
-  '<div class="pagefoot" style="top:966px">The Spatial Foraging Game, as a participant saw it '+
-  '&nbsp;\u00b7&nbsp; same arena, same twelve minutes, the resources redistributed</div>'},
-
-{act:'and there it is, in the data', html:
-  cell({x:M,y:M,w:883,h:864,hl:'Clumpy',
-    vis:'<img class="fg big" src="'+F_CLUMPY+'" alt="Hills, Todd and Goldstone 2008, clumpy">'})+
-  cell({x:M+883+G,y:M,w:883,h:864,hl:'Diffuse',
-    vis:'<img class="fg big" src="'+F_DIFFUSE+'" alt="Hills, Todd and Goldstone 2008, diffuse">'})+
-  '<div class="pagefoot" style="top:966px">Hills, Todd &amp; Goldstone (2008), Figure 1b '+
-  '&nbsp;·&nbsp; one participant in each condition, the same arena, the resources '+
-  'redistributed</div>'},
+/* The Spatial Foraging Game arenas and the Hills trajectories used to sit
+   here. They now repeat the left panel of 'how it was tested before', so the
+   two slides are gone. */
 
 /* 5 · the task itself. Replace the placeholder with the recording:
       <video src="task.mp4" autoplay muted loop playsinline></video> */
