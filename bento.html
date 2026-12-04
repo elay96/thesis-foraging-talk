@@ -449,6 +449,11 @@ function groveLayer(o){
 /* A phase bar: alternating explore and exploit runs, in seconds, that reveals
    left to right in step with the monkey's walk above it. Lengths are the mean
    bout lengths measured in the manipulation check, not decoration. */
+/* Hand-marked phases, pasted from tools/phase_marker.html. Leave it null and the
+   bar is read off the walk automatically; set it and these win. Each entry is a
+   list of [kind, start] pairs, start as a fraction of the session. */
+const PHASES=null;
+
 const ARENA=__ARENA__;
 
 /* The spatial task, drawn rather than filmed: resources as discs, the player
@@ -1289,12 +1294,12 @@ const DECK=[
     hl:'Clumpy',
     layer:groveLayer({x:0,y:0,w:883,h:884,d:C_D,food:C_FOOD,bs:118,mk:128,
                       speed:180,dur:44})+
-      '<div class="pbar" data-auto="1" data-reach="60"></div>'})+
+      '<div class="pbar" data-auto="1" data-walk="clumpy" data-reach="60"></div>'})+
   photoCell({x:M+883+G,y:M,w:883,h:884,shot:CANOPY_D,
     hl:'Diffuse',
     layer:groveLayer({x:0,y:0,w:883,h:884,d:D_D,food:D_FOOD,bs:62,one:true,mk:128,
                       speed:205,dur:44})+
-      '<div class="pbar" data-auto="1" data-reach="38"></div>'})+
+      '<div class="pbar" data-auto="1" data-walk="diffuse" data-reach="38"></div>'})+
   '<div class="pleg"><span><i class="e"></i>Explore</span>'+
   '<span><i class="x"></i>Exploit</span></div>'},
 
@@ -1656,7 +1661,7 @@ frame.querySelectorAll('.grove').forEach(function(g){
     f.style.setProperty('--dur',dur);
     kept.push([fx,fy]);
   });
-  if(pb && pb.dataset.auto) buildBar(pb, S, kept, +pb.dataset.reach||96);
+  if(pb && pb.dataset.auto) buildBar(pb, S, kept, +pb.dataset.reach||96, pb.dataset.walk);
 });
 
 /* The phase bar is the walk, not an illustration of it. Each sample along the
@@ -1664,7 +1669,20 @@ frame.querySelectorAll('.grove').forEach(function(g){
    exploration otherwise. In the clumpy grove that makes two long stays; in the
    diffuse grove it makes a dozen brief ones. The bar reveals at the same rate
    as the monkey moves, so bar and walk are one timeline. */
-function buildBar(el, S, food, reach){
+function buildBar(el, S, food, reach, walk){
+  if(PHASES && walk && PHASES[walk]){
+    const c=PHASES[walk];
+    el.innerHTML=c.map(function(q,i){
+      const a=q[1], b=(i+1<c.length?c[i+1][1]:1), pc=(b-a)*100;
+      const t=q[0]==='x'?'Exploit':'Explore';
+      return '<div class="seg '+q[0]+'" style="width:'+pc.toFixed(2)+'%">'+
+        (pc>13?t:'')+'</div>';
+    }).join('')+'<div class="wipe"></div>';
+    return;
+  }
+  return buildBarAuto(el, S, food, reach);
+}
+function buildBarAuto(el, S, food, reach){
   if(!food.length){ el.remove(); return; }
   const N=S.length-1, lab=[];
   for(let i=0;i<=N;i++){
