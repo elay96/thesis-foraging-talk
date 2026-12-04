@@ -325,20 +325,10 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   margin-top:22px;font-variant-numeric:tabular-nums}
 .scard .b{font-size:28px;color:var(--say);margin-top:24px;line-height:1.36}
 
-/* slide 2 · the book the foraging theory comes from, as a small mock-up */
-.bookm{position:absolute;z-index:5;perspective:1500px}
-.bookm .bk{position:relative;width:100%;height:100%;border-radius:3px 9px 9px 3px;
-  overflow:hidden;transform:rotateY(14deg) rotateZ(-1.4deg);transform-origin:100% 50%;
-  box-shadow:0 30px 56px rgba(0,0,0,.62),0 6px 16px rgba(0,0,0,.42)}
-.bookm .bk img{display:block;width:100%;height:100%;object-fit:cover}
-.bookm .bk .sp{position:absolute;left:0;top:0;bottom:0;width:16px;
-  background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.16) 62%,rgba(255,255,255,.14))}
-.bookm .bk .gl{position:absolute;inset:0;background:linear-gradient(104deg,
-  rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 74%,
-  rgba(255,255,255,.12) 100%)}
-.bookm .pg{position:absolute;left:-11px;top:6px;bottom:6px;width:13px;
-  border-radius:4px 0 0 4px;background:linear-gradient(90deg,#8D887E,#C8C2B6 62%,#DCD7CC);
-  transform:rotateY(14deg);transform-origin:100% 50%}
+/* slide 2 · the book the foraging theory comes from, rendered in 3D elsewhere
+   and cut off the checkerboard by tools/book_cut.py */
+.bookp{position:absolute;display:block;z-index:5;
+  filter:drop-shadow(0 26px 44px rgba(0,0,0,.62)) drop-shadow(0 6px 14px rgba(0,0,0,.40))}
 
 /* slide 6 · the thinking head, cut off its paper background in tools/ */
 .kbook{position:absolute}
@@ -399,7 +389,7 @@ const LOGO='__LOGO_BLUE__', F_CLUMPY='__F_CLUMPY__', F_DIFFUSE='__F_DIFFUSE__',
       LOGO_HUJI='__LOGO_HUJI__', LOGO_AU='__LOGO_AU__',
       M_TECH='__M_TECH__', M_IU='__M_IU__', M_HUJI='__M_HUJI__', M_AU='__M_AU__',
       WIKISHOT='__WIKISHOT__',
-      BOOK='__BOOK__',
+      BOOK3D='__BOOK3D__',
       K_BOOKS='__K_BOOKS__', K_FAN='__K_FAN__', K_JUMPS='__K_JUMPS__',
       K_ARENA_C='__K_ARENA_C__', K_ARENA_D='__K_ARENA_D__', K_CFGVID='__K_CFGVID__';
 const EDA = __EDA__;
@@ -614,14 +604,6 @@ function people(keys, o){
          '<figcaption><b>'+q.n+'</b>'+affLogos(q.aff,o.lh)+'</figcaption></figure>';
   });
   return s+'</div></div>';
-}
-
-/* The book the foraging theory comes from, stood up on the grove photograph. */
-function bookMock(x,y,w,src,alt){
-  const h=Math.round(w*619/410);
-  return '<div class="bookm" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px">'+
-    '<i class="pg"></i><div class="bk"><img src="'+src+'" alt="'+(alt||'')+'">'+
-    '<i class="sp"></i><i class="gl"></i></div></div>';
 }
 
 /* A whole session as one bar, and a badge on every flip between the two modes.
@@ -1454,7 +1436,8 @@ const DECK=[
   photoCell({x:M,y:M,w:1792,h:952,shot:CANOPY_W,
     hl:'Foraging',
     layer:groveLayer({x:0,y:0,w:1792,h:952,d:G_D,food:G_FOOD,bs:104,mk:150,speed:230})+
-      bookMock(1486,56,232,BOOK,'Foraging Theory, Stephens and Krebs')+
+      '<img class="bookp" src="'+BOOK3D+'" alt="Foraging Theory, Stephens and Krebs" '+
+        'style="right:64px;top:52px;width:256px">'+
       '<div class="cred">Stephens &amp; Krebs (1986), <i>Foraging Theory</i>, '+
       'Princeton University Press</div>'})},
 
