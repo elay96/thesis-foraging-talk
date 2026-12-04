@@ -1,48 +1,40 @@
-"""Cuts the 3D book render out of the checkerboard the image generator drew
-   instead of real transparency. The checkerboard is the only place in the
-   picture where a window holds both #FFFFFF and #CDCDCD and nothing else."""
+"""Keys the 3D book render off its green screen and writes a straight RGBA PNG.
+
+   Green is dominant only in the backdrop, so the key is G minus the larger of
+   R and B. Edge pixels carry a little green spill, which is pulled back by
+   clamping G to the larger of the other two channels."""
 import cv2, numpy as np, pathlib, sys
 here = pathlib.Path(__file__).parent.parent
 src  = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here/"assets/lib/book3d_raw.jpg"
+dst  = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else here/"assets/lib/book3d.png"
+MAXW = 760                                   # it is drawn about 256px wide
+
 im = cv2.imread(str(src)); h, w = im.shape[:2]
-f = im.astype(np.float32)
-neutral = (f.max(2) - f.min(2)) < 14
-v = f.mean(2)
-isA = (np.abs(v-255) < 18) & neutral
-isB = (np.abs(v-205) < 18) & neutral
-K = (45, 45)
-bg = ((cv2.blur((isA | isB).astype(np.float32), K) > 0.86) &
-      (cv2.blur(isA.astype(np.float32), K) > 0.16) &
-      (cv2.blur(isB.astype(np.float32), K) > 0.16)).astype(np.uint8)
-bg = cv2.dilate(cv2.morphologyEx(bg, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)),
-                np.ones((9, 9), np.uint8))
-n, lab = cv2.connectedComponents(bg)
-border = set(lab[0, :]) | set(lab[-1, :]) | set(lab[:, 0]) | set(lab[:, -1])
-keep = np.zeros_like(bg)
-for i in border:
-    if i: keep[lab == i] = 1
-fg = (1 - keep).astype(np.uint8)
-# stray checker squares cling to the edges; they are thin, so open them away
-fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (55, 55)))
-n2, lab2, st, _ = cv2.connectedComponentsWithStats(fg, 8)
-fg = (lab2 == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
-# a book is a convex slab: the hull gives back the corners the opening rounded,
-# then a small erosion pulls the edge inside the checkerboard fringe
-cnt, _ = cv2.findContours(fg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-hull = cv2.convexHull(max(cnt, key=cv2.contourArea))
-fg = np.zeros_like(fg); cv2.drawContours(fg, [hull], -1, 1, -1)
-fg = cv2.erode(fg, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (29, 29)))
-# the hull's corners can still reach over a checker square: drop any pixel the
-# two-tone test called background in the first place
-fg = (fg & (1 - cv2.dilate(bg, np.ones((5, 5), np.uint8)))).astype(np.uint8)
-n3, lab3, st3, _ = cv2.connectedComponentsWithStats(fg, 8)
-fg = (lab3 == 1 + np.argmax(st3[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
-x, y, bw, bh = cv2.boundingRect(fg)
-a = cv2.GaussianBlur((fg[y:y+bh, x:x+bw]*255).astype(np.uint8), (0, 0), 1.2)
-rgba = np.dstack([im[y:y+bh, x:x+bw], a])
-MAXW = 760                      # it is drawn about 256px wide on the slide
-if rgba.shape[1] > MAXW:
-    rgba = cv2.resize(rgba, (MAXW, round(bh*MAXW/bw)), interpolation=cv2.INTER_AREA)
-out = here/"assets/lib/book3d.png"
-cv2.imwrite(str(out), rgba, [cv2.IMWRITE_PNG_COMPRESSION, 9])
-print(out.name, rgba.shape[1], "x", rgba.shape[0], "%d KB"%(out.stat().st_size//1024))
+b, g, r = [im[:, :, i].astype(np.float32) for i in range(3)]
+key = g - np.maximum(r, b)                   # how green a pixel is
+alpha = np.clip((70 - key)/40, 0, 1)         # 1 = keep, 0 = backdrop
+
+hard = (alpha > 0.5).astype(np.uint8)
+hard = cv2.morphologyEx(hard, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+n, lab, st, _ = cv2.connectedComponentsWithStats(hard, 8)
+hard = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+ff = hard.copy(); cv2.floodFill(ff, np.zeros((h+2, w+2), np.uint8), (0, 0), 1)
+hard = np.where(ff == 0, 1, hard).astype(np.uint8)       # fill any hole
+near = cv2.dilate(hard, np.ones((7, 7), np.uint8))
+alpha = alpha*near                                        # nothing floats free
+alpha = np.where(cv2.erode(hard, np.ones((7, 7), np.uint8)) > 0, 1.0, alpha)
+
+# pull the green spill out of the edge pixels
+despill = im.astype(np.float32).copy()
+cap = np.maximum(r, b)
+despill[:, :, 1] = np.minimum(g, cap)
+mix = np.clip((key + 10)/30, 0, 1)[:, :, None]            # only where green crept in
+rgb = (im.astype(np.float32)*(1-mix) + despill*mix)
+
+x, y, bw, bh = cv2.boundingRect((alpha > 0.03).astype(np.uint8))
+out = np.dstack([rgb[y:y+bh, x:x+bw].astype(np.uint8),
+                 (alpha[y:y+bh, x:x+bw]*255).astype(np.uint8)])
+if out.shape[1] > MAXW:
+    out = cv2.resize(out, (MAXW, round(bh*MAXW/bw)), interpolation=cv2.INTER_AREA)
+cv2.imwrite(str(dst), out, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+print(dst.name, out.shape[1], "x", out.shape[0], "%d KB" % (dst.stat().st_size//1024))
