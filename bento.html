@@ -287,8 +287,15 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .cell.ph.shk .hl,.cell.ph.shk .say{transition:font-size .5s ease,left .5s ease,top .5s ease,
   opacity .34s ease}
 .sl.at1 .cell.ph.shk{width:560px!important;height:604px!important;top:64px!important}
+/* the frame is a pseudo-element, because an inset shadow on the cell itself
+   would sit under the photograph */
+.cell.ph.shk:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:6;
+  pointer-events:none;box-shadow:inset 0 0 0 0 rgba(255,255,255,0);
+  transition:box-shadow .5s ease}
 .sl.at1 .cell.ph.shkL{left:64px!important}
 .sl.at1 .cell.ph.shkR{left:1232px!important}
+.sl.at1 .cell.ph.shkL:after{box-shadow:inset 0 0 0 7px #FFFFFF}
+.sl.at1 .cell.ph.shkR:after{box-shadow:inset 0 0 0 7px #2FBFA8}
 .sl.at1 .cell.ph.shk .grove{transform:scale(.6342)}
 .sl.at1 .cell.ph.shk .hl{font-size:44px;left:32px;top:30px}
 .sl.at1 .cell.ph.shk .say{opacity:0}
@@ -300,22 +307,38 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   box-shadow:0 12px 30px rgba(14,17,19,.12)}
 .sbar .seg{height:100%;display:flex;align-items:center;justify-content:center;
   font-size:28px;font-weight:600}
-.sbar .seg.e{background:#FFFFFF;color:#58626A;box-shadow:inset 0 0 0 2px #D7DEE4}
+.sbar .seg.e{background:#FFFFFF;color:#58626A}
+.sbar .seg.e+.seg.e{box-shadow:inset 2px 0 0 #D7DEE4}
 .sbar .seg.x{background:#2FBFA8;color:#07201C}
+.sbar .ring{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 2px #D7DEE4}
 .swm{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
   background:var(--acc);color:#2A1B04;font-size:29px;font-weight:700;display:flex;
   align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(14,17,19,.26)}
 .scard{position:absolute;background:#FFFFFF;border-radius:28px;padding:44px 46px;
   display:flex;flex-direction:column;justify-content:center;
   box-shadow:0 18px 46px rgba(14,17,19,.12)}
-.scard .n{font-size:150px;font-weight:700;letter-spacing:-.05em;line-height:1.02;
-  font-variant-numeric:tabular-nums}
-.scard .k{font-size:29px;color:var(--mut);margin-top:14px;line-height:1.3}
-.scard .rule{height:2px;background:#E2E7EB;margin:30px 0 26px}
-.scard .t{font-size:42px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.scard .t span{background:var(--c5);border-radius:10px;padding:2px 12px;
-  white-space:nowrap;display:inline-block;margin-top:10px}
-.scard .b{font-size:28px;color:var(--say);margin-top:16px;line-height:1.34}
+.scard .t{font-size:48px;font-weight:600;letter-spacing:-.025em;line-height:1.16}
+.scard .t span{background:var(--c5);border-radius:10px;padding:3px 14px;
+  white-space:nowrap;display:inline-block}
+.scard .n{font-size:190px;font-weight:700;letter-spacing:-.05em;line-height:1.02;
+  margin-top:22px;font-variant-numeric:tabular-nums}
+.scard .b{font-size:28px;color:var(--say);margin-top:24px;line-height:1.36}
+
+/* slide 2 · the book the foraging theory comes from, as a small mock-up */
+.bookm{position:absolute;z-index:5;perspective:1500px}
+.bookm .bk{position:relative;width:100%;height:100%;border-radius:3px 9px 9px 3px;
+  overflow:hidden;transform:rotateY(14deg) rotateZ(-1.4deg);transform-origin:100% 50%;
+  box-shadow:0 30px 56px rgba(0,0,0,.62),0 6px 16px rgba(0,0,0,.42)}
+.bookm .bk img{display:block;width:100%;height:100%;object-fit:cover}
+.bookm .bk .sp{position:absolute;left:0;top:0;bottom:0;width:16px;
+  background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.16) 62%,rgba(255,255,255,.14))}
+.bookm .bk .gl{position:absolute;inset:0;background:linear-gradient(104deg,
+  rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 74%,
+  rgba(255,255,255,.12) 100%)}
+.bookm .pg{position:absolute;left:-11px;top:6px;bottom:6px;width:13px;
+  border-radius:4px 0 0 4px;background:linear-gradient(90deg,#8D887E,#C8C2B6 62%,#DCD7CC);
+  transform:rotateY(14deg);transform-origin:100% 50%}
 
 /* slide 6 · the thinking head, cut off its paper background in tools/ */
 .kbook{position:absolute}
@@ -376,6 +399,7 @@ const LOGO='__LOGO_BLUE__', F_CLUMPY='__F_CLUMPY__', F_DIFFUSE='__F_DIFFUSE__',
       LOGO_HUJI='__LOGO_HUJI__', LOGO_AU='__LOGO_AU__',
       M_TECH='__M_TECH__', M_IU='__M_IU__', M_HUJI='__M_HUJI__', M_AU='__M_AU__',
       WIKISHOT='__WIKISHOT__',
+      BOOK='__BOOK__',
       K_BOOKS='__K_BOOKS__', K_FAN='__K_FAN__', K_JUMPS='__K_JUMPS__',
       K_ARENA_C='__K_ARENA_C__', K_ARENA_D='__K_ARENA_D__', K_CFGVID='__K_CFGVID__';
 const EDA = __EDA__;
@@ -550,7 +574,7 @@ const ICO={
   stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>'
 };
 
-const GREY='#AEB8C0';          /* one flat grey behind every portrait */
+const GREY='#ACB5BE';          /* one flat grey behind every portrait */
 const PEOPLE={
   peter:   {n:'Peter M. Todd',      c:GREY, img:'__P_PETER__', aff:['iu']},
   tyler:   {n:'Tyler Pfahl',        c:GREY, img:'__P_TYLER__', aff:['iu']},
@@ -592,14 +616,37 @@ function people(keys, o){
   return s+'</div></div>';
 }
 
+/* The book the foraging theory comes from, stood up on the grove photograph. */
+function bookMock(x,y,w,src,alt){
+  const h=Math.round(w*619/410);
+  return '<div class="bookm" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px">'+
+    '<i class="pg"></i><div class="bk"><img src="'+src+'" alt="'+(alt||'')+'">'+
+    '<i class="sp"></i><i class="gl"></i></div></div>';
+}
+
 /* A whole session as one bar, and a badge on every flip between the two modes.
    Static: this is the idea of a session, not a measured walk. */
 function sessionBar(x,y,w,h,segs){
   return '<div class="sbar" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px">'+
     segs.map(function(q){
-      return '<div class="seg '+q[0]+'" style="width:'+(q[1]*100).toFixed(2)+'%">'+
-        (q[1]>0.07?(q[0]==='x'?'Exploit':'Explore'):'')+'</div>';
-    }).join('')+'</div>';
+      const fs=(q[1]*w<190?22:28);
+      return '<div class="seg '+q[0]+'" style="width:'+(q[1]*100).toFixed(2)+
+        '%;font-size:'+fs+'px">'+(q[0]==='x'?'Exploit':'Explore')+'</div>';
+    }).join('')+'<div class="ring"></div></div>';
+}
+
+/* A line from the bottom of each photograph down to the stretch of the session
+   it stands for. Left is the first explore run, right is the last exploit run. */
+function barLeads(x,y,w,h,pairs,col){
+  let s='<svg style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+
+        'px" viewBox="0 0 '+w+' '+h+'">';
+  pairs.forEach(function(q){
+    s+='<path d="M '+q[0]+' 0 C '+q[0]+' '+(h*0.56).toFixed(0)+' '+q[1]+' '+
+       (h*0.46).toFixed(0)+' '+q[1]+' '+h+'" fill="none" stroke="'+q[2]+
+       '" stroke-width="4" stroke-linecap="round"/>'+
+       '<circle cx="'+q[1]+'" cy="'+(h-3)+'" r="7" fill="'+q[2]+'"/>';
+  });
+  return s+'</svg>';
 }
 function switchMarks(x,y,w,segs,attr){
   let a=0, s='', n=0;
@@ -1407,6 +1454,7 @@ const DECK=[
   photoCell({x:M,y:M,w:1792,h:952,shot:CANOPY_W,
     hl:'Foraging',
     layer:groveLayer({x:0,y:0,w:1792,h:952,d:G_D,food:G_FOOD,bs:104,mk:150,speed:230})+
+      bookMock(1486,56,232,BOOK,'Foraging Theory, Stephens and Krebs')+
       '<div class="cred">Stephens &amp; Krebs (1986), <i>Foraging Theory</i>, '+
       'Princeton University Press</div>'})},
 
@@ -1422,16 +1470,15 @@ const DECK=[
     hl:'Exploit',
     say:'Work the patch you are standing in.',
     layer:groveLayer({x:0,y:0,w:883,h:952,d:XP_D,food:XP_FOOD,bs:116,mk:128,speed:SPD3})})+
-  '<div class="st lag" data-s="1">'+sessionBar(M,716,1792,116,SESS)+
-    '<div style="position:absolute;left:64px;top:862px;font-size:30px;color:var(--mut)">'+
-    'one session, start to finish</div></div>'+
-  switchMarks(M,716,1792,SESS,' data-s="2"')+
+  '<div class="st lag" data-s="1">'+
+    barLeads(M,668,1792,116,[[280,125,'#AEB8C0'],[1448,1523,'#2FBFA8']])+
+    sessionBar(M,784,1792,116,SESS)+'</div>'+
+  switchMarks(M,784,1792,SESS,' data-s="2"')+
   '<div class="scard st lag" data-s="2" style="left:664px;top:64px;width:528px;height:604px">'+
+    '<div class="t"><span>Switching rate</span></div>'+
     '<div class="n">5</div>'+
-    '<div class="k">times the forager flips between the two</div>'+
-    '<div class="rule"></div>'+
-    '<div class="t">that is its<br><span>switching rate</span></div>'+
-    '<div class="b">The only number this talk follows from here on.</div>'+
+    '<div class="b">This is the main variable we analyse, and the only number '+
+      'this talk follows from here on.</div>'+
   '</div>'},
 
 {act:'clumpy · diffuse', html:

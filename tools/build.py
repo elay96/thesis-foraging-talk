@@ -52,13 +52,14 @@ for key, path, mime in [
     ("__K_JUMPS__","assets/kin/word_jumps.png","image/png"),
     ("__K_ARENA_C__","assets/kin/arena_clumpy.png","image/png"),
     ("__K_ARENA_D__","assets/kin/arena_diffuse.png","image/png"),
+    ("__BOOK__","assets/lib/foraging_cover.png","image/png"),
     ("__P_PETER__","assets/people/final/peter_g.png","image/png"),
     ("__P_TYLER__","assets/people/final/tyler_g.png","image/png"),
     ("__P_YOED__","assets/people/final/yoed_g.png","image/png"),
     ("__P_YUVAL__","assets/people/final/yuval_g.png","image/png"),
     ("__K_CFGVID__","assets/kin/cfg_demo.mp4","video/mp4")]:
     t = t.replace(key, b64(path, mime))
-for m in ("__P_","__MONKEY__","__ARENA__","__LOGO","__M_","__K_","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__WIKISHOT__","__WT2","__EDA__","__OVL__","__VID_","assets/"):
+for m in ("__BOOK__","__P_","__MONKEY__","__ARENA__","__LOGO","__M_","__K_","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__WIKISHOT__","__WT2","__EDA__","__OVL__","__VID_","assets/"):
     assert m not in t, "unreplaced "+m
 (here/"Grove_Bento.html").write_text(t)
 print("Grove_Bento.html", (here/"Grove_Bento.html").stat().st_size//1024, "KB")
