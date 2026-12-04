@@ -85,6 +85,8 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .sl.step6 .hl{opacity:.16}
 
 .hl{font-size:86px;font-weight:600;letter-spacing:-.034em;line-height:1.06;color:var(--ink)}
+.hl .hlk{box-shadow:inset 0 -.22em 0 var(--c5)}
+.hl .hlm{color:var(--mut);font-weight:500}
 .cell.m .hl{font-size:56px}
 .cell.s .hl{font-size:48px}
 .cell.h .hl{font-size:62px}
@@ -184,6 +186,11 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .pbar .seg.e{background:#FFFFFF;color:#58626A}
 .pbar .seg.x{background:#2FBFA8;color:#07201C}
 .pbar .wipe{position:absolute;inset:0;background:#0B0E10;transform-origin:right}
+.pleg{position:absolute;left:64px;top:978px;display:flex;gap:44px;align-items:center}
+.pleg span{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:500;color:var(--ink)}
+.pleg i{width:40px;height:26px;border-radius:7px;display:block}
+.pleg i.e{background:#FFFFFF;border:2px solid #C3CBD3}
+.pleg i.x{background:#2FBFA8}
 .sl.on .pbar .wipe{animation:pwipe var(--dur,14s) linear infinite}
 @keyframes pwipe{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
@@ -231,6 +238,15 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .imgfill{flex:1;width:100%;display:flex;align-items:center;justify-content:center;
   min-height:0;margin-top:26px}
 .imgfill img{width:100%;height:100%;object-fit:contain;border-radius:14px}
+.cell.frm{box-shadow:inset 0 0 0 6px var(--frm)}
+.cell.c3{--frm:var(--c3)} .cell.c6{--frm:var(--c6)}
+.hpair{flex:1;display:flex;gap:26px;margin-top:22px;min-height:0}
+.hcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.hlb{font-size:26px;font-weight:600;color:var(--mut)}
+.hcol svg.hills{width:100%!important;height:auto!important}
+.htj{width:100%;height:auto;display:block}
+.xarr{position:absolute;left:884px;top:470px;width:100px;z-index:5}
+.xarr svg{width:100%;height:auto;display:block}
 .pairar{flex:1;display:flex;align-items:center;justify-content:center;gap:34px;margin-top:20px}
 .pairar .pa{text-align:center}
 .pairar .pal{font-size:27px;font-weight:600;color:var(--mut);margin-bottom:14px}
@@ -249,9 +265,8 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .prs figcaption{margin-top:12px;line-height:1.24}
 .prs figcaption b{display:block;font-size:26px;font-weight:600;color:var(--ink);
   letter-spacing:-.014em;white-space:nowrap}
-.aff{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:13px;
-  min-height:var(--lh)}
-.aff img{height:var(--lh);width:auto;display:block;opacity:.88}
+.aff{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:13px}
+.aff img{width:auto;display:block;opacity:.9}
 .pplbr{position:absolute;right:52px;bottom:46px}
 .pplbl{position:absolute;left:18px;bottom:34px}
 .pplmid{position:absolute;left:52px;right:52px;top:50%;transform:translateY(-6%);justify-content:center}
@@ -264,6 +279,8 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 0 24px rgba(255,255,255,.7)}
 .sl.on .arena .agent{animation-name:go;animation-timing-function:linear;animation-iteration-count:infinite}
 
+.fg.shot{height:548px;width:auto;max-width:1688px;max-height:none;border-radius:18px;
+  border:2px solid #D7DEE4;box-shadow:0 18px 50px rgba(14,17,19,.12)}
 .slot{border:4px dashed #C3CBD3;border-radius:34px;min-height:560px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#FBFCFD}
 .slot .t{font-size:40px;font-weight:600;color:#8E979F;letter-spacing:-.02em}
 .slot .s{font-size:28px;color:#A9B2BA}
@@ -317,6 +334,7 @@ const LOGO='__LOGO_BLUE__', F_CLUMPY='__F_CLUMPY__', F_DIFFUSE='__F_DIFFUSE__',
       LOGO_IU='__LOGO_IU__', LOGO_HAIFA='__LOGO_HAIFA__',
       LOGO_HUJI='__LOGO_HUJI__', LOGO_AU='__LOGO_AU__',
       M_TECH='__M_TECH__', M_IU='__M_IU__', M_HUJI='__M_HUJI__', M_AU='__M_AU__',
+      WIKISHOT='__WIKISHOT__',
       K_BOOKS='__K_BOOKS__', K_FAN='__K_FAN__', K_JUMPS='__K_JUMPS__',
       K_ARENA_C='__K_ARENA_C__', K_ARENA_D='__K_ARENA_D__', K_CFGVID='__K_CFGVID__';
 const EDA = __EDA__;
@@ -498,8 +516,12 @@ function affLogos(keys, h){
   const SRC={tech:[LOGO,'Technion'], iu:[LOGO_IU,'Indiana University'],
              huji:[LOGO_HUJI,'Hebrew University of Jerusalem'],
              au:[LOGO_AU,'Aarhus University'], haifa:[LOGO_HAIFA,'University of Haifa']};
-  return '<span class="aff" style="--lh:'+(h||32)+'px">'+keys.map(function(k){
-    const q=SRC[k]; return q?'<img src="'+q[0]+'" alt="'+q[1]+'">':'';
+  const SC={tech:1, iu:0.86, huji:1.42, au:1.06, haifa:1.14};
+  const base=h||32;
+  return '<span class="aff">'+keys.map(function(k){
+    const q=SRC[k]; if(!q) return '';
+    return '<img src="'+q[0]+'" alt="'+q[1]+'" style="height:'+
+      Math.round(base*(SC[k]||1))+'px">';
   }).join('')+'</span>';
 }
 function people(keys, o){
@@ -521,6 +543,13 @@ function people(keys, o){
          '<figcaption><b>'+q.n+'</b>'+affLogos(q.aff,o.lh)+'</figcaption></figure>';
   });
   return s+'</div></div>';
+}
+
+/* the arrow that carries the prime from one task to the next */
+function arrowR(){
+  return '<svg viewBox="0 0 100 60" aria-hidden="true">'+
+    '<path d="M 6 30 H 70" stroke="#39414A" stroke-width="7" stroke-linecap="round" fill="none"/>'+
+    '<path d="M 66 14 L 92 30 L 66 46 Z" fill="#39414A"/></svg>';
 }
 
 function phaseBar(segs, col){
@@ -596,7 +625,7 @@ function transfer(w, focus, tick){
   /* one source, three destinations. The tick marks the only branch with prior evidence:
      spatial to memory search (Hills, Todd & Goldstone). Creativity and information search
      are the two we went and tested. */
-  const H=480, bx=40, bw=470, bh=110, rx=w-bw-40;
+  const H=480, bx=40, bw=470, bh=110, rx=w-bw-186;
   const yS=(H-bh)/2;
   const DST=[['memory','Memory search','var(--c6)',35],
              ['creativity','Creativity','var(--c5)',185],
@@ -629,13 +658,29 @@ function transfer(w, focus, tick){
     return (tick && isMem) ? chip(mid(arr[i]),'\u2713','#17B888','#FFFFFF')
                            : chip(mid(arr[i]),'?',QD,'#39414A');
   }
+  /* a thumbnail of the animal clusters beside the memory branch, so nobody has
+     to remember what the Animals Task was two slides later */
+  /* a reminder of what the memory task actually is, pinned beside its box and
+     drawn last so the focus veil never dims it */
+  const my=DST.findIndex(function(d){return d[0]==='memory'});
+  const tagY=DST[my][3]+bh/2, tx=rx+bw+26;
+  const WRD=[['horse','var(--c3)'],['dog','var(--c5)'],['shark','var(--c8)']];
+  let memTag='';
+  WRD.forEach(function(q,i){
+    const y=tagY-62+i*40;
+    memTag+='<rect x="'+tx+'" y="'+y+'" rx="16" width="128" height="32" fill="'+q[1]+'"/>'+
+      '<text x="'+(tx+64)+'" y="'+(y+23)+'" text-anchor="middle" font-size="22" '+
+      'font-weight="500" fill="#13171A">'+q[0]+'</text>';
+  });
+  memTag+='<text x="'+(tx+64)+'" y="'+(tagY+84)+'" text-anchor="middle" font-size="24" '+
+    'fill="var(--mut)">Animals Task</text>';
   const spatial = box(bx,yS,'Spatial search','var(--c3)');
   let base = spatial;
   DST.forEach(function(d,i){ base += arrow(arr[i],false); });
   DST.forEach(function(d,i){ base += box(rx,d[3],d[1],d[2]); });
   DST.forEach(function(d,i){ base += chipFor(i); });
 
-  if(!focus) return '<svg viewBox="0 0 '+w+' '+H+'">'+base+'</svg>';
+  if(!focus) return '<svg viewBox="0 0 '+w+' '+H+'">'+base+memTag+'</svg>';
 
   const k = DST.findIndex(function(d){ return d[0]===focus; });
   const cy = DST[k][3]+bh/2;
@@ -652,7 +697,7 @@ function transfer(w, focus, tick){
       '</radialGradient></defs>'+
     '<ellipse cx="1120" cy="'+cy+'" rx="540" ry="82" fill="url(#pool)"/>';
   const lit = spatial + arrow(arr[k],false) + box(rx,DST[k][3],DST[k][1],DST[k][2]) + chipFor(k);
-  return '<svg viewBox="0 0 '+w+' '+H+'">'+base+veil+glow+lit+'</svg>';
+  return '<svg viewBox="0 0 '+w+' '+H+'">'+base+veil+glow+lit+memTag+'</svg>';
 }
 
 /* M2 · the assignment, drawn: 212 splits into two worlds and converges on one task */
@@ -1249,7 +1294,9 @@ const DECK=[
     hl:'Diffuse',
     layer:groveLayer({x:0,y:0,w:883,h:884,d:D_D,food:D_FOOD,bs:62,one:true,mk:128,
                       speed:205,dur:44})+
-      '<div class="pbar" data-auto="1" data-reach="38"></div>'})},
+      '<div class="pbar" data-auto="1" data-reach="38"></div>'})+
+  '<div class="pleg"><span><i class="e"></i>Explore</span>'+
+  '<span><i class="x"></i>Exploit</span></div>'},
 
 /* 4 */
 {act:'search in memory', html:
@@ -1285,7 +1332,7 @@ const DECK=[
 /* 5 */
 {act:'the question', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl',
-    hl:'Is one Central Executive Search Process<br>behind all of them?',
+    hl:'Is one <span class="hlk">Central Executive Search Process</span> <span class="hlm">(CESP)</span> behind all of them?',
     body:'<div class="cloud">'+[
       ['Stay','var(--c3)',           30,  20, -3],
       ['Move on','var(--c6)',       400,  96,  3],
@@ -1317,36 +1364,6 @@ const DECK=[
         '&nbsp;\u00b7&nbsp; Hills, Todd &amp; Goldstone</div></div>'})},
 
 /* 10 */
-{act:'how it was tested before', html:
-  cell({x:M,y:M,w:883,h:884,size:'col h',
-    hl:'First the environment',
-    body:'<div class="pairar">'+
-      '<div class="pa"><div class="pal">Diffuse</div>'+hillsArena('d',352)+'</div>'+
-      '<div class="pamid">or</div>'+
-      '<div class="pa"><div class="pal">Clumpy</div>'+hillsArena('c',352)+'</div></div>'})+
-  cell({x:M+883+G,y:M,w:883,h:884,size:'col h',
-    hl:'Then a search inside memory',
-    body:'<div class="cards">'+
-      '<div class="card2" style="left:0;top:6px">'+
-        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
-        '<div class="ci">horse&nbsp;&middot;&nbsp;cow&nbsp;&middot;&nbsp;sheep&nbsp;&middot;&nbsp;pig</div></div>'+
-      '<div class="card2" style="left:102px;top:152px">'+
-        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
-        '<div class="ci">dog&nbsp;&middot;&nbsp;cat&nbsp;&middot;&nbsp;hamster</div></div>'+
-      '<div class="card2" style="left:204px;top:298px">'+
-        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
-        '<div class="ci">shark&nbsp;&middot;&nbsp;dolphin&nbsp;&middot;&nbsp;whale</div></div></div>',
-    say:'The patches are the categories people fall into without being told to.'})+
-  '<div class="pagefoot" style="top:986px">After Hills, Todd &amp; Goldstone (2008), who used '+
-  'anagrams &nbsp;\u00b7&nbsp; the Animals Task is the version we are running now</div>'},
-
-{act:'the first experiment', html:
-  cell({x:M,y:M,w:1792,h:952,
-    hl:'Study 1: Spatial Search &amp; Creative Foraging Game',
-    body:'<div class="dgm">'+transfer(1688,'creativity',true)+'</div>'+
-      people(['yuval','yoed'],{size:180,cls:'pplbl'})})},
-
-/* 9 */
 {act:'the task', html:
   cell({x:M,y:M,w:883,h:864,hl:'Clumpy',
     vis:sfgArena('c',700), visx:'bot'})+
@@ -1367,6 +1384,38 @@ const DECK=[
 /* 5 · the task itself. Replace the placeholder with the recording:
       <video src="task.mp4" autoplay muted loop playsinline></video> */
 /* 4b */
+{act:'how it was tested before', steps:1, html:
+  cell({x:M,y:M,w:820,h:884,size:'col s frm c3',
+    hl:'Spatial search',
+    body:'<div class="hpair">'+
+      '<div class="hcol"><div class="hlb">Diffuse</div>'+hillsArena('d',300)+
+        '<img class="htj" src="'+F_DIFFUSE+'" alt="one diffuse session"></div>'+
+      '<div class="hcol"><div class="hlb">Clumpy</div>'+hillsArena('c',300)+
+        '<img class="htj" src="'+F_CLUMPY+'" alt="one clumpy session"></div>'+
+      '</div>'})+
+  '<div class="xarr st" data-s="1">'+arrowR()+'</div>'+
+  cell({x:M+820+100,y:M,w:872,h:884,size:'col s frm c6 st',attr:'data-s="1"',
+    hl:'Memory task',
+    body:'<div class="cards">'+
+      '<div class="card2" style="left:0;top:6px">'+
+        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
+        '<div class="ci">horse&nbsp;&middot;&nbsp;cow&nbsp;&middot;&nbsp;sheep&nbsp;&middot;&nbsp;pig</div></div>'+
+      '<div class="card2" style="left:102px;top:170px">'+
+        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
+        '<div class="ci">dog&nbsp;&middot;&nbsp;cat&nbsp;&middot;&nbsp;hamster</div></div>'+
+      '<div class="card2" style="left:204px;top:334px">'+
+        '<div class="ch">&ldquo;Animals&rdquo;</div>'+
+        '<div class="ci">shark&nbsp;&middot;&nbsp;dolphin&nbsp;&middot;&nbsp;whale</div></div></div>'})+
+  '<div class="pagefoot" style="top:986px">After Hills, Todd &amp; Goldstone (2008), who used '+
+  'anagrams &nbsp;\u00b7&nbsp; the Animals Task is the version we are running now</div>'},
+
+{act:'the first experiment', html:
+  cell({x:M,y:M,w:1792,h:952,
+    hl:'Study 1: Spatial Search &amp; Creative Foraging Game',
+    body:'<div class="dgm">'+transfer(1688,'creativity',true)+'</div>'+
+      people(['yuval','yoed'],{size:180,cls:'pplbl'})})},
+
+/* 9 */
 {act:'study 1 · the creative task', html:
   cell({x:M,y:M,w:1792,h:864,
     hl:'Study 1: Creative Foraging Game',
@@ -1458,8 +1507,7 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:864,
     hl:'Study 2: The Wikipedia Task',
     say:'An open question, a closed encyclopaedia, and ten minutes.',
-    vis:'<div class="slot"><div class="t">Screenshot of the task</div>'+
-      '<div class="s">run locally from KLAB &nbsp;\u00b7&nbsp; the capybara question</div></div>'})+
+    vis:'<img class="fg shot" src="'+WIKISHOT+'" alt="the Wikipedia task as a participant saw it">'})+
   '<div class="pagefoot" style="top:966px">Participants answer in their own words while every '+
   'page visit, dwell time and keystroke is recorded</div>'},
 
@@ -1553,8 +1601,15 @@ const DECK=[
 {act:'thank you', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl giant',
     hl:'Thank you for listening',
-    body:people(['elay','kinneret','yoed','yuval','peter','tyler'],
-             {size:148,lh:30,w:262,cls:'pplmid'})})}
+    body:pillRow([['Spatial search','var(--c3)'],['Memory search','var(--c6)'],
+                  ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
+      '<div style="position:absolute;left:52px;bottom:52px">'+
+      '<div class="nm">Elay Guez</div>'+
+      '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
+      '<div class="logos">'+
+      '<img class="logo" src="'+LOGO+'" alt="Technion">'+
+      '<img class="logo hf" src="'+LOGO_HAIFA+'" alt="University of Haifa">'+
+      '<img class="logo iu" src="'+LOGO_IU+'" alt="Indiana University"></div>'})}
 ];
 
 /* ---------------- engine ---------------- */
