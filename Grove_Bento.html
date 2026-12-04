@@ -29,6 +29,10 @@
   --f:"Pop",system-ui,sans-serif;
   --c1:#E8615C; --c2:#F6C38A; --c3:#7FD6CB; --c4:#2E96CF;
   --c5:#F3DC45; --c6:#9A7FEA; --c7:#17B888; --c8:#A9CDF6;
+  /* the two phases, everywhere they appear: the session bar on slide 3, the
+     walk bars on slide 4, the hops on slide 6. Change them here only. */
+  --ex:#FFFFFF; --exi:#58626A; --exl:#D7DEE4; --exd:#AEB8C0;
+  --xp:#2FBFA8; --xpi:#07201C;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#0B0D0F;overflow:hidden}
@@ -189,17 +193,18 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .logos{position:absolute;right:52px;bottom:52px;display:flex;align-items:center;gap:40px}
 /* explore / exploit phase bar, drawn under a condition panel */
 .pbar{position:absolute;left:46px;right:46px;bottom:40px;height:84px;z-index:4;
-  border-radius:18px;overflow:hidden;display:flex;box-shadow:0 12px 34px rgba(0,0,0,.42)}
+  border-radius:18px;overflow:hidden;display:flex;box-shadow:0 12px 34px rgba(0,0,0,.42);
+  outline:2px solid rgba(255,255,255,.62);outline-offset:-2px}
 .pbar .seg{height:100%;display:flex;align-items:center;justify-content:center;
   font-size:23px;font-weight:600;letter-spacing:.01em;color:#0E1113;overflow:hidden;white-space:nowrap}
-.pbar .seg.e{background:#FFFFFF;color:#58626A}
-.pbar .seg.x{background:#2FBFA8;color:#07201C}
+.pbar .seg.e{background:var(--ex);color:var(--exi)}
+.pbar .seg.x{background:var(--xp);color:var(--xpi)}
 .pbar .wipe{position:absolute;inset:0;background:#0B0E10;transform-origin:right}
 .pleg{position:absolute;left:64px;top:978px;display:flex;gap:44px;align-items:center}
 .pleg span{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:500;color:var(--ink)}
 .pleg i{width:40px;height:26px;border-radius:7px;display:block}
-.pleg i.e{background:#FFFFFF;border:2px solid #C3CBD3}
-.pleg i.x{background:#2FBFA8}
+.pleg i.e{background:var(--ex);box-shadow:inset 0 0 0 2px var(--exl)}
+.pleg i.x{background:var(--xp)}
 .sl.on .pbar .wipe{animation:pwipe var(--dur,14s) linear infinite}
 @keyframes pwipe{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
@@ -303,8 +308,8 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   transition:box-shadow .5s ease}
 .sl.at1 .cell.ph.shkL{left:64px!important}
 .sl.at1 .cell.ph.shkR{left:1232px!important}
-.sl.at1 .cell.ph.shkL:after{box-shadow:inset 0 0 0 7px #FFFFFF}
-.sl.at1 .cell.ph.shkR:after{box-shadow:inset 0 0 0 7px #2FBFA8}
+.sl.at1 .cell.ph.shkL:after{box-shadow:inset 0 0 0 7px var(--ex)}
+.sl.at1 .cell.ph.shkR:after{box-shadow:inset 0 0 0 7px var(--xp)}
 .sl.at1 .cell.ph.shk .grove{transform:scale(.6342)}
 .sl.at1 .cell.ph.shk .hl{font-size:44px;left:32px;top:30px}
 .sl.at1 .cell.ph.shk .say{opacity:0}
@@ -316,14 +321,15 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   box-shadow:0 12px 30px rgba(14,17,19,.12)}
 .sbar .seg{height:100%;display:flex;align-items:center;justify-content:center;
   font-size:28px;font-weight:600}
-.sbar .seg.e{background:#FFFFFF;color:#58626A}
-.sbar .seg.e+.seg.e{box-shadow:inset 2px 0 0 #D7DEE4}
-.sbar .seg.x{background:#2FBFA8;color:#07201C}
+.sbar .seg.e{background:var(--ex);color:var(--exi)}
+.sbar .seg.e+.seg.e{box-shadow:inset 2px 0 0 var(--exl)}
+.sbar .seg.x{background:var(--xp);color:var(--xpi)}
 .sbar .ring{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 0 0 2px #D7DEE4}
+  box-shadow:inset 0 0 0 2px var(--exl)}
 .swm{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
-  background:var(--acc);color:#2A1B04;font-size:29px;font-weight:700;display:flex;
-  align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(14,17,19,.26)}
+  background:#1C1E1F;color:#FFFFFF;font-size:29px;font-weight:700;display:flex;
+  align-items:center;justify-content:center;
+  box-shadow:0 0 0 4px #FFFFFF, 0 8px 20px rgba(14,17,19,.30)}
 .scard{position:absolute;background:#FFFFFF;border-radius:28px;padding:44px 46px;
   display:flex;flex-direction:column;justify-content:center;
   box-shadow:0 18px 46px rgba(14,17,19,.12)}
@@ -724,7 +730,7 @@ function trackSVG(W){
   for(let i=0;i<box.length-1;i++){
     const a=box[i], b=box[i+1], same=(a.c===b.c);
     const x1=a.x+a.w/2, x2=b.x+b.w/2, rise=same?68:182, mx=(x1+x2)/2;
-    const col=same?'#2FBFA8':'#1C1E1F';
+    const col=same?'var(--xp)':'#1C1E1F';
     s+='<path d="M '+x1.toFixed(1)+' '+(CY-6)+' Q '+mx.toFixed(1)+' '+(CY-6-rise)+' '+
        x2.toFixed(1)+' '+(CY-6)+'" fill="none" stroke="'+col+'" stroke-width="'+
        (same?5:7)+'" stroke-linecap="round"'+(same?'':' stroke-dasharray="21 18"')+'/>';
@@ -754,9 +760,9 @@ function trackSVG(W){
      '" fill="#FFFFFF" stroke="#D7DEE4" stroke-width="2"/>';
   runs.forEach(function(r){
     s+='<rect x="'+r[0].toFixed(1)+'" y="'+BT+'" width="'+(r[1]-r[0]).toFixed(1)+
-       '" height="'+BH+'" fill="#2FBFA8"/>'+
+       '" height="'+BH+'" fill="var(--xp)"/>'+
        '<text x="'+((r[0]+r[1])/2).toFixed(1)+'" y="'+(BT+BH/2+10)+'" text-anchor="middle" '+
-       'font-size="25" font-weight="600" fill="#07201C" font-family="var(--f)">Exploit</text>';
+       'font-size="25" font-weight="600" fill="var(--xpi)" font-family="var(--f)">Exploit</text>';
   });
   for(let i=0;i<runs.length-1;i++){
     s+='<text x="'+((runs[i][1]+runs[i+1][0])/2).toFixed(1)+'" y="'+(BT+BH/2+10)+
@@ -1514,7 +1520,7 @@ const DECK=[
     say:'Work the patch you are standing in.',
     layer:groveLayer({x:0,y:0,w:883,h:952,d:XP_D,food:XP_FOOD,bs:116,mk:128,speed:SPD3})})+
   '<div class="st lag" data-s="1">'+
-    barLeads(M,668,1792,116,[[280,125,'#AEB8C0'],[1448,1523,'#2FBFA8']])+
+    barLeads(M,668,1792,116,[[280,125,'var(--exd)'],[1448,1523,'var(--xp)']])+
     sessionBar(M,784,1792,116,SESS)+'</div>'+
   switchMarks(M,784,1792,SESS,' data-s="2"')+
   '<div class="scard st lag" data-s="2" style="left:664px;top:64px;width:528px;height:604px">'+
