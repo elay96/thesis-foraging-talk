@@ -8,6 +8,8 @@ t = t.replace("__S1__", (here/"assets/study1_deck.json").read_text())
 t = t.replace("__S2__", (here/"assets/study2_deck.json").read_text())
 t = t.replace("__OVL__", (here/"assets/overlap.json").read_text())
 t = t.replace("__ARENA__", (here/"assets/arena.json").read_text())
+t = t.replace("__SFGR__", (here/"assets/sfg_real.json").read_text())
+t = t.replace("__SFGX__", (here/"assets/sfg_x.json").read_text())
 eda = {m["n"]: b64("assets/eda/%s.jpg" % m["n"], "image/jpeg")
        for m in json.loads((here/"assets/eda/index.json").read_text())}
 t = t.replace("__EDA__", json.dumps(eda, separators=(",", ":")))
@@ -17,6 +19,8 @@ for key, path, mime in [
     ("__LOGO_BLUE__","assets/logo/technion_blue_trim.png","image/png"),
     ("__F_CLUMPY__","assets/lib/hills_clumpy.png","image/png"),
     ("__F_DIFFUSE__","assets/lib/hills_diffuse.png","image/png"),
+    ("__F_CLUMPY_P__","assets/lib/hills_clumpy_panel.png","image/png"),
+    ("__F_DIFFUSE_P__","assets/lib/hills_diffuse_panel.png","image/png"),
     ("__BANANA_ONE__","assets/gen/banana_one.png","image/png"),
     ("__BANANA_S1__","assets/gen/banana_s1.png","image/png"),
     ("__BANANA_S2__","assets/gen/banana_s2.png","image/png"),
@@ -36,6 +40,11 @@ for key, path, mime in [
     ("__WTL__","assets/gen/wiki_timeline.jpg","image/jpeg"),
     ("__WT2__","assets/gen/wiki_two.jpg","image/jpeg"),
     ("__WT2M__","assets/gen/wiki_two_mini.jpg","image/jpeg"),
+    ("__EMO_FR__","assets/emoji/flag_fr.png","image/png"),
+    ("__EMO_NOTE__","assets/emoji/note.png","image/png"),
+    ("__BE1__","assets/be/f1.jpg","image/jpeg"),
+    ("__BE2__","assets/be/f2.jpg","image/jpeg"),
+    ("__BE3__","assets/be/f3.jpg","image/jpeg"),
     ("__VID_C__","assets/gen/clumpy.mp4","video/mp4"),
     ("__VID_D__","assets/gen/diffuse.mp4","video/mp4"),
     ("__LOGO_IU__","assets/logo/iu.png","image/png"),
@@ -52,6 +61,8 @@ for key, path, mime in [
     ("__K_JUMPS__","assets/kin/word_jumps.png","image/png"),
     ("__K_ARENA_C__","assets/kin/arena_clumpy.png","image/png"),
     ("__K_ARENA_D__","assets/kin/arena_diffuse.png","image/png"),
+    ("__HT_C__","assets/lib/hills_clumpy_trace.png","image/png"),
+    ("__HT_D__","assets/lib/hills_diffuse_trace.png","image/png"),
     ("__BOOK3D__","assets/lib/book3d.png","image/png"),
     ("__P_PETER__","assets/people/final/peter_g.png","image/png"),
     ("__P_TYLER__","assets/people/final/tyler_g.png","image/png"),
@@ -59,7 +70,7 @@ for key, path, mime in [
     ("__P_YUVAL__","assets/people/final/yuval_g.png","image/png"),
     ("__K_CFGVID__","assets/kin/cfg_demo.mp4","video/mp4")]:
     t = t.replace(key, b64(path, mime))
-for m in ("__BOOK3D__","__P_","__MONKEY__","__ARENA__","__LOGO","__M_","__K_","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__WIKISHOT__","__WT2","__EDA__","__OVL__","__VID_","assets/"):
+for m in ("__HT_","__BOOK3D__","__P_","__MONKEY__","__ARENA__","__SFGR__","__LOGO","__M_","__K_","__F_","__BANANA","__CANOPY","__CFG__","__CFGPATH__","__SFG","__WIKI__","__KFT__","__WTL__","__WIKISHOT__","__WT2","__EDA__","__OVL__","__VID_","assets/"):
     assert m not in t, "unreplaced "+m
 (here/"Grove_Bento.html").write_text(t)
 print("Grove_Bento.html", (here/"Grove_Bento.html").stat().st_size//1024, "KB")
