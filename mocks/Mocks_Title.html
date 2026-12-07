@@ -559,10 +559,10 @@ html,body{background:#0E1113;overflow:auto;height:auto}
 <body>
 <div id="wrap">
 <div class="top">
-<h1>Slide 1, three titles</h1>
-<p>All three carry the four pills, and all three say <b>Creative search</b> rather than
-Creativity, which is the term Yuval Hart uses in his own abstracts and which makes the
-four read as one series. What is left to choose is how technical the headline should be.</p>
+<h1>Stay or move on, three cuts</h1>
+<p>Your phrase, and two shorter cuts of it, with <b>The Foraging Mind</b> at the bottom
+as a reference. The question underneath each is the same: does it still read as a research
+question at full size, and does it fit on one line.</p>
 </div>
 </div>
 <script>
@@ -1109,13 +1109,13 @@ function effectScale(w, rows, floor){
 /* the transfer diagram. focus:"info" throws a spotlight on one branch. */
 function transfer(w, focus, tick, seq, memTask){
   /* one source, three destinations. The tick marks the only branch with prior evidence:
-     spatial to memory search (Hills, Todd & Goldstone). Creativity and information search
+     spatial to memory search (Hills, Todd & Goldstone). Creative and information search
      are the two we went and tested. */
   const H=562, bx=40, bw=648, bh=168, rx=w-bw-60;
   const yS=(H-bh)/2;
   const DST=[['memory','Internal search','var(--c6)',6,
               memTask||'Animals Task / Lexical Search Task'],
-             ['creativity','Creativity','var(--c5)',194,'Creative Foraging Game'],
+             ['creativity','Creative search','var(--c5)',194,'Creative Foraging Game'],
              ['information','Information search','var(--c8)',382,'Wikipedia Task']];
   /* each box carries the task that measures it, inside, under the domain */
   function box(x,y,t,c,task){
@@ -1372,7 +1372,7 @@ function effectCI(w, rows, floor, note, stp, nline, stepped){
 function transferMini(w){
   const H=330, bw=330, bh=72, sw=250, rx=w-bw, yS=(H-bh)/2;
   const DST=[['Internal search','var(--c6)','#13171A',12,true],
-             ['Creativity','#E3E8EC','#9AA3AB',129,false],
+             ['Creative search','#E3E8EC','#9AA3AB',129,false],
              ['Information search','#E3E8EC','#9AA3AB',246,false]];
   function box(x,y,t,fill,ink){
     return '<rect x="'+x+'" y="'+y+'" rx="36" width="'+bw+'" height="'+bh+'" fill="'+fill+'"/>'+
@@ -1938,7 +1938,7 @@ function measureCards(w){
 }
 
 /* The spine of the talk, shown at each seam rather than on every slide. */
-const ACTS=['Background','Study 1 \u00b7 Creativity','Study 2 \u00b7 Information',
+const ACTS=['Background','Study 1 \u00b7 Creative search','Study 2 \u00b7 Information',
             'What is next','Implications'];
 function actMap(cur){
   return '<div class="amap">'+ACTS.map(function(a,i){
@@ -2011,7 +2011,7 @@ const CIT={
 const DECK=[
 {act:'title', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl',
-    hl:'The Relationship Between Different Kinds of Search',
+    hl:'The Relationship Between Cognitive Search Processes',
     body:pillRow([['Spatial search','var(--c3)'],['Internal search','var(--c6)'],
                   ['Creative search','var(--c5)'],['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
@@ -2287,8 +2287,8 @@ const DECK=[
 {act:'the second experiment', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 2: Spatial Search &amp; Wikipedia Task',
-    say:'Creativity may be a skill too complicated to move. Information search is '+
-      'also external, which puts it closer to the manipulation.',
+    say:'Creative search may be a skill too complicated to move. Information search '+
+      'is also external, which puts it closer to the manipulation.',
     body:'<div class="dgm mid">'+transfer(1688,'information',true)+'</div>'+
       people(['yoed'],{size:156,cls:'pplbl'})})},
 
@@ -2471,24 +2471,36 @@ function titleSlide(hl, pills, say){
     say:say||null,
     body:(pills?pillRow(pills):'')+foot()});
 }
+/* a short phrase to say out loud, with the academic title under it */
+function hookSlide(hook, sub){
+  return cell({x:64,y:64,w:1792,h:952,size:'xl',
+    hl:'<span style="font-size:124px;line-height:1.0">'+hook+'</span>',
+    body:'<div class="say lead" style="margin-top:34px">'+sub+'</div>'+
+      pillRow(NAMES)+foot()});
+}
+const SUB='The relationship between cognitive search processes';
 
 const MOCKS=[
- ['B','The Relationship Between Different Kinds of Search',
-  'Plain and open. Says the subject in one breath and lets the four pills do the '+
-  'naming. Nothing to look up, nothing to defend.',
-  titleSlide('The Relationship Between Different Kinds of Search', NAMES)],
+ ['A','When to Stay and When to Move On',
+  'As you wrote it. The warmest of everything we have looked at and the only one a '+
+  'listener could repeat to someone else in the corridor. Costs two lines at full size.',
+  hookSlide('When to Stay and When to Move On', SUB)],
 
- ['E','The Relationship Between Cognitive Search Processes',
-  'The field\'s own words. Hills, Todd and Goldstone (2008) is titled Search in '+
-  'external and internal spaces: evidence for generalized cognitive search processes, '+
-  'so the room hears the tradition the work sits in from the first slide. The plural '+
-  'does not give the answer away either: the relationship between them is the question.',
-  titleSlide('The Relationship Between Cognitive Search Processes', NAMES)],
+ ['B','Stay, or Move On',
+  'The same decision, cut to three words, and it fits on one line. Sharper, and it '+
+  'reads as a research question rather than as advice. Loses some of the warmth.',
+  hookSlide('Stay, or Move On', SUB)],
 
- ['F','Cognitive Search Across Four Domains',
-  'The same vocabulary, half the words, and it names the design rather than the '+
-  'subject. Shortest of the three and the only one that says how many.',
-  titleSlide('Cognitive Search Across Four Domains', NAMES)]
+ ['C','When to Move On',
+  'Shorter still, and it points at the half of the decision your studies actually '+
+  'measure: patch leaving, giving up, the switch. One line, and the least ambiguous '+
+  'of the three.',
+  hookSlide('When to Move On', SUB)],
+
+ ['D','The Foraging Mind',
+  'Kept here as the reference point, so you can judge the three above against it '+
+  'rather than against a memory.',
+  hookSlide('The Foraging Mind', SUB)]
 ];
 
 (function(){

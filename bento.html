@@ -101,6 +101,9 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .hl .hlk{background:var(--c5);border-radius:12px;padding:0 .1em;
   box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl .hlm{color:var(--mut);font-weight:500}
+/* slide 1: the phrase to say out loud, with the academic title under it */
+.hl .hook{display:block;font-size:124px;line-height:1.0;letter-spacing:-.038em}
+.say.lead.subt{margin-top:34px}
 .cell.m .hl{font-size:56px}
 .cell.s .hl{font-size:48px}
 .cell.h .hl{font-size:62px}
@@ -1931,8 +1934,10 @@ const CIT={
 const DECK=[
 {act:'title', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl',
-    hl:'The Relationship Between Cognitive Search Processes',
-    body:pillRow([['Spatial search','var(--c3)'],['Internal search','var(--c6)'],
+    hl:'<span class="hook">When to Stay and When to Move On</span>',
+    body:'<div class="say lead subt">The relationship between cognitive '+
+      'search processes</div>'+
+      pillRow([['Spatial search','var(--c3)'],['Internal search','var(--c6)'],
                   ['Creative search','var(--c5)'],['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+

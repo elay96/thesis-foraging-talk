@@ -40,10 +40,10 @@ BODY = """
 <body>
 <div id="wrap">
 <div class="top">
-<h1>Slide 1, three titles</h1>
-<p>All three carry the four pills, and all three say <b>Creative search</b> rather than
-Creativity, which is the term Yuval Hart uses in his own abstracts and which makes the
-four read as one series. What is left to choose is how technical the headline should be.</p>
+<h1>Stay or move on, three cuts</h1>
+<p>Your phrase, and two shorter cuts of it, with <b>The Foraging Mind</b> at the bottom
+as a reference. The question underneath each is the same: does it still read as a research
+question at full size, and does it fit on one line.</p>
 </div>
 </div>
 <script>
@@ -65,24 +65,36 @@ function titleSlide(hl, pills, say){
     say:say||null,
     body:(pills?pillRow(pills):'')+foot()});
 }
+/* a short phrase to say out loud, with the academic title under it */
+function hookSlide(hook, sub){
+  return cell({x:64,y:64,w:1792,h:952,size:'xl',
+    hl:'<span style="font-size:124px;line-height:1.0">'+hook+'</span>',
+    body:'<div class="say lead" style="margin-top:34px">'+sub+'</div>'+
+      pillRow(NAMES)+foot()});
+}
+const SUB='The relationship between cognitive search processes';
 
 const MOCKS=[
- ['B','The Relationship Between Different Kinds of Search',
-  'Plain and open. Says the subject in one breath and lets the four pills do the '+
-  'naming. Nothing to look up, nothing to defend.',
-  titleSlide('The Relationship Between Different Kinds of Search', NAMES)],
+ ['A','When to Stay and When to Move On',
+  'As you wrote it. The warmest of everything we have looked at and the only one a '+
+  'listener could repeat to someone else in the corridor. Costs two lines at full size.',
+  hookSlide('When to Stay and When to Move On', SUB)],
 
- ['E','The Relationship Between Cognitive Search Processes',
-  'The field\'s own words. Hills, Todd and Goldstone (2008) is titled Search in '+
-  'external and internal spaces: evidence for generalized cognitive search processes, '+
-  'so the room hears the tradition the work sits in from the first slide. The plural '+
-  'does not give the answer away either: the relationship between them is the question.',
-  titleSlide('The Relationship Between Cognitive Search Processes', NAMES)],
+ ['B','Stay, or Move On',
+  'The same decision, cut to three words, and it fits on one line. Sharper, and it '+
+  'reads as a research question rather than as advice. Loses some of the warmth.',
+  hookSlide('Stay, or Move On', SUB)],
 
- ['F','Cognitive Search Across Four Domains',
-  'The same vocabulary, half the words, and it names the design rather than the '+
-  'subject. Shortest of the three and the only one that says how many.',
-  titleSlide('Cognitive Search Across Four Domains', NAMES)]
+ ['C','When to Move On',
+  'Shorter still, and it points at the half of the decision your studies actually '+
+  'measure: patch leaving, giving up, the switch. One line, and the least ambiguous '+
+  'of the three.',
+  hookSlide('When to Move On', SUB)],
+
+ ['D','The Foraging Mind',
+  'Kept here as the reference point, so you can judge the three above against it '+
+  'rather than against a memory.',
+  hookSlide('The Foraging Mind', SUB)]
 ];
 """
 
