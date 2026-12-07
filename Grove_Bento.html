@@ -1089,13 +1089,13 @@ function effectScale(w, rows, floor){
 /* the transfer diagram. focus:"info" throws a spotlight on one branch. */
 function transfer(w, focus, tick, seq, memTask){
   /* one source, three destinations. The tick marks the only branch with prior evidence:
-     spatial to memory search (Hills, Todd & Goldstone). Creativity and information search
+     spatial to memory search (Hills, Todd & Goldstone). Creative and information search
      are the two we went and tested. */
   const H=562, bx=40, bw=648, bh=168, rx=w-bw-60;
   const yS=(H-bh)/2;
   const DST=[['memory','Internal search','var(--c6)',6,
               memTask||'Animals Task / Lexical Search Task'],
-             ['creativity','Creativity','var(--c5)',194,'Creative Foraging Game'],
+             ['creativity','Creative search','var(--c5)',194,'Creative Foraging Game'],
              ['information','Information search','var(--c8)',382,'Wikipedia Task']];
   /* each box carries the task that measures it, inside, under the domain */
   function box(x,y,t,c,task){
@@ -1352,7 +1352,7 @@ function effectCI(w, rows, floor, note, stp, nline, stepped){
 function transferMini(w){
   const H=330, bw=330, bh=72, sw=250, rx=w-bw, yS=(H-bh)/2;
   const DST=[['Internal search','var(--c6)','#13171A',12,true],
-             ['Creativity','#E3E8EC','#9AA3AB',129,false],
+             ['Creative search','#E3E8EC','#9AA3AB',129,false],
              ['Information search','#E3E8EC','#9AA3AB',246,false]];
   function box(x,y,t,fill,ink){
     return '<rect x="'+x+'" y="'+y+'" rx="36" width="'+bw+'" height="'+bh+'" fill="'+fill+'"/>'+
@@ -1918,7 +1918,7 @@ function measureCards(w){
 }
 
 /* The spine of the talk, shown at each seam rather than on every slide. */
-const ACTS=['Background','Study 1 \u00b7 Creativity','Study 2 \u00b7 Information',
+const ACTS=['Background','Study 1 \u00b7 Creative search','Study 2 \u00b7 Information',
             'What is next','Implications'];
 function actMap(cur){
   return '<div class="amap">'+ACTS.map(function(a,i){
@@ -1991,9 +1991,9 @@ const CIT={
 const DECK=[
 {act:'title', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl',
-    hl:'The Relationship Between Spatial Search, Creativity and Information Search',
+    hl:'The Relationship Between Cognitive Search Processes',
     body:pillRow([['Spatial search','var(--c3)'],['Internal search','var(--c6)'],
-                  ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
+                  ['Creative search','var(--c5)'],['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
       '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
@@ -2267,8 +2267,8 @@ const DECK=[
 {act:'the second experiment', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 2: Spatial Search &amp; Wikipedia Task',
-    say:'Creativity may be a skill too complicated to move. Information search is '+
-      'also external, which puts it closer to the manipulation.',
+    say:'Creative search may be a skill too complicated to move. Information search '+
+      'is also external, which puts it closer to the manipulation.',
     body:'<div class="dgm mid">'+transfer(1688,'information',true)+'</div>'+
       people(['yoed'],{size:156,cls:'pplbl'})})},
 
@@ -2425,7 +2425,7 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,size:'xl giant',
     hl:'Thank you for listening',
     body:pillRow([['Spatial search','var(--c3)'],['Internal search','var(--c6)'],
-                  ['Creativity','var(--c5)'],['Information search','var(--c8)']])+
+                  ['Creative search','var(--c5)'],['Information search','var(--c8)']])+
       '<div style="position:absolute;left:52px;bottom:52px">'+
       '<div class="nm">Elay Guez</div>'+
       '<div class="nw">Advisors: Kinneret Teodorescu and Yoed Kenett</div></div>'+
