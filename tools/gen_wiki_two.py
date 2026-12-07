@@ -13,7 +13,6 @@ import pandas as pd, numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
 
 CSV = sys.argv[1] if len(sys.argv) > 1 else "Game.csv"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "assets/gen/wiki_timeline.jpg"
@@ -78,27 +77,25 @@ for pid in pids_seen:
                         fontsize=15, color="#FFFFFF")
         end = r["visits"][-1][1]
         if not MINI:
-            ax.text(end + 10, y, "%s  \u00b7  %d page%s" % (r["domain"][:6], len(r["visits"]), "" if len(r["visits"])==1 else "s"),
-                    ha="left", va="center", fontsize=14, color="#5B646C")
+            ax.text(end + 10, y, "%d page%s" % (len(r["visits"]), "" if len(r["visits"])==1 else "s"),
+                    ha="left", va="center", fontsize=15, color="#5B646C")
         y -= H + GAP
-    yticks.append((y0 + y + H + GAP) / 2); ylabels.append("P%d" % pid)
+    yticks.append((y0 + y + H + GAP) / 2)
+    ylabels.append("Participant %d" % (pids_seen.index(pid) + 1))
     y -= BLOCK - (H + GAP) * len(mine)
 
-ax.set_yticks(yticks); ax.set_yticklabels(ylabels, fontsize=24, fontweight="bold", color=INK)
+ax.set_yticks(yticks); ax.set_yticklabels(ylabels, fontsize=19, fontweight="bold", color=INK)
 ax.set_xlabel("" if MINI else "Time within trial (seconds)", fontsize=17, color=INK)
 ax.tick_params(axis="x", labelsize=15, colors="#5B646C")
-ax.set_xlim(-6, 650 if MINI else 712); ax.set_ylim(y + 0.70, 1.00)
+ax.set_xlim(0, 650 if MINI else 712); ax.set_ylim(y + 0.70, 1.00)
 # a rule between the two participants, so the two runs do not read as one block
 if len(yticks) == 2:
-    ax.axhline((yticks[0] + yticks[1]) / 2, color="#A9B5A6", lw=2.0, ls=(0, (7, 6)), zorder=4)
+    ax.axhline((yticks[0] + yticks[1]) / 2, color="#8E979F", lw=5.0, solid_capstyle="butt",
+               zorder=4)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 ax.spines["left"].set_color("#C3CBD3"); ax.spines["bottom"].set_color("#C3CBD3")
 ax.axvline(0, color="#8E979F", lw=1.1, zorder=5)
-if not MINI: ax.legend(handles=[Patch(facecolor=ZERO,
-                         label="page 0: reading the question and the first search"
-                               "   \u00b7   one colour per page, reused on a revisit")],
-          loc="lower left", bbox_to_anchor=(0.0, 1.0), frameon=False,
-          fontsize=14, labelcolor="#5B646C", handlelength=1.4)
+# no legend: the slide says what the colours mean, in words, above the chart
 plt.tight_layout()
 pathlib.Path(OUT).parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(OUT, pil_kwargs={"quality": 92}, facecolor="#F4F6F8")
