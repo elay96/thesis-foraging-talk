@@ -2117,7 +2117,7 @@ function mwPanel(mode, label, pct){
 
 /* The spine of the talk, shown at each seam rather than on every slide. */
 const ACTS=['Background','Study 1 \u00b7 Creative search',
-            'Study 2 \u00b7 Information search','What is next'];
+            'Study 2 \u00b7 Information search','Next steps'];
 function actMap(cur){
   return '<div class="amap">'+ACTS.map(function(a,i){
     const k = i<cur ? ' done' : (i===cur ? ' on' : '');
