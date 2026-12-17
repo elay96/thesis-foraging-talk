@@ -408,6 +408,18 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 .btbl .rw div{font-size:32px;line-height:1.22;color:#39414A}
 .btbl .rw div+div{font-size:34px;font-weight:600;color:var(--ink);
   font-variant-numeric:tabular-nums}
+.brt{position:absolute;left:52px;right:52px;top:232px}
+.brt .hd{display:flex;gap:26px;padding:0 0 12px;border-bottom:3px solid #C3CBD3}
+.brt .hd div{font-size:23px;font-weight:700;color:#5B646C;letter-spacing:.05em;
+  text-transform:uppercase}
+.brt .rw{display:flex;gap:26px;align-items:baseline;padding:19px 0;
+  border-bottom:2px solid #E4E9EE}
+.brt .rw:last-child{border-bottom:none}
+.brt .ix{flex:0 0 46px;font-weight:700;color:#9AA3AC;font-variant-numeric:tabular-nums}
+.brt .wh{flex:0 0 330px;font-size:27px;color:#39414A;line-height:1.24}
+.brt .ti{flex:1 1 auto;font-size:28px;font-weight:600;color:var(--ink);line-height:1.24}
+.brt .jr{flex:0 0 420px;font-size:25px;color:#5B646C;line-height:1.24}
+.brt .rw .ix{font-size:27px}
 .brefs{position:absolute;left:52px;right:52px;top:280px;display:flex;
   flex-direction:column;gap:30px;font-size:30px;line-height:1.3;color:#39414A}
 .hlb{font-size:26px;font-weight:600;color:var(--mut)}
@@ -2105,7 +2117,7 @@ function mwPanel(mode, label, pct){
 
 /* The spine of the talk, shown at each seam rather than on every slide. */
 const ACTS=['Background','Study 1 \u00b7 Creative search',
-            'Study 2 \u00b7 Information search','Where that leaves us'];
+            'Study 2 \u00b7 Information search','What is next'];
 function actMap(cur){
   return '<div class="amap">'+ACTS.map(function(a,i){
     const k = i<cur ? ' done' : (i===cur ? ' on' : '');
@@ -2179,7 +2191,8 @@ const CIT={
   s2010:'Hills, Todd &amp; Goldstone (2010), <i>JEP: General, 139</i>(4), 590&ndash;609',
   s2012:'Hills, Jones &amp; Todd (2012), <i>Psychological Review, 119</i>(2), 431&ndash;440',
   t2008:'Hills, Todd &amp; Goldstone (2008), <i>Psychological Science</i>',
-  t2012:'Hills, Jones &amp; Todd (2012), <i>Psychological Review</i>'
+  t2012:'Hills, Jones &amp; Todd (2012), <i>Psychological Review</i>',
+  sHart:'Hart et al. (2017), Creative foraging, <i>PLOS ONE, 12</i>(8), e0182133'
 };
 
 const DECK=[
@@ -2262,15 +2275,15 @@ const DECK=[
 
 /* 6 */
 
-{act:'what one process would mean', html:
+{act:'what one process would mean', steps:2, html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'What one process would mean',
     say:'One controller, deciding the same thing everywhere: stay, or move on.'})+
-  cell({x:108,y:368,w:830,h:604,size:'col s frm c3 pan',
+  cell({x:108,y:368,w:830,h:604,size:'col s frm c3 pan st',attr:'data-s="1"',
     hl:'If it is one',
     body:'<div style="margin-top:46px">'+fork(true)+'</div>'+
       '<div class="pcap">Move one, and the others move with it.</div>'})+
-  cell({x:982,y:368,w:830,h:604,size:'col s frm c6 pan',
+  cell({x:982,y:368,w:830,h:604,size:'col s frm c6 pan st',attr:'data-s="2"',
     hl:'If they are separate',
     body:'<div style="margin-top:46px">'+fork(false)+'</div>'+
       '<div class="pcap">Move one, and the others stay put.</div>'})},
@@ -2418,16 +2431,6 @@ const DECK=[
     hl:'The spatial task does not change what you know.<br>'+
        'It changes <span class="hlk">when you give up</span>.'})},
 
-{act:'what giving up looks like', html:
-  cell({x:M,y:M,w:1792,h:952,
-    hl:'What giving up looks like, with letters',
-    say:'You leave a set and take the next one. How many words you found first '+
-      'is what the spatial task changed.',
-    body:'<div class="gu">'+
-      letterSets().replace('class="lset"',
-        'class="lset" style="height:100%;width:auto"')+'</div>'})+
-  '<div class="pagefoot" style="top:1026px">'+CIT.s2008+'</div>'},
-
 {act:'the test', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Our hypothesis: if a CESP exists, a change in spatial search '+
@@ -2451,7 +2454,8 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,size:'plate vidfull',
     hl:'Study 1: Creative Foraging Game',
     vis:'<video class="vid cfgfull" src="'+K_CFGVID+'" autoplay muted loop playsinline>'+
-      '</video><div class="vidpatch"></div>'})},
+      '</video><div class="vidpatch"></div>'})+
+  '<div class="pagefoot" style="top:1026px">'+CIT.sHart+'</div>'},
 
 /* 12 */
 
@@ -2493,6 +2497,13 @@ const DECK=[
       'Not one of the three pre-registered measures is distinguishable from zero.',
     vis:effectCI(1688, S1, 0.38, null, 80, 'N = 212 \u00b7 104 clumpy, 108 diffuse',
       true), visx:'mid'})},
+
+{act:'why a second study', html:
+  cell({x:M,y:M,w:1792,h:952,size:'xl center',
+    hl:'Maybe creativity is a skill that is too complicated',
+    body:'<div class="say lead">Let\u2019s try information search. It is also an '+
+      'external search, which puts it closer to the manipulation.</div>'+
+      '<img class="cnr" src="'+LOGO_IU+'" alt="Indiana University">'})},
 
 /* 12 */
 
@@ -2581,7 +2592,7 @@ const DECK=[
         effectCI(1180, S2, 0.48, null, 80)+
       '</div></div>'})},
 
-{act:'map \u00b7 where that leaves us', html:
+{act:'map \u00b7 study 3', html:
   cell({x:M,y:M,w:1792,h:952,size:'col',body:actMap(3)})},
 
 /* Numbers from m77_manipulation_check.csv, Study 2's spatial task. */
@@ -2624,7 +2635,7 @@ const DECK=[
     body:'<div class="say" style="font-size:29px;margin-top:18px">People differ in how they '+
       'search <span class="mk">by far</span> more than ten minutes of foraging can shift.</div>',
     vis:'<img class="fg" style="width:100%;height:auto;max-height:none;border-radius:16px" '+
-      'src="'+WT2M+'" alt="the same two sessions, compact">', visx:'bot'})},
+      'src="'+WT2+'" alt="the same two sessions, compact">', visx:'bot'})},
 
 {act:'what is running now', html:
   cell({x:M,y:M,w:1792,h:952,
@@ -2667,38 +2678,6 @@ const DECK=[
    when a question asks for one of them. Every number here is read from a file,
    never retyped from memory. */
 
-{act:'backup \u00b7 pre-registration', html:
-  bkPlate('What was filed in advance','',
-    btbl(['','Study 1 \u00b7 Creative','Study 2 \u00b7 Wikipedia'],
-      [['AsPredicted','#291435, 17 May 2026','#284638, 12 Apr 2026'],
-       ['Prediction','diffuse alternates more, and each phase is shorter',
-        'diffuse switches more during the task'],
-       ['Confirmatory measures',
-        'switching rate (PC1), tendency to explore vs exploit (PC2), number of clusters',
-        'composite switching score (PC1 of three switch counts)'],
-       ['Test','Mann-Whitney U',
-        'one-sided Welch t, Mann-Whitney if normality fails'],
-       ['Analysed','212','138']],
-      300, [0.9,1,1.15]))},
-
-{act:'backup \u00b7 power', html:
-  bkPlate('Both samples were large enough to find the original effect',
-    'If a transfer the size of the one Hills reported had been there, we would '+
-    'have seen it.',
-    '<div style="position:absolute;left:52px;right:52px;top:400px">'+
-    powScale(1688)+'</div>')},
-
-{act:'backup \u00b7 how a switch was counted', html:
-  bkPlate('How a switch was counted',
-    'Three independent signals in the Wikipedia task, each giving its own switch '+
-    'count. The three go into a PCA, and PC1 is the pre-registered measure.',
-    btbl(['Signal','Exploitation','Exploration'],
-      [['Page duration','more than 60 s on the page','60 s or less'],
-       ['Semantic distance','the dominant LDA topic stays the same','the topic changes'],
-       ['Writing activity','the participant typed or pasted','they only read'],
-       ['Composite, PC1','the first component of the three counts above','&mdash;']],
-      380, [1,1.1,1]))},
-
 {act:'backup \u00b7 manipulation check', html:
   bkPlate('The manipulation check, in full',
     'Measured inside the spatial task, on Study 2\u2019s sample.',
@@ -2733,20 +2712,33 @@ const DECK=[
 
 {act:'backup \u00b7 references', html:
   bkPlate('References','',
-    '<div class="brefs">'+
-    ['Hills, T. T., Todd, P. M., &amp; Goldstone, R. L. (2008). Search in external '+
-     'and internal spaces. <i>Psychological Science, 19</i>(8), 802&ndash;808.',
-     'Hills, T. T., Todd, P. M., &amp; Goldstone, R. L. (2010). The central executive '+
-     'as a search process. <i>JEP: General, 139</i>(4), 590&ndash;609.',
-     'Hills, T. T., Jones, M. N., &amp; Todd, P. M. (2012). Optimal foraging in '+
-     'semantic memory. <i>Psychological Review, 119</i>(2), 431&ndash;440.',
-     'Hart, Y., et al. (2017). Creative foraging. <i>PLOS ONE</i>.',
-     'Hart, Y., et al. (2018). Creative exploration as a scale-invariant search on a '+
-     'meaning landscape. <i>Nature Communications</i>.',
-     'Kedrick, K., et al. (2026). Creative foraging and the explore&ndash;exploit '+
-     'trade-off in knowledge networks. <i>Cognition</i>.',
-     'Stephens, D. W., &amp; Krebs, J. R. (1986). <i>Foraging Theory</i>. Princeton '+
-     'University Press.'].map(function(r){ return '<div>'+r+'</div>'; }).join('')+
+    '<div class="brt">'+
+    '<div class="hd"><div class="ix">#</div><div class="wh">Authors</div>'+
+    '<div class="ti">Paper</div><div class="jr">Where</div></div>'+
+    [['Hills, Todd &amp; Goldstone (2008)',
+      'Search in external and internal spaces',
+      '<i>Psychological Science, 19</i>(8), 802&ndash;808'],
+     ['Hills, Todd &amp; Goldstone (2010)',
+      'The central executive as a search process',
+      '<i>JEP: General, 139</i>(4), 590&ndash;609'],
+     ['Hills, Jones &amp; Todd (2012)',
+      'Optimal foraging in semantic memory',
+      '<i>Psychological Review, 119</i>(2), 431&ndash;440'],
+     ['Hart et al. (2017)',
+      'Creative foraging',
+      '<i>PLOS ONE, 12</i>(8), e0182133'],
+     ['Hart et al. (2018)',
+      'Creative exploration as a scale-invariant search',
+      '<i>Nature Communications</i>'],
+     ['Kedrick et al. (2026)',
+      'Creative foraging and the explore&ndash;exploit trade-off',
+      '<i>Cognition</i>'],
+     ['Stephens &amp; Krebs (1986)',
+      'Foraging Theory',
+      'Princeton University Press']]
+    .map(function(r,i){ return '<div class="rw"><div class="ix">'+(i+1)+'</div>'+
+      '<div class="wh">'+r[0]+'</div><div class="ti">'+r[1]+'</div>'+
+      '<div class="jr">'+r[2]+'</div></div>'; }).join('')+
     '</div>')}
 ];
 
