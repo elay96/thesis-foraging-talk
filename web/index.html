@@ -2251,7 +2251,7 @@ const DECK=[
       ['Stay','var(--c3)',           30,  12, -3],
       ['Move on','var(--c6)',       400,  60,  3],
       ['Keep exploiting','var(--c5)',   890,   6, -3],
-      ['Explore options','var(--c1)',  1180, 120,  2],
+      ['Explore options','var(--c1)',  1180, 154,  2],
       ['Give up','var(--c7)',        110, 186, -2],
       ['Try elsewhere','var(--c8)',  660, 208,  3]]
       .map(p=>'<span style="left:'+p[2]+'px;top:'+p[3]+'px;background:'+p[1]+
@@ -2266,11 +2266,11 @@ const DECK=[
   cell({x:108,y:368,w:830,h:604,size:'col s frm c3 pan',
     hl:'If it is one',
     body:'<div style="margin-top:46px">'+fork(true)+'</div>'+
-      '<div class="pcap">Change it once, and all three change.</div>'})+
+      '<div class="pcap">Move one, and the others move with it.</div>'})+
   cell({x:982,y:368,w:830,h:604,size:'col s frm c6 pan',
     hl:'If they are separate',
     body:'<div style="margin-top:46px">'+fork(false)+'</div>'+
-      '<div class="pcap">Changing one leaves the others alone.</div>'})},
+      '<div class="pcap">Move one, and the others stay put.</div>'})},
 
 {act:'clumpy · diffuse', html:
   photoCell({x:M,y:M,w:883,h:884,shot:CANOPY_C,
