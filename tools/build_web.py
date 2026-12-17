@@ -80,7 +80,16 @@ inner = ('<style>:root{color-scheme:dark}</style>\n'
          '<!-- published from bento.html by tools/build_web.py -->\n' + inner)
 assert "<html" not in inner and "<!doctype" not in inner.lower()
 (out/"index.html").write_text(inner)
+
+# GitHub Pages serves the repository root, so the root index.html is the talk
+# itself: the same light build, as a complete document, with its assets still
+# under web/. Opening the site lands on slide 1 with nothing in between.
+root = t.replace('"a/', '"web/a/').replace("'a/", "'web/a/")
+assert "web/a/" in root and '"a/' not in root and "'a/" not in root
+(here/"index.html").write_text(root)
+
 n = len(list(assets.iterdir()))
 print("web/index.html %d KB, %d asset files, %.1f MB total"
       % ((out/"index.html").stat().st_size//1024, n,
          sum(f.stat().st_size for f in out.rglob("*"))/1e6))
+print("index.html %d KB (the site root)" % ((here/"index.html").stat().st_size//1024))
