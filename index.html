@@ -384,6 +384,32 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
   object-fit:contain;border-radius:18px}
 .hpair{flex:1;display:flex;gap:26px;margin-top:22px;min-height:0}
 .hcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+/* a short list inside a panel, one coloured dot per line */
+.blist{margin-top:30px;display:flex;flex-direction:column;gap:28px}
+.blist div{font-size:33px;line-height:1.3;color:var(--ink);padding-left:36px;
+  position:relative}
+.blist div:before{content:"";position:absolute;left:0;top:15px;width:16px;height:16px;
+  border-radius:50%;background:var(--bul)}
+.blist div b{font-weight:600}
+.pcap{font-size:34px;line-height:1.26;margin-top:50px;color:var(--ink)}
+/* the backup pack: reference slides, shown only if someone asks */
+.bktag{position:absolute;right:52px;top:56px;font-size:24px;font-weight:700;
+  letter-spacing:.12em;color:#9AA3AC}
+.cell.bk .hl{max-width:1460px}
+.gu{position:absolute;left:52px;right:52px;top:330px;bottom:96px;display:flex;
+  justify-content:center}
+.gu svg.lset{height:100%;width:auto;max-width:100%}
+.btbl{position:absolute;left:52px;right:52px}
+.btbl .hd{display:flex;padding:0 0 14px;border-bottom:3px solid #C3CBD3}
+.btbl .hd div{font-size:25px;font-weight:700;color:#5B646C;letter-spacing:.04em;
+  text-transform:uppercase}
+.btbl .hd div+div,.btbl .rw div+div{text-align:center}
+.btbl .rw{display:flex;align-items:baseline;padding:22px 0;border-bottom:2px solid #E4E9EE}
+.btbl .rw div{font-size:32px;line-height:1.22;color:#39414A}
+.btbl .rw div+div{font-size:34px;font-weight:600;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.brefs{position:absolute;left:52px;right:52px;top:280px;display:flex;
+  flex-direction:column;gap:30px;font-size:30px;line-height:1.3;color:#39414A}
 .hlb{font-size:26px;font-weight:600;color:var(--mut)}
 .mcc .hlb{font-size:38px;color:var(--ink)}
 .hcol svg.hills{width:100%!important;height:auto!important}
@@ -1957,9 +1983,129 @@ function measureCards(w){
   return s+'</svg>';
 }
 
+/* the fork the talk turns on, drawn twice: one process feeding three domains,
+   or three processes each feeding its own */
+function fork(one){
+  const W=760, H=330, bw=300, bh=62, rx=W-bw-6, src=4, sw=236;
+  const DST=[['Internal search','var(--c6)',12],['Creative search','var(--c5)',132],
+             ['Information search','var(--c8)',252]];
+  const NM=['First process','Second process','Third process'];
+  function box(x,y,w,h,txt,c,fs,white){
+    return '<rect x="'+x+'" y="'+y+'" rx="'+(h/2)+'" width="'+w+'" height="'+h+
+      '" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(y+h/2+(fs*0.36))+'" '+
+      'text-anchor="middle" font-size="'+fs+'" font-weight="500" fill="'+
+      (white?'#FFFFFF':'#13171A')+'">'+txt+'</text>';
+  }
+  function arr(x1,y1,x2,y2){
+    return '<path d="M '+x1+' '+y1+' C '+((x1+x2)/2)+' '+y1+' '+((x1+x2)/2)+' '+y2+' '+
+      (x2-14)+' '+y2+'" fill="none" stroke="#39414A" stroke-width="4" '+
+      'stroke-linecap="round"/><path d="M '+(x2-14)+' '+(y2-8)+' L '+x2+' '+y2+' L '+
+      (x2-14)+' '+(y2+8)+' Z" fill="#39414A"/>';
+  }
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">';
+  if(one){
+    s+=box(src,(H-76)/2,sw,76,'One process','#1C1E1F',28,true);
+    DST.forEach(function(d){ s+=arr(src+sw+10,H/2,rx,d[2]+bh/2); });
+  }else{
+    DST.forEach(function(d,i){
+      s+=box(src,d[2]+bh/2-26,sw,52,NM[i],'#1C1E1F',24,true);
+      s+=arr(src+sw+10,d[2]+bh/2,rx,d[2]+bh/2);
+    });
+  }
+  DST.forEach(function(d){ s+=box(rx,d[2],bw,bh,d[0],d[1],30); });
+  return s+'</svg>';
+}
+
+/* one short list inside a panel, the dots in the panel's own colour */
+function bl(items, col){
+  return '<div class="blist" style="--bul:'+col+'">'+
+    items.map(function(x){ return '<div>'+x+'</div>'; }).join('')+'</div>';
+}
+
+/* the backup pack. Reference slides that live after the thank you, carry the
+   full numbers, and are never shown unless a question asks for them. */
+function bkPlate(hl, say, body){
+  return cell({x:M,y:M,w:1792,h:952,size:'bk', hl:hl, say:say||'',
+    body:(body||'')+'<div class="bktag">BACKUP</div>'});
+}
+function btbl(cols, rows, top, widths){
+  const col = function(c,i){ return '<div style="flex:'+widths[i]+'">'+c+'</div>'; };
+  return '<div class="btbl" style="top:'+top+'px">'+
+    '<div class="hd">'+cols.map(col).join('')+'</div>'+
+    rows.map(function(r){ return '<div class="rw">'+r.map(col).join('')+'</div>'; }).join('')+
+    '</div>';
+}
+/* the floor each sample could not see under, against the effects the original
+   reported: the whole power argument in one axis */
+function powScale(w){
+  const H=380, L=170, R=w-120, rowY=[168,276], max=1.0;
+  function px(d){ return L+(R-L)*(d/max); }
+  let s='<svg viewBox="0 0 '+w+' '+H+'" style="width:100%;height:auto">';
+  [[0.70,'Hills, giving-up time',48],[0.83,'Hills, time on a set',88]].forEach(function(m){
+    s+='<line x1="'+px(m[0])+'" y1="'+(m[2]+18)+'" x2="'+px(m[0])+'" y2="320" '+
+       'stroke="#E8743B" stroke-width="5"/>'+
+       '<circle cx="'+px(m[0])+'" cy="'+(m[2]+18)+'" r="11" fill="#E8743B"/>'+
+       '<text x="'+px(m[0])+'" y="'+m[2]+'" text-anchor="middle" font-size="27" '+
+       'font-weight="600" fill="#E8743B">'+m[1]+'</text>';
+  });
+  [['Study 1',0.38,'n = 212'],['Study 2',0.48,'n = 138']].forEach(function(r,i){
+    const y=rowY[i];
+    s+='<text x="0" y="'+(y+2)+'" font-size="31" font-weight="600" fill="#39414A">'+
+       r[0]+'</text>'+
+       '<text x="0" y="'+(y+38)+'" font-size="25" fill="#8E979F">'+r[2]+'</text>'+
+       '<rect x="'+px(0)+'" y="'+(y-28)+'" width="'+(px(r[1])-px(0))+'" height="56" '+
+       'rx="12" fill="#E7ECF1"/>'+
+       '<text x="'+((px(0)+px(r[1]))/2)+'" y="'+(y+9)+'" text-anchor="middle" '+
+       'font-size="26" font-weight="600" fill="#5B646C">could not detect</text>'+
+       '<line x1="'+px(r[1])+'" y1="'+(y-32)+'" x2="'+px(r[1])+'" y2="'+(y+32)+'" '+
+       'stroke="#39414A" stroke-width="4"/>'+
+       '<text x="'+(px(r[1])+16)+'" y="'+(y+9)+'" font-size="27" fill="#39414A">d = '+
+       r[1].toFixed(2)+'</text>';
+  });
+  s+='<line x1="'+px(0)+'" y1="325" x2="'+px(max)+'" y2="325" stroke="#C3CBD3" '+
+     'stroke-width="3"/>';
+  [0,0.25,0.5,0.75,1.0].forEach(function(v){
+    s+='<text x="'+px(v)+'" y="364" text-anchor="middle" font-size="26" fill="#8E979F">'+
+       v.toFixed(2)+'</text>';
+  });
+  return s+'</svg>';
+}
+/* recruited to analysed, as four boxes */
+function funnel(w, steps){
+  const H=215, bw=(w-3*40)/4;
+  let s='<svg viewBox="0 0 '+w+' '+H+'" style="width:100%;height:auto">';
+  steps.forEach(function(st,i){
+    const x=i*(bw+40);
+    s+='<rect x="'+x+'" y="28" width="'+bw+'" height="140" rx="24" fill="'+st[2]+'"/>'+
+       '<text x="'+(x+bw/2)+'" y="98" text-anchor="middle" font-size="60" '+
+       'font-weight="700" fill="#13171A">'+st[1]+'</text>'+
+       '<text x="'+(x+bw/2)+'" y="142" text-anchor="middle" font-size="26" '+
+       'fill="#13171A" opacity="0.6">'+st[0]+'</text>';
+    if(i<steps.length-1){
+      s+='<path d="M '+(x+bw+8)+' 98 L '+(x+bw+30)+' 98" stroke="#39414A" '+
+         'stroke-width="4"/><path d="M '+(x+bw+22)+' 90 L '+(x+bw+32)+' 98 L '+
+         (x+bw+22)+' 106 Z" fill="#39414A"/>';
+    }
+  });
+  return s+'</svg>';
+}
+/* one condition of the manipulation check: the field, the path, the number */
+function mwPanel(mode, label, pct){
+  return '<div class="hlb">'+label+'</div>'+
+    '<div style="display:flex;gap:26px;margin-top:22px">'+
+      '<div style="flex:1">'+hillsArena(mode,300)+'</div>'+
+      '<div style="flex:1">'+hillsTrace(mode,300)+'</div>'+
+    '</div>'+
+    '<div style="margin-top:34px;display:flex;align-items:baseline;gap:16px">'+
+      '<div style="font-size:96px;font-weight:700;letter-spacing:-.035em;'+
+        'line-height:.9">'+pct+'</div>'+
+      '<div style="font-size:28px;color:var(--mut);line-height:1.18;max-width:300px">'+
+        'of the time exploiting</div></div>';
+}
+
 /* The spine of the talk, shown at each seam rather than on every slide. */
-const ACTS=['Background','Study 1 \u00b7 Creative search','Study 2 \u00b7 Information',
-            'What is next','Implications'];
+const ACTS=['Background','Study 1 \u00b7 Creative search',
+            'Study 2 \u00b7 Information search','Where that leaves us'];
 function actMap(cur){
   return '<div class="amap">'+ACTS.map(function(a,i){
     const k = i<cur ? ' done' : (i===cur ? ' on' : '');
@@ -2056,7 +2202,7 @@ const DECK=[
 
 {act:'the grove', html:
   photoCell({x:M,y:M,w:1792,h:952,shot:CANOPY_W,
-    hl:'Foraging',
+    hl:'When should it move to the next tree?',
     layer:groveLayer({x:0,y:0,w:1792,h:952,d:G_D,food:G_FOOD,bs:104,mk:150,speed:230})+
       '<img class="bookp" src="'+BOOK3D+'" alt="Foraging Theory, Stephens and Krebs" '+
         'style="right:64px;top:52px;width:256px">'+
@@ -2102,17 +2248,32 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,size:'xl air',
     hl:'Our Main Question: Is one <span class="hlk">Central Executive Search '+
       'Process</span> (CESP) behind all of them?',
-    body:'<div class="cloud">'+[
-      ['Stay','var(--c3)',           30,  20, -3],
-      ['Move on','var(--c6)',       400,  96,  3],
-      ['Keep exploiting','var(--c5)',   890,  10, -3],
-      ['Explore options','var(--c1)',  1180, 194,  2],
-      ['Give up','var(--c7)',        110, 300, -2],
-      ['Try elsewhere','var(--c8)',  660, 336,  3]]
+    say:'We test whether that one process is real, in two domains where nobody '+
+      'has looked.',
+    body:'<div class="cloud" style="height:330px;margin-top:26px">'+[
+      ['Stay','var(--c3)',           30,  12, -3],
+      ['Move on','var(--c6)',       400,  60,  3],
+      ['Keep exploiting','var(--c5)',   890,   6, -3],
+      ['Explore options','var(--c1)',  1180, 120,  2],
+      ['Give up','var(--c7)',        110, 186, -2],
+      ['Try elsewhere','var(--c8)',  660, 208,  3]]
       .map(p=>'<span style="left:'+p[2]+'px;top:'+p[3]+'px;background:'+p[1]+
         ';transform:rotate('+p[4]+'deg)">'+p[0]+'</span>').join('')+'</div>'})},
 
 /* 6 */
+
+{act:'what one process would mean', html:
+  cell({x:M,y:M,w:1792,h:952,
+    hl:'What one process would mean',
+    say:'One controller, deciding the same thing everywhere: stay, or move on.'})+
+  cell({x:108,y:368,w:830,h:604,size:'col s frm c3 pan',
+    hl:'If it is one',
+    body:'<div style="margin-top:46px">'+fork(true)+'</div>'+
+      '<div class="pcap">Change it once, and all three change.</div>'})+
+  cell({x:982,y:368,w:830,h:604,size:'col s frm c6 pan',
+    hl:'If they are separate',
+    body:'<div style="margin-top:46px">'+fork(false)+'</div>'+
+      '<div class="pcap">Changing one leaves the others alone.</div>'})},
 
 {act:'clumpy · diffuse', html:
   photoCell({x:M,y:M,w:883,h:884,shot:CANOPY_C,
@@ -2248,6 +2409,23 @@ const DECK=[
            'measured after the spatial task',
            '21.2 s','13.8 s','d = 0.70','t(39) = 2.24')+
       '</div>'})+
+  '<div class="pagefoot" style="top:1026px">'+CIT.s2008+'</div>'},
+
+/* The step the prediction rests on, said once and large, then shown. */
+
+{act:'the mechanism', html:
+  cell({x:M,y:M,w:1792,h:952,size:'xl center vrd',
+    hl:'The spatial task does not change what you know.<br>'+
+       'It changes <span class="hlk">when you give up</span>.'})},
+
+{act:'what giving up looks like', html:
+  cell({x:M,y:M,w:1792,h:952,
+    hl:'What giving up looks like, with letters',
+    say:'You leave a set and take the next one. How many words you found first '+
+      'is what the spatial task changed.',
+    body:'<div class="gu">'+
+      letterSets().replace('class="lset"',
+        'class="lset" style="height:100%;width:auto"')+'</div>'})+
   '<div class="pagefoot" style="top:1026px">'+CIT.s2008+'</div>'},
 
 {act:'the test', html:
@@ -2403,8 +2581,23 @@ const DECK=[
         effectCI(1180, S2, 0.48, null, 80)+
       '</div></div>'})},
 
-{act:'map \u00b7 study 3', html:
+{act:'map \u00b7 where that leaves us', html:
   cell({x:M,y:M,w:1792,h:952,size:'col',body:actMap(3)})},
+
+/* Numbers from m77_manipulation_check.csv, Study 2's spatial task. */
+
+{act:'the manipulation worked', html:
+  cell({x:M,y:M,w:1792,h:952,
+    hl:'The manipulation worked',
+    say:'Inside the spatial task itself, the two environments produced completely '+
+      'different search.'})+
+  cell({x:108,y:348,w:830,h:624,size:'col s frm c3 pan',
+    body:mwPanel('d','Diffuse','14.7%')})+
+  cell({x:982,y:348,w:830,h:624,size:'col s frm c3 pan',
+    body:mwPanel('c','Clumpy','53.5%')})+
+  '<div class="pagefoot" style="top:1026px">d = 2.30 [1.86, 2.74] &nbsp;\u00b7&nbsp; '+
+  '72 clumpy and 60 diffuse, Study 2 &nbsp;\u00b7&nbsp; mean exploit bout 22.8 s '+
+  'against 10.4 s</div>'},
 
 {act:'where that leaves us', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl center vrd',
@@ -2427,7 +2620,7 @@ const DECK=[
       '<div class="vis bot st" data-s="1">'+transferMini(1180)+'</div>'})+
   cell({x:M+883+G,y:M,w:883,h:952,size:'col st',attr:'data-s="2"',
     top:'<div class="badge">2</div>',
-    hl:'There is a CESP, our manipulation is too weak',
+    hl:'There is a CESP, the effect is too weak to carry',
     body:'<div class="say" style="font-size:29px;margin-top:18px">People differ in how they '+
       'search <span class="mk">by far</span> more than ten minutes of foraging can shift.</div>',
     vis:'<img class="fg" style="width:100%;height:auto;max-height:none;border-radius:16px" '+
@@ -2467,7 +2660,94 @@ const DECK=[
       '<div class="logos">'+
       '<img class="logo" src="'+LOGO+'" alt="Technion">'+
       '<img class="logo hf" src="'+LOGO_HAIFA+'" alt="University of Haifa">'+
-      '<img class="logo iu" src="'+LOGO_IU+'" alt="Indiana University"></div>'})}
+      '<img class="logo iu" src="'+LOGO_IU+'" alt="Indiana University"></div>'})},
+
+/* ---- the backup pack ---------------------------------------------------
+   After the thank you, outside the act map and outside the count. Shown only
+   when a question asks for one of them. Every number here is read from a file,
+   never retyped from memory. */
+
+{act:'backup \u00b7 pre-registration', html:
+  bkPlate('What was filed in advance','',
+    btbl(['','Study 1 \u00b7 Creative','Study 2 \u00b7 Wikipedia'],
+      [['AsPredicted','#291435, 17 May 2026','#284638, 12 Apr 2026'],
+       ['Prediction','diffuse alternates more, and each phase is shorter',
+        'diffuse switches more during the task'],
+       ['Confirmatory measures',
+        'switching rate (PC1), tendency to explore vs exploit (PC2), number of clusters',
+        'composite switching score (PC1 of three switch counts)'],
+       ['Test','Mann-Whitney U',
+        'one-sided Welch t, Mann-Whitney if normality fails'],
+       ['Analysed','212','138']],
+      300, [0.9,1,1.15]))},
+
+{act:'backup \u00b7 power', html:
+  bkPlate('Both samples were large enough to find the original effect',
+    'If a transfer the size of the one Hills reported had been there, we would '+
+    'have seen it.',
+    '<div style="position:absolute;left:52px;right:52px;top:400px">'+
+    powScale(1688)+'</div>')},
+
+{act:'backup \u00b7 how a switch was counted', html:
+  bkPlate('How a switch was counted',
+    'Three independent signals in the Wikipedia task, each giving its own switch '+
+    'count. The three go into a PCA, and PC1 is the pre-registered measure.',
+    btbl(['Signal','Exploitation','Exploration'],
+      [['Page duration','more than 60 s on the page','60 s or less'],
+       ['Semantic distance','the dominant LDA topic stays the same','the topic changes'],
+       ['Writing activity','the participant typed or pasted','they only read'],
+       ['Composite, PC1','the first component of the three counts above','&mdash;']],
+      380, [1,1.1,1]))},
+
+{act:'backup \u00b7 manipulation check', html:
+  bkPlate('The manipulation check, in full',
+    'Measured inside the spatial task, on Study 2\u2019s sample.',
+    btbl(['In the spatial task','Clumpy','Diffuse','d [95% CI]'],
+      [['Share of time exploiting','53.5%','14.7%','2.30 [1.86, 2.74]'],
+       ['Mean exploit bout','22.8 s','10.4 s','1.53 [1.12, 1.94]'],
+       ['Mean explore bout','17.6 s','43.0 s','&minus;2.16 [&minus;2.59, &minus;1.73]'],
+       ['Resources collected','477','124','3.44 [2.90, 3.98]'],
+       ['Transitions','2.44','1.39','1.01 [0.65, 1.38]']],
+      300, [1.5,0.8,0.8,1.2])+
+    '<div style="position:absolute;left:52px;right:52px;top:850px;font-size:28px;'+
+    'color:var(--mut);line-height:1.3">72 clumpy and 60 diffuse. Transitions ran '+
+    'against the prediction; the other four did not.</div>')},
+
+{act:'backup \u00b7 samples', html:
+  bkPlate('Who was in each study','',
+    '<div style="position:absolute;left:52px;right:52px;top:280px">'+
+    '<div style="font-size:30px;font-weight:600;color:var(--mut);margin-bottom:16px">'+
+    'Study 1 \u00b7 Creative Foraging Game</div>'+
+    funnel(1688,[['submissions','339','#E7ECF1'],['with game data','306','#E7ECF1'],
+                 ['excluded','94','#E7ECF1'],['analysed','212','var(--c5)']])+
+    '<div style="font-size:30px;font-weight:600;color:var(--mut);margin:26px 0 16px">'+
+    'Study 2 \u00b7 Wikipedia Task</div>'+
+    funnel(1688,[['submissions','400','#E7ECF1'],['completed','158','#E7ECF1'],
+                 ['excluded','20','#E7ECF1'],['analysed','138','var(--c8)']])+
+    '</div>'+
+    '<div style="position:absolute;left:52px;right:52px;top:852px;font-size:28px;'+
+    'color:var(--mut);line-height:1.34">Study 1: 104 clumpy and 108 diffuse, age '+
+    '18&ndash;60, mean 36.3, 105 women and 98 men, median 33 min.<br>'+
+    'Study 2: 73 clumpy and 65 diffuse, age 19&ndash;60, mean 36.8, 79 women and '+
+    '77 men, median 37 min. Both on Prolific.</div>')},
+
+{act:'backup \u00b7 references', html:
+  bkPlate('References','',
+    '<div class="brefs">'+
+    ['Hills, T. T., Todd, P. M., &amp; Goldstone, R. L. (2008). Search in external '+
+     'and internal spaces. <i>Psychological Science, 19</i>(8), 802&ndash;808.',
+     'Hills, T. T., Todd, P. M., &amp; Goldstone, R. L. (2010). The central executive '+
+     'as a search process. <i>JEP: General, 139</i>(4), 590&ndash;609.',
+     'Hills, T. T., Jones, M. N., &amp; Todd, P. M. (2012). Optimal foraging in '+
+     'semantic memory. <i>Psychological Review, 119</i>(2), 431&ndash;440.',
+     'Hart, Y., et al. (2017). Creative foraging. <i>PLOS ONE</i>.',
+     'Hart, Y., et al. (2018). Creative exploration as a scale-invariant search on a '+
+     'meaning landscape. <i>Nature Communications</i>.',
+     'Kedrick, K., et al. (2026). Creative foraging and the explore&ndash;exploit '+
+     'trade-off in knowledge networks. <i>Cognition</i>.',
+     'Stephens, D. W., &amp; Krebs, J. R. (1986). <i>Foraging Theory</i>. Princeton '+
+     'University Press.'].map(function(r){ return '<div>'+r+'</div>'; }).join('')+
+    '</div>')}
 ];
 
 /* ---------------- engine ---------------- */
