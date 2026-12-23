@@ -25,29 +25,31 @@ at 1920 px wide, outer margin 64, gap between cells 26, dark circular badge `#1C
 
 ### Added after the December 2026 talk
 
-Slide numbers in this block follow the 50-slide deck.
+Slide numbers in this block follow the 48-slide deck.
 
 | Slide | Citation |
 |---|---|
-| 4, 50 | Hills, Todd, Lazer, Redish & Couzin (2015), *Exploration versus exploitation in space, mind, and society*, Trends in Cognitive Sciences, 19(1), 46-54. Source of "seeking a goal under uncertainty". |
-| 13 | Hills, Todd & Goldstone (2008), p. 806: giving-up time in the posttest, 21.2 s clumpy, 13.8 s diffuse, t(39) = 2.24, d = 0.70. The change in time on a set (+17.1 s, -16.3 s, d = 0.83, p. 805) is in the source line only. |
-| 20, 30, 44 | Hills, Todd & Goldstone (2010), Experiment 1: posttest only, 85.6 s clumpy, 70.0 s diffuse, F(1,65) = 6.05, p = .02. The paper also has a pretest. |
-| 44, 50 | Malaie, Karimi, Jahanitabesh, Bargh & Spivey (2023), Cognitive Science, 47(8), e13327. Read in part. |
-| 44, 50 | Malaie, Spivey & Marghetis (2024), *Divergent and convergent creativity are different kinds of foraging*, Psychological Science, 35(7), 749-759, N = 143. |
-| 49 | The cluster rule is the published code of Hart et al. (2017), run on one Study 1 player. |
+| 4, 46 | Hills, Todd, Lazer, Redish & Couzin (2015), *Exploration versus exploitation in space, mind, and society*, Trends in Cognitive Sciences, 19(1), 46-54. Source of "seeking a goal under uncertainty". |
+| 11 | Hills, Todd & Goldstone (2008), p. 806: giving-up time in the posttest, 21.2 s clumpy, 13.8 s diffuse, t(39) = 2.24, d = 0.70. The change in time on a set (+17.1 s, -16.3 s, d = 0.83, p. 805) is in the source line only. |
+| 18, 28, 42 | Hills, Todd & Goldstone (2010), Experiment 1: posttest only, 85.6 s clumpy, 70.0 s diffuse, F(1,65) = 6.05, p = .02. The paper also has a pretest. |
+| 42, 46 | Malaie, Karimi, Jahanitabesh, Bargh & Spivey (2023), Cognitive Science, 47(8), e13327. Read in part. |
+| 42, 46 | Malaie, Spivey & Marghetis (2024), *Divergent and convergent creativity are different kinds of foraging*, Psychological Science, 35(7), 749-759, N = 143. |
+| 45 | The cluster rule is the published code of Hart et al. (2017), run on one Study 1 player. |
 
-Demographics (slide 43) come from the Prolific exports: 186 of 212 and 133 of 138 profiles were available.
+Demographics (slide 41) come from the Prolific exports: 186 of 212 and 133 of 138 profiles were available.
 The creative game ran 12 minutes (median 719 s over the 212 players).
 Study 2's spatial rounds ran 1 minute each, five of them: 60.0 s per round in the study's own logs.
 
-Slides 11 and 12: the design is described on p. 803 (2008) and pp. 594-595 (2010). The maps and
+Slide 10: the design is described on p. 803 (2008) and pp. 594-595 (2010). The maps and
 paths are Figure 1, p. 804 (2008). Only SULMPA, SLAP and PLUM are the papers' own examples.
-Slides 20, 30 and 34: the maps are the task's production maps, the paths are the two rounds Elay
-played in the Spatial Search Recorder, the same as slide 10, not a participant's.
-Slide 9: the 2010 paper also has an Experiment 2 (41 people, resources visible from the start), with
+Slides 9, 18, 28 and 38: the maps are the task's production maps, the paths are the two rounds Elay
+played in the Spatial Search Recorder, the same two rounds on all four slides, not a participant's. Both rounds ran on
+production map 1, so every still map in the deck is map 1 too.
+Slide 4: the pin, brain and bulb icons follow the Lucide set (ISC licence).
+Slide 8: the 2010 paper also has an Experiment 2 (41 people, resources visible from the start), with
 no reliable effect, F(1, 38) = 2.10, p = .15. So 41 and 67 are not all the experiments there are.
 The green tick covers the anagram task only. No study cited here ran animal listing after a spatial task.
-Slides 20 and 30: the reason for measuring only the after is Elay's, given on 23 December 2026.
+Slides 18 and 28: the reason for measuring only the after is Elay's, given on 23 December 2026.
 
 ## Pre-registrations the slides are built from
 
