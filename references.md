@@ -30,6 +30,7 @@ Slide numbers in this block follow the 50-slide deck.
 | Slide | Citation |
 |---|---|
 | 4, 50 | Hills, Todd, Lazer, Redish & Couzin (2015), *Exploration versus exploitation in space, mind, and society*, Trends in Cognitive Sciences, 19(1), 46-54. Source of "seeking a goal under uncertainty". |
+| 15 | Hills, Todd & Goldstone (2008), p. 806: giving-up time in the posttest, 21.2 s clumpy, 13.8 s diffuse, t(39) = 2.24, d = 0.70. The change in time on a set (+17.1 s, -16.3 s, d = 0.83, p. 805) is in the source line only. |
 | 22, 32, 46 | Hills, Todd & Goldstone (2010), Experiment 1: posttest only, 85.6 s clumpy, 70.0 s diffuse, F(1,65) = 6.05, p = .02. The paper also has a pretest. |
 | 46, 50 | Malaie, Karimi, Jahanitabesh, Bargh & Spivey (2023), Cognitive Science, 47(8), e13327. Read in part. |
 | 46, 50 | Malaie, Spivey & Marghetis (2024), *Divergent and convergent creativity are different kinds of foraging*, Psychological Science, 35(7), 749-759, N = 143. |

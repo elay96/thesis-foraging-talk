@@ -2103,6 +2103,19 @@ function studyPlate(o){
       body:'<div class="hlb">After</div>'+stack3(o.card)+'<div class="dur">'+o.dur2+'</div>'})+
     '<div class="pagefoot" style="top:1026px">Hills, Todd &amp; Goldstone (2010), <i>JEP: General</i>, <i>F</i>(1, 65) = 6.05, <i>p</i> = .02 \u00b7 paths from a demonstration round</div>'; }
 
+function stayAxis(o){
+  const L=350, R=1560, X=function(v){return L+v/o.max*(R-L);}, Y=[190,420], B=552;
+  let s='<svg viewBox="0 0 1688 650" style="width:1688px;margin-top:30px">';
+  o.ticks.forEach(function(v){ s+='<line x1="'+X(v)+'" y1="70" x2="'+X(v)+'" y2="'+B+'" stroke="#DDE3E9" stroke-width="3"/><text x="'+X(v)+'" y="'+(B+46)+'" text-anchor="middle" font-size="32" fill="#5B646C">'+v+(v===o.ticks[o.ticks.length-1]?' s':'')+'</text>'; });
+  s+='<text x="'+L+'" y="40" font-size="34" font-weight="600" fill="#13171A" text-anchor="middle">'+o.from+'</text>';
+  [['Clumpy',o.c,'c'],['Diffuse',o.d,'d']].forEach(function(q,i){ const y=Y[i], e=X(q[1]);
+    s+=mini(0,y-75,150,q[2])+'<text x="172" y="'+(y+12)+'" font-size="36" font-weight="600" fill="#13171A">'+q[0]+'</text>'+
+      '<rect x="'+L+'" y="'+(y-46)+'" width="'+(e-L)+'" height="92" rx="14" fill="var(--xp)"/>'+
+      '<text x="'+(e-26)+'" y="'+(y+20)+'" text-anchor="end" font-size="58" font-weight="700" letter-spacing="-1.5" fill="#13171A">'+q[1].toFixed(1)+' s</text>'+
+      '<path d="M '+(e+14)+' '+y+' h 66" stroke="#5F9BE6" stroke-width="9"/><path d="M '+(e+104)+' '+y+' l -30 -19 v 38 Z" fill="#5F9BE6"/>'+
+      '<text x="'+(e+120)+'" y="'+(y+12)+'" font-size="34" fill="#39414A" stroke="#F4F6F8" stroke-width="12" paint-order="stroke">next set</text>'; });
+  return s+'<circle cx="'+L+'" cy="70" r="11" fill="#13171A"/><line x1="'+L+'" y1="70" x2="'+L+'" y2="'+B+'" stroke="#13171A" stroke-width="5"/></svg>';
+}
 /* one short list inside a panel, the dots in the panel's own colour */
 function bl(items, col){
   return '<div class="blist" style="--bul:'+col+'">'+
@@ -2490,16 +2503,10 @@ const DECK=[
 
 {act:'what the spatial task did there', html:
   cell({x:M,y:M,w:1792,h:952,size:'col',
-    hl:'What the spatial task did in the original study',
-    body:'<div class="ores">'+
-      oRow('Change in time on one letter set',
-           'against the same person before the spatial task, so zero means no change',
-           '+17.1 s','&minus;16.3 s','d = 0.83','t(39) = 2.65')+
-      oRow('Time before giving up on a set',
-           'measured after the spatial task',
-           '21.2 s','13.8 s','d = 0.70','t(39) = 2.24')+
-      '</div>'})+
-  '<div class="pagefoot" style="top:1026px">'+CIT.s2008+'</div>'},
+    hl:'What the spatial task changed',
+    say:'How long people stayed after their last word, before giving up on the set.',
+    body:stayAxis({c:21.2,d:13.8,max:25,ticks:[0,5,10,15,20,25],from:'Last word'})})+
+  '<div class="pagefoot" style="top:1026px">Hills et al. (2008) \u00b7 41 people \u00b7 d = 0.70 \u00b7 change in time on a set, from before to after: d = 0.83</div>'},
 
 /* The step the prediction rests on, said once and large, then shown. */
 
