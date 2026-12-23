@@ -608,7 +608,7 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 #bar .count{color:#C7CED5;background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 13px;
   letter-spacing:.08em}
-.cell.air .hl .hlk{background:linear-gradient(transparent 13%,var(--mark) 13%)}
+.hl .dom{font-size:30px;font-weight:400;letter-spacing:0;color:var(--mut);margin-left:22px}.cell.air .hl .hlk{background:linear-gradient(transparent 13%,var(--mark) 13%)}
 .brt .rw{padding:12px 0!important}</style>
 
 
@@ -2109,6 +2109,29 @@ function fork(one){
   return s+'</svg>';
 }
 
+/* the process is drawn black because nobody sees it; the searches are what we measure */
+function boxes(one){
+  const Y=[156,294,432], RX=440, RW=318, W=760, H=556;
+  const T=function(x,y,s,f,w,c){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+f+'" font-weight="'+w+'" fill="'+c+'">'+s+'</text>'; };
+  const head=function(x,y,d){ return '<path d="M '+x+' '+y+' l '+(-18*d)+' -12 v 24 Z" fill="#39414A"/>'; };
+  const line=function(d){ return '<path d="'+d+'" fill="none" stroke="#39414A" stroke-width="4"/>'; };
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+
+    T(126,34,'Black box',31,600,'#13171A')+T(RX+RW/2,34,'How it looks',31,600,'#13171A');
+  if(one){
+    s+='<rect x="4" y="66" width="244" height="474" rx="38" fill="#1C1E1F"/>'+
+      T(126,290,'CESP',58,700,'#fff')+T(126,340,'one cognitive',28,400,'#D5DADF')+T(126,376,'process',28,400,'#D5DADF')+
+      head(256,294,-1);
+    Y.forEach(function(y){ s+=line('M 272 294 C 350 294 340 '+y+' 414 '+y)+head(432,y,1); });
+  }else{
+    s+='<rect x="4" y="66" width="244" height="474" rx="38" fill="none" stroke="#39414A" stroke-width="3.5" stroke-dasharray="12 10"/>'+
+      T(126,514,'cognitive search',27,400,'#39414A');
+    Y.forEach(function(y,i){ s+='<rect x="24" y="'+(y-40)+'" width="204" height="80" rx="24" fill="#1C1E1F"/>'+
+      T(126,y+11,'Process '+'XYZ'[i],31,600,'#fff')+head(256,y,-1)+line('M 272 '+y+' H 414')+head(432,y,1); });
+  }
+  ['Memory search','Creative search','Information search'].forEach(function(n,i){
+    s+='<rect x="'+RX+'" y="'+(Y[i]-44)+'" width="'+RW+'" height="88" rx="44" fill="var(--c3)"/>'+T(RX+RW/2,Y[i]+11,n,31,500,'#13171A'); });
+  return s+'</svg>';
+}
 /* one short list inside a panel, the dots in the panel's own colour */
 function bl(items, col){
   return '<div class="blist" style="--bul:'+col+'">'+
@@ -2216,11 +2239,11 @@ function actMap(cur){
 function letterSets(when){
   const CW=236, CH=182, OX=66, OY=132, LINE='#D7DEE4';
   const SET = when==='post'
-    ? [['DROSEW',['WORDS','SWORD','ROWED']],
+    ? [['DROSEW',['SWORD','ROWED','WORSE']],
        ['TRECAS',[null,null,null]],
        ['MOTRES',[null,null,null]]]
-    : [['SULMPA',['LAMP','SPAM','MAP']],
-       ['TRIANGLE',[null,null,null]],
+    : [['SULMPA',['SLAP','PLUM','LAMP']],
+       ['NAGLET',[null,null,null]],
        ['NISETL',[null,null,null]]];
   let s='<svg class="lset" viewBox="0 0 '+(CW+2*OX+8)+' '+(CH+2*OY+8)+'">';
   SET.forEach(function(q,i){
@@ -2352,8 +2375,7 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,size:'xl air',
     hl:'Our Main Question: Is one cognitive <span class="hlk">Central Executive Search '+
       'Process</span> (CESP) behind all of them?',
-    say:'We test whether that one process is real, in two domains where nobody '+
-      'has looked.',
+    say:'We test it in two domains: creative search and information search.',
     body:'<div class="cloud" style="height:330px;margin-top:26px">'+[
       ['Stay','var(--xp)',           30,  12, -3],
       ['Move on','var(--ex)',       400,  60,  3],
@@ -2367,17 +2389,10 @@ const DECK=[
 /* 6 */
 
 {act:'what one process would mean', steps:2, html:
-  cell({x:M,y:M,w:1792,h:952,
-    hl:'What one process would mean',
-    say:'One controller, deciding the same thing everywhere: stay, or move on.'})+
-  cell({x:108,y:368,w:830,h:604,size:'col s frm c3 pan st',attr:'data-s="1"',
-    hl:'If it is one',
-    body:'<div style="margin-top:46px">'+fork(true)+'</div>'+
-      '<div class="pcap">Move one, and the others move with it.</div>'})+
-  cell({x:982,y:368,w:830,h:604,size:'col s frm c6 pan st',attr:'data-s="2"',
-    hl:'If they are separate',
-    body:'<div style="margin-top:46px">'+fork(false)+'</div>'+
-      '<div class="pcap">Move one, and the others stay put.</div>'})},
+  cell({x:M,y:M,w:1792,h:952, hl:'One process, or separate processes?'})+
+  [[108,'One process<span class="dom">domain general</span>',true,1],[982,'Separate processes<span class="dom">domain specific</span>',false,2]].map(function(q){
+    return cell({x:q[0],y:250,w:830,h:722,size:'col s frm c3 pan st',attr:'data-s="'+q[3]+'"',
+      hl:q[1], body:'<div style="margin-top:30px">'+boxes(q[2])+'</div>'}); }).join('')},
 
 {act:'two different questions', steps:2, html:
   cell({x:M,y:M,w:1792,h:952,
@@ -2442,7 +2457,7 @@ const DECK=[
   '<div class="xarr st" data-s="1" style="left:1260px">'+arrowR()+'</div>'+
   cell({x:1360,y:108,w:452,h:864,size:'col s frm c6 pan st',attr:'data-s="1"',
     hl:'Memory search', body:'<div class="hlb">After</div>'})+
-  '<div class="pagefoot" style="top:1026px">'+CIT.s2008+'</div>'},
+  '<div class="pagefoot" style="top:1026px">'+CIT.s2008+' \u00b7 repeated in 2010 with 67 people</div>'},
 
 {act:'search in memory', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl center',
@@ -2497,7 +2512,7 @@ const DECK=[
       '<div class="lsw">'+letterSets('post')+'</div>'+
       '<div class="role" aria-hidden="true" style="visibility:hidden">the same '+
         'search you just did with animals</div>'})+
-  '<div class="pagefoot" style="top:1026px">'+CIT.s2008+'</div>'},
+  '<div class="pagefoot" style="top:1026px">'+CIT.s2008+' \u00b7 repeated in 2010 with 67 people</div>'},
 
 /* What the original manipulation actually produced, on the two measures the
    original paper reports. Hills, Todd & Goldstone (2008), N = 41. */
