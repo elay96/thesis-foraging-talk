@@ -2119,7 +2119,7 @@ function fork(one){
 
 /* the process is drawn black because nobody sees it; the searches are what we measure */
 function boxes(one){
-  const Y=[156,294,432], RX=440, RW=318, W=760, H=556;
+  const Y=[120,226,332,438], RX=440, RW=318, W=760, H=556;
   const T=function(x,y,s,f,w,c){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+f+'" font-weight="'+w+'" fill="'+c+'">'+s+'</text>'; };
   const head=function(x,y,d){ return '<path d="M '+x+' '+y+' l '+(-18*d)+' -12 v 24 Z" fill="#39414A"/>'; };
   const line=function(d){ return '<path d="'+d+'" fill="none" stroke="#39414A" stroke-width="4"/>'; };
@@ -2127,17 +2127,17 @@ function boxes(one){
     T(126,34,'Black box',31,600,'#13171A')+T(RX+RW/2,34,'How it looks',31,600,'#13171A');
   if(one){
     s+='<rect x="4" y="66" width="244" height="474" rx="38" fill="#1C1E1F"/>'+
-      T(126,290,'CESP',58,700,'#fff')+T(126,340,'one cognitive',28,400,'#D5DADF')+T(126,376,'process',28,400,'#D5DADF')+
-      head(256,294,-1);
-    Y.forEach(function(y){ s+=line('M 272 294 C 350 294 340 '+y+' 414 '+y)+head(432,y,1); });
+      T(126,275,'CESP',58,700,'#fff')+T(126,325,'one cognitive',28,400,'#D5DADF')+T(126,361,'process',28,400,'#D5DADF')+
+      head(256,279,-1);
+    Y.forEach(function(y){ s+=line('M 272 279 C 350 279 340 '+y+' 414 '+y)+head(432,y,1); });
   }else{
     s+='<rect x="4" y="66" width="244" height="474" rx="38" fill="none" stroke="#39414A" stroke-width="3.5" stroke-dasharray="12 10"/>'+
       T(126,514,'cognitive search',27,400,'#39414A');
-    Y.forEach(function(y,i){ s+='<rect x="24" y="'+(y-40)+'" width="204" height="80" rx="24" fill="#1C1E1F"/>'+
-      T(126,y+11,'Process '+'XYZ'[i],31,600,'#fff')+head(256,y,-1)+line('M 272 '+y+' H 414')+head(432,y,1); });
+    Y.forEach(function(y,i){ s+='<rect x="24" y="'+(y-36)+'" width="204" height="72" rx="22" fill="#1C1E1F"/>'+
+      T(126,y+11,'Process '+'XYZW'[i],31,600,'#fff')+head(256,y,-1)+line('M 272 '+y+' H 414')+head(432,y,1); });
   }
-  ['Memory search','Creative search','Information search'].forEach(function(n,i){
-    s+='<rect x="'+RX+'" y="'+(Y[i]-44)+'" width="'+RW+'" height="88" rx="44" fill="var(--c3)"/>'+T(RX+RW/2,Y[i]+11,n,31,500,'#13171A'); });
+  ['Spatial search','Memory search','Creative search','Information search'].forEach(function(n,i){
+    s+='<rect x="'+RX+'" y="'+(Y[i]-39)+'" width="'+RW+'" height="78" rx="39" fill="var(--c3)"/>'+T(RX+RW/2,Y[i]+11,n,31,500,'#13171A'); });
   return s+'</svg>';
 }
 /* ---- our studies, in the frame of slides 11 and 14 ---- */
