@@ -23,6 +23,21 @@ at 1920 px wide, outer margin 64, gap between cells 26, dark circular badge `#1C
 | 13 | Hart et al. (2017), Figure 4, *Creative foraging*, PLOS ONE. Taken from the paper's own PDF, `10.1371/journal.pone.0182133.g004`. The inset bar chart (minimal-to-actual path length ratio) and the figure's one-line caption were painted out. The slide carries no subtitle: the figure has its own legend and Elay narrates it. PLOS ONE is CC BY. |
 | 19 | Kedrick et al. (2026), *Creative foraging and the explore–exploit trade-off in knowledge networks*, Cognition |
 
+### Added after the December 2026 talk
+
+Slide numbers in this block follow the 50-slide deck.
+
+| Slide | Citation |
+|---|---|
+| 4, 50 | Hills, Todd, Lazer, Redish & Couzin (2015), *Exploration versus exploitation in space, mind, and society*, Trends in Cognitive Sciences, 19(1), 46-54. Source of "seeking a goal under uncertainty". |
+| 23 | Hills, Todd & Goldstone (2010), Experiment 1: posttest only, 85.6 s clumpy, 70.0 s diffuse, F(1,65) = 6.05, p = .02. The paper also has a pretest. |
+| 23, 50 | Malaie, Karimi, Jahanitabesh, Bargh & Spivey (2023), Cognitive Science, 47(8), e13327. Read in part. |
+| 23, 50 | Malaie, Spivey & Marghetis (2024), *Divergent and convergent creativity are different kinds of foraging*, Psychological Science, 35(7), 749-759, N = 143. |
+| 49 | The cluster rule is the published code of Hart et al. (2017), run on one Study 1 player. |
+
+Demographics (slide 46) come from the Prolific exports: 186 of 212 and 133 of 138 profiles were available.
+The creative game ran 12 minutes (median 719 s over the 212 players).
+
 ## Pre-registrations the slides are built from
 
 - **Study 1 (Creative Foraging Game)** — AsPredicted, `10_spatial_and_cfg_aspredicted_pre_registration_v2.docx`.
