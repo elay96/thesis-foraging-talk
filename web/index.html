@@ -608,7 +608,12 @@ body{font-family:var(--f);-webkit-font-smoothing:antialiased}
 #bar .count{color:#C7CED5;background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 13px;
   letter-spacing:.08em}
-.hl .dom{font-size:30px;font-weight:400;letter-spacing:0;color:var(--mut);margin-left:22px}.cell.air .hl .hlk{background:linear-gradient(transparent 13%,var(--mark) 13%)}
+.hl .dom{font-size:30px;font-weight:400;letter-spacing:0;color:var(--mut);margin-left:22px}.pplN{position:absolute;right:52px;top:74px;font-size:38px;color:var(--say)}
+.nobef{position:absolute;left:108px;top:228px;width:452px;height:752px;border:5px dashed #B4BDC6;border-radius:28px;padding:47px;color:#7A848D}
+.nobef b{display:block;font-size:48px;font-weight:600;letter-spacing:-.034em;line-height:1.06}.nobef span{display:block;font-size:26px;font-weight:600}
+.nobef em{display:block;font-style:normal;font-size:40px;font-weight:600;margin-top:130px;letter-spacing:-.02em;color:#4E5860}
+.nobef p{font-size:34px;line-height:1.32;margin:18px 0 0;color:#39414A}
+.dur{font-size:30px;white-space:nowrap;padding-top:20px;font-weight:600;color:var(--ink);margin-top:auto}.cell.air .hl .hlk{background:linear-gradient(transparent 13%,var(--mark) 13%)}
 .brt .rw{padding:12px 0!important}</style>
 
 
@@ -2132,6 +2137,29 @@ function boxes(one){
     s+='<rect x="'+RX+'" y="'+(Y[i]-44)+'" width="'+RW+'" height="88" rx="44" fill="var(--c3)"/>'+T(RX+RW/2,Y[i]+11,n,31,500,'#13171A'); });
   return s+'</svg>';
 }
+/* ---- our studies, in the frame of slides 11 and 14 ---- */
+function ourMap(mode,s){ return '<svg class="hills" viewBox="0 0 200 200" style="width:'+s+'px;height:'+s+'px"><rect width="200" height="200" rx="7" fill="#0E1113"/>'+
+  (mode==='c'?CL_ALL:DF_ALL).map(function(q){return '<rect x="'+(6+q[0]*.94).toFixed(1)+'" y="'+(6+q[1]*.94).toFixed(1)+'" width="1.9" height="1.9" fill="#C9E86B"/>';}).join('')+'</svg>'; }
+function ourWalk(mode,s){ const g=mode==='c'?SFGX.C:SFGX.D; return '<svg class="hills" viewBox="0 0 600 600" style="width:'+s+'px;height:'+s+'px"><rect width="600" height="600" rx="21" fill="#0E1113"/>'+
+  '<path d="'+g.w+'" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'+g.d.map(function(q){return '<rect x="'+(q[0]-4)+'" y="'+(q[1]-4)+'" width="8" height="8" fill="#C9E86B"/>';}).join('')+'</svg>'; }
+/* three cards in a stack, the way the letter sets are stacked */
+function stack3(card){ let s='<svg viewBox="0 0 368 372" style="width:348px;margin-top:22px">'; for(let i=0;i<3;i++) s+='<g transform="translate('+(3+i*62)+','+(3+i*92)+')">'+card(i)+'</g>'; return s+'</svg>'; }
+function shapeCard(i){ const P=ALG.s[[0,2,8][i]], w=Math.max.apply(null,P.map(function(p){return p[0];}))+1, h=Math.max.apply(null,P.map(function(p){return p[1];}))+1, u=[14,14,22][i], cy=[48,48,91][i];
+  return '<rect width="236" height="182" rx="16" fill="#0E1113" stroke="#fff" stroke-width="5"/>'+P.map(function(p){return '<rect x="'+((i<2?150:236)/2-w*u/2+p[0]*u)+'" y="'+(cy-h*u/2+p[1]*u)+'" width="'+(u-1.5)+'" height="'+(u-1.5)+'" fill="#8FE01F"/>';}).join(''); }
+function pageCard(i){ return '<rect width="236" height="182" rx="16" fill="#fff" stroke="#D7DEE4" stroke-width="3"/><text x="20" y="42" font-size="27" font-weight="600" fill="#13171A">'+['Arctic fox','Walrus','Polar bear'][i]+'</text>'+
+  '<rect x="150" y="64" width="64" height="58" rx="8" fill="var(--c3)"/>'+[70,94,118,142].map(function(y,k){return '<rect x="20" y="'+y+'" width="'+(k<3?112:194)+'" height="7" rx="3.5" fill="#C9D1D8"/>';}).join(''); }
+function studyPlate(o){
+  const col=function(h,n,m){ return '<div class="hcol"><div class="hlb">'+h+' \u00b7 '+n+'</div>'+ourMap(m,196)+ourWalk(m,196)+'</div>'; };
+  return cell({x:M,y:M,w:1792,h:952,hl:o.title,body:'<div class="pplN">'+o.n+' participants</div>'})+
+    '<div class="nobef"><b>'+o.dest+'</b><span>Before</span><em>Not measured</em><p>In 2010, Hills et al. also found the effect in the after alone.</p></div>'+
+    '<div class="xarr" style="left:560px;top:612px;opacity:.3">'+arrowR()+'</div>'+
+    cell({x:660,y:228,w:600,h:752,size:'col s frm c3 pan',hl:'Spatial search',
+      body:'<div class="hpair">'+col('Diffuse',o.nd,'d')+col('Clumpy',o.nc,'c')+'</div><div class="dur">'+o.dur+'</div>'})+
+    '<div class="xarr" style="left:1260px;top:612px">'+arrowR()+'</div>'+
+    cell({x:1360,y:228,w:452,h:752,size:'col s frm c6 pan',hl:o.dest,
+      body:'<div class="hlb">After</div>'+stack3(o.card)+'<div class="dur">'+o.dur2+'</div>'})+
+    '<div class="pagefoot" style="top:1026px">Hills, Todd &amp; Goldstone (2010), <i>JEP: General</i>, <i>F</i>(1, 65) = 6.05, <i>p</i> = .02 \u00b7 paths from a demonstration round</div>'; }
+
 /* one short list inside a panel, the dots in the panel's own colour */
 function bl(items, col){
   return '<div class="blist" style="--bul:'+col+'">'+
@@ -2577,22 +2605,7 @@ const DECK=[
 /* 10 */
 
 {act:'study 1 · method', html:
-  cell({x:M,y:M,w:1792,h:952,
-    hl:'Study 1: Method',
-    vis:assignment(1688,{sub:{left:'5 rounds · 2 min each',
-      right:'1 round · 12 min'}})})},
-
-{act:'study 1 \u00b7 why no before', steps:3, html:
-  cell({x:M,y:M,w:1792,h:952,
-    hl:'Why did we not measure before?',
-    say:'There and here, each person got one layout. Only the \u201Cbefore\u201D differs.',
-    vis:prePic(), visx:'alg'})+
-  '<div style="position:absolute;left:116px;top:592px;width:1688px;display:flex;gap:30px">'+
-    [['The effect shows without it',bar2(85.6,70.0,'Clumpy','Diffuse',85.6,' s'),'The original, 2010: p\u00a0=\u00a0.02'],
-     ['More people do the same job',luck(),'By luck: up to 0.6 or 0.3 SD'],
-     ['It would have added little',dmin(),'Smallest effect we can detect']]
-    .map(function(q,i){return '<div class="st" data-s="'+(i+1)+'" style="flex:1;background:#fff;border-radius:30px;padding:24px 34px;height:404px"><div style="font-size:33px;font-weight:600;letter-spacing:-.02em;margin-bottom:22px">'+q[0]+'</div>'+q[1]+'<div style="font-size:30px;line-height:1.3;color:var(--say);margin-top:20px">'+q[2]+'</div></div>';}).join('')+'</div>'+
-  '<div class="pagefoot" style="top:1026px">Hills et al. (2008, 2010) \u00b7 also with no before: Malaie et al. (2023, 2024) \u00b7 Study 4 brings the before back</div>'},
+  studyPlate({title:'Study 1: Method',n:212,nc:'n = 104',nd:'n = 108',dest:'Creative search',card:shapeCard,dur:'5 rounds \u00b7 2 min each',dur2:'1 round \u00b7 12 min'})},
 
 /* the three measures, alone, so the result slide is not the first time the room
    meets them */
@@ -2677,11 +2690,7 @@ const DECK=[
 /* 15 */
 
 {act:'study 2 · method', html:
-  cell({x:M,y:M,w:1792,h:952,
-    hl:'Study 2: Method',
-    vis:assignment(1688,{total:'138 participants',na:73,nb:65,
-      dest:'Wikipedia Task',destw:430,
-      sub:{left:'5 rounds · 2 min each', right:'2 rounds · 10 min each'}})})},
+  studyPlate({title:'Study 2: Method',n:138,nc:'n = 73',nd:'n = 65',dest:'Information search',card:pageCard,dur:'5 rounds \u00b7 1 min each',dur2:'2 rounds \u00b7 10 min each'})},
 
 /* 16 */
 
@@ -2748,7 +2757,7 @@ const DECK=[
     top:'<div class="badge">2</div>',
     hl:'There is a CESP, the effect is too weak to carry',
     body:'<div class="say" style="font-size:29px;margin-top:18px">People differ in how they '+
-      'search <span class="mk">by far</span> more than ten minutes of foraging can shift.</div>',
+      'search <span class="mk">by far</span> more than a few minutes of foraging can shift.</div>',
     vis:'<img class="fg" style="width:100%;height:auto;max-height:none;border-radius:16px" '+
       'src="'+WT2+'" alt="the same two sessions, compact">', visx:'bot'})},
 
@@ -2842,6 +2851,18 @@ const DECK=[
     '<div style="position:absolute;left:52px;right:52px;top:790px;font-size:27px;color:var(--mut);line-height:1.4">'+
     'Our percentages are of those whose Prolific profile was available: 186 of 212 and 133 of 138. English was the first language of all of them.<br>'+
     'Study 1 by condition: age 35.0 clumpy, 38.4 diffuse. Study 2 by condition: 35.9 clumpy, 37.5 diffuse.</div>')},
+
+{act:'backup \u00b7 why no before', steps:3, html:
+  cell({x:M,y:M,w:1792,h:952,
+    hl:'Why did we not measure before?',
+    say:'There and here, each person got one layout. Only the \u201Cbefore\u201D differs.',
+    vis:prePic(), visx:'alg', body:'<div class="bktag">BACKUP</div>'})+
+  '<div style="position:absolute;left:116px;top:592px;width:1688px;display:flex;gap:30px">'+
+    [['The effect shows without it',bar2(85.6,70.0,'Clumpy','Diffuse',85.6,' s'),'The original, 2010: p\u00a0=\u00a0.02'],
+     ['More people do the same job',luck(),'By luck: up to 0.6 or 0.3 SD'],
+     ['It would have added little',dmin(),'Smallest effect we can detect']]
+    .map(function(q,i){return '<div class="st" data-s="'+(i+1)+'" style="flex:1;background:#fff;border-radius:30px;padding:24px 34px;height:404px"><div style="font-size:33px;font-weight:600;letter-spacing:-.02em;margin-bottom:22px">'+q[0]+'</div>'+q[1]+'<div style="font-size:30px;line-height:1.3;color:var(--say);margin-top:20px">'+q[2]+'</div></div>';}).join('')+'</div>'+
+  '<div class="pagefoot" style="top:1026px">Hills et al. (2008, 2010) \u00b7 also with no before: Malaie et al. (2023, 2024) \u00b7 Study 4 brings the before back</div>'},
 
 {act:'backup \u00b7 the before measurement', html:
   bkPlate('What a \u201Cbefore\u201D would add',

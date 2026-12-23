@@ -30,13 +30,19 @@ Slide numbers in this block follow the 50-slide deck.
 | Slide | Citation |
 |---|---|
 | 4, 50 | Hills, Todd, Lazer, Redish & Couzin (2015), *Exploration versus exploitation in space, mind, and society*, Trends in Cognitive Sciences, 19(1), 46-54. Source of "seeking a goal under uncertainty". |
-| 23 | Hills, Todd & Goldstone (2010), Experiment 1: posttest only, 85.6 s clumpy, 70.0 s diffuse, F(1,65) = 6.05, p = .02. The paper also has a pretest. |
-| 23, 50 | Malaie, Karimi, Jahanitabesh, Bargh & Spivey (2023), Cognitive Science, 47(8), e13327. Read in part. |
-| 23, 50 | Malaie, Spivey & Marghetis (2024), *Divergent and convergent creativity are different kinds of foraging*, Psychological Science, 35(7), 749-759, N = 143. |
+| 22, 32, 46 | Hills, Todd & Goldstone (2010), Experiment 1: posttest only, 85.6 s clumpy, 70.0 s diffuse, F(1,65) = 6.05, p = .02. The paper also has a pretest. |
+| 46, 50 | Malaie, Karimi, Jahanitabesh, Bargh & Spivey (2023), Cognitive Science, 47(8), e13327. Read in part. |
+| 46, 50 | Malaie, Spivey & Marghetis (2024), *Divergent and convergent creativity are different kinds of foraging*, Psychological Science, 35(7), 749-759, N = 143. |
 | 49 | The cluster rule is the published code of Hart et al. (2017), run on one Study 1 player. |
 
-Demographics (slide 46) come from the Prolific exports: 186 of 212 and 133 of 138 profiles were available.
+Demographics (slide 45) come from the Prolific exports: 186 of 212 and 133 of 138 profiles were available.
 The creative game ran 12 minutes (median 719 s over the 212 players).
+Study 2's spatial rounds ran 1 minute each, five of them: 60.0 s per round in the study's own logs.
+
+Slides 11 and 14: the design is described on p. 803 (2008) and pp. 594-595 (2010). The maps and
+paths are Figure 1, p. 804 (2008). Only SULMPA, SLAP and PLUM are the papers' own examples.
+Slides 22 and 32: the maps are the task's production maps, the paths are the two rounds Elay
+played in the Spatial Search Recorder, the same as slide 10, not a participant's.
 
 ## Pre-registrations the slides are built from
 
