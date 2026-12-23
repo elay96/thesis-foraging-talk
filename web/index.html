@@ -1184,7 +1184,7 @@ function transfer(w, focus, tick, seq, memTask, dim){
   const H=562, bx=40, bw=648, bh=168, rx=w-bw-60;
   const yS=(H-bh)/2;
   const DST=[['memory','Memory search','var(--c6)',6,
-              memTask||'Animals Task / Lexical Search Task'],
+              memTask||'Anagram Task'],
              ['creativity','Creative search','var(--c5)',194,'Creative Foraging Game'],
              ['information','Information search','var(--c8)',382,'Wikipedia Task']];
   /* each box carries the task that measures it, inside, under the domain */
@@ -2151,10 +2151,10 @@ function pageCard(i){ return '<rect width="236" height="182" rx="16" fill="#fff"
 function studyPlate(o){
   const col=function(h,n,m){ return '<div class="hcol"><div class="hlb">'+h+' \u00b7 '+n+'</div>'+ourMap(m,196)+ourWalk(m,196)+'</div>'; };
   return cell({x:M,y:M,w:1792,h:952,hl:o.title,body:'<div class="pplN">'+o.n+' participants</div>'})+
-    '<div class="nobef"><b>'+o.dest+'</b><span>Before</span><em>Not measured</em><p>In 2010, Hills et al. also found the effect in the after alone.</p></div>'+
+    '<div class="nobef"><b>'+o.dest+'</b><span>Before</span><em>Not measured</em><p>Hills et al. (2010) also found the effect in the after alone. So we measured only the after.</p></div>'+
     '<div class="xarr" style="left:560px;top:612px;opacity:.3">'+arrowR()+'</div>'+
     cell({x:660,y:228,w:600,h:752,size:'col s frm c3 pan',hl:'Spatial search',
-      body:'<div class="hpair">'+col('Diffuse',o.nd,'d')+col('Clumpy',o.nc,'c')+'</div><div class="dur">'+o.dur+'</div>'})+
+      body:'<div class="hpair">'+col('Clumpy',o.nc,'c')+col('Diffuse',o.nd,'d')+'</div><div class="dur">'+o.dur+'</div>'})+
     '<div class="xarr" style="left:1260px;top:612px">'+arrowR()+'</div>'+
     cell({x:1360,y:228,w:452,h:752,size:'col s frm c6 pan',hl:o.dest,
       body:'<div class="hlb">After</div>'+stack3(o.card)+'<div class="dur">'+o.dur2+'</div>'})+
@@ -2173,6 +2173,7 @@ function stayAxis(o){
       '<text x="'+(e+120)+'" y="'+(y+12)+'" font-size="34" fill="#39414A" stroke="#F4F6F8" stroke-width="12" paint-order="stroke">next set</text>'; });
   return s+'<circle cx="'+L+'" cy="70" r="11" fill="#13171A"/><line x1="'+L+'" y1="70" x2="'+L+'" y2="'+B+'" stroke="#13171A" stroke-width="5"/></svg>';
 }
+function mwOurs(m,h,v){ return '<div class="hlb" style="font-size:38px;color:var(--ink)">'+h+'</div><div style="display:flex;gap:30px;margin-top:20px">'+ourMap(m,340)+ourWalk(m,340)+'</div><div style="display:flex;align-items:baseline;gap:18px;margin-top:22px"><b style="font-size:92px;font-weight:700;letter-spacing:-.04em;line-height:1">'+v+'</b><span style="font-size:32px;color:var(--mut)">of the time exploiting</span></div>'; }
 /* one short list inside a panel, the dots in the panel's own colour */
 function bl(items, col){
   return '<div class="blist" style="--bul:'+col+'">'+
@@ -2406,7 +2407,7 @@ const DECK=[
       '<div class="k"><b>Information search</b><span>from page to page</span></div></div>'+
       '<div class="fam b st" data-s="2"><h3>Internal search</h3>'+
       '<div class="d">The options are in your own mind. You have to come up with the next one.</div>'+
-      '<div class="k"><b>Memory search</b><span>from animal to animal</span></div>'+
+      '<div class="k"><b>Memory search</b><span>from word to word</span></div>'+
       '<div class="k"><b>Creative search</b><span>from idea to idea</span></div></div>'})+
   '<div class="pagefoot" style="top:1026px">Definition: Hills, Todd, Lazer, Redish &amp; Couzin (2015), <i>Trends in Cognitive Sciences, 19</i>(1), 46&ndash;54</div>'},
 
@@ -2453,12 +2454,12 @@ const DECK=[
   cell({x:M,y:M,w:1792,h:952,
     hl:'Spatial search already moves memory search',
     body:'<div class="dgm">'+transfer(1688,null,true,false,
-        'Lexical Search Task / Animals Task',true)+'</div>'+
+        'Anagram Task',true)+'</div>'+
       '<div class="st" data-s="1" style="position:absolute;left:52px;bottom:52px">'+
       '<div style="font-size:54px;font-weight:600;letter-spacing:-.02em">'+
         'Shown twice, and in small samples</div>'+
       '<div style="font-size:33px;color:var(--say);margin-top:12px">'+
-        'Two experiments in all: 41 participants in 2008 and 67 in 2010 '+
+        '41 participants in 2008 and 67 in 2010 '+
         '&nbsp;\u00b7&nbsp; Hills, Todd &amp; Goldstone</div></div>'})},
 
 /* The Spatial Foraging Game arenas and the Hills trajectories used to sit
@@ -2490,39 +2491,15 @@ const DECK=[
   cell({x:660,y:108,w:600,h:864,size:'col s frm c3 pan',
     hl:'Spatial search',
     body:'<div class="hpair">'+
-      '<div class="hcol"><div class="hlb">Diffuse</div>'+hillsArena('d',226)+
-        hillsTrace('d',226)+'</div>'+
       '<div class="hcol"><div class="hlb">Clumpy</div>'+hillsArena('c',226)+
         hillsTrace('c',226)+'</div>'+
+      '<div class="hcol"><div class="hlb">Diffuse</div>'+hillsArena('d',226)+
+        hillsTrace('d',226)+'</div>'+
       '</div>'})+
   '<div class="xarr st" data-s="1" style="left:1260px">'+arrowR()+'</div>'+
   cell({x:1360,y:108,w:452,h:864,size:'col s frm c6 pan st',attr:'data-s="1"',
     hl:'Memory search', body:'<div class="hlb">After</div>'})+
   '<div class="pagefoot" style="top:1026px">'+CIT.s2008+' \u00b7 repeated in 2010 with 67 people</div>'},
-
-{act:'search in memory', html:
-  cell({x:M,y:M,w:1792,h:952,size:'xl center',
-    body:'<div class="cdstage">'+
-      '<div class="burst" id="burst"></div>'+
-      '<div class="cd" id="cd">30</div>'+
-      '<div class="cdctl">'+
-        '<button class="cbtn go" id="cdgo" onclick="cdGo()" aria-label="start">'+
-          ICO.play+'</button>'+
-        '<button class="cbtn stop" id="cdstop" onclick="cdStop()" aria-label="stop and reset">'+
-          ICO.stop+'</button>'+
-      '</div></div>'})},
-
-{act:'from spatial search to internal search', html:
-  cell({x:M,y:M,w:1792,h:952,
-    hl:'<span style="max-width:1420px;display:inline-block">'+
-      'Memory search: listing animals</span>',
-    say:'<span style="max-width:1340px;display:inline-block">Listing animals is '+
-      'internal: the same explore and exploit, in memory rather than in '+
-      'space.</span>',
-    body:'<div style="position:absolute;left:52px;top:362px;width:1688px">'+
-      trackSVG(1688)+'</div>'+
-      '<img class="kbook" src="'+K_BOOKS+'" alt="searching memory" '+
-        'style="right:46px;top:34px;width:286px">'})},
 
 /* The same pair, after the audience has done the thirty seconds themselves.
    The small purple box of the first visit is now the task it stands for. */
@@ -2536,23 +2513,22 @@ const DECK=[
     hl:'Memory search',
     body:'<div class="hlb">Before</div>'+
       '<div class="lsw">'+letterSets()+'</div>'+
-      '<div class="role">the same search you just did with animals</div>'})+
+      '<div class="role" style="font-size:30px;font-weight:600;color:var(--ink)">Anagram Task</div>'})+
   '<div class="xarr" style="left:560px">'+arrowR()+'</div>'+
   cell({x:660,y:108,w:600,h:864,size:'col s frm c3 pan',
     hl:'Spatial search',
     body:'<div class="hpair">'+
-      '<div class="hcol"><div class="hlb">Diffuse</div>'+hillsArena('d',226)+
-        hillsTrace('d',226)+'</div>'+
       '<div class="hcol"><div class="hlb">Clumpy</div>'+hillsArena('c',226)+
         hillsTrace('c',226)+'</div>'+
+      '<div class="hcol"><div class="hlb">Diffuse</div>'+hillsArena('d',226)+
+        hillsTrace('d',226)+'</div>'+
       '</div>'})+
   '<div class="xarr" style="left:1260px">'+arrowR()+'</div>'+
   cell({x:1360,y:108,w:452,h:864,size:'col s frm c6 pan',
     hl:'Memory search',
     body:'<div class="hlb">After</div>'+
       '<div class="lsw">'+letterSets('post')+'</div>'+
-      '<div class="role" aria-hidden="true" style="visibility:hidden">the same '+
-        'search you just did with animals</div>'})+
+      '<div class="role" style="font-size:30px;font-weight:600;color:var(--ink)">Anagram Task</div>'})+
   '<div class="pagefoot" style="top:1026px">'+CIT.s2008+' \u00b7 repeated in 2010 with 67 people</div>'},
 
 /* What the original manipulation actually produced, on the two measures the
@@ -2704,9 +2680,8 @@ const DECK=[
 {act:'study 2 · the result', steps:1, html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'Study 2: Results',
-    say:'We predicted more switching in the diffuse condition. We found no '+
-      'significant difference. If anything, there were more switches in the '+
-      'clumpy condition.',
+    say:'We predicted more switching in diffuse. We found no '+
+      'significant difference.',
     vis:effectCI(1688, S2, 0.48, null, 74, 'N = 138 \u00b7 73 clumpy, 65 diffuse',
       true)})},
 
@@ -2731,15 +2706,13 @@ const DECK=[
 {act:'the manipulation worked', html:
   cell({x:M,y:M,w:1792,h:952,
     hl:'The manipulation worked',
-    say:'Inside the spatial task itself, the two environments produced completely '+
-      'different search.'})+
+    say:'The two maps led people to search very differently.'})+
   cell({x:108,y:348,w:830,h:624,size:'col s frm c3 pan',
-    body:mwPanel('d','Diffuse','14.7%')})+
+    body:mwOurs('c','Clumpy','53.5%')})+
   cell({x:982,y:348,w:830,h:624,size:'col s frm c3 pan',
-    body:mwPanel('c','Clumpy','53.5%')})+
+    body:mwOurs('d','Diffuse','14.7%')})+
   '<div class="pagefoot" style="top:1026px">d = 2.30 [1.86, 2.74] &nbsp;\u00b7&nbsp; '+
-  '72 clumpy and 60 diffuse, Study 2 &nbsp;\u00b7&nbsp; mean exploit bout 22.8 s '+
-  'against 10.4 s</div>'},
+  '72 clumpy and 60 diffuse, Study 2 &nbsp;\u00b7&nbsp; paths from a demonstration round</div>'},
 
 {act:'where that leaves us', html:
   cell({x:M,y:M,w:1792,h:952,size:'xl center vrd',
@@ -2787,7 +2760,7 @@ const DECK=[
       'before any data is collected, with the \u201Cbefore\u201D measurement back in.',
     body:'<div class="dgm low">'+transfer(1688,'memory',false)+'</div>'})+
   '<div class="pagefoot" style="top:1026px">'+CIT.s2010+' &nbsp;·&nbsp; '+
-  '67 participants, the same Lexical Search Task</div>'},
+  '67 participants, the same Anagram Task</div>'},
 
 {act:'who this is for', steps:4, html:
   photoCell({x:M,y:M,w:1792,h:952,shot:CANOPY_W,
@@ -2893,6 +2866,30 @@ const DECK=[
       330,[1.1,1,1])+
     '<div style="position:absolute;left:52px;right:52px;top:760px;font-size:29px;color:var(--say);line-height:1.4">We did look inside each condition of Study 2: 30 spatial measures against 6 Wikipedia measures, '+
     '72 and 60 people. None of the correlations survived correction.</div>')},
+
+{act:'backup \u00b7 thirty seconds of animals', html:
+  cell({x:M,y:M,w:1792,h:952,size:'xl center',
+    body:'<div class="bktag">BACKUP</div><div class="cdstage">'+
+      '<div class="burst" id="burst"></div>'+
+      '<div class="cd" id="cd">30</div>'+
+      '<div class="cdctl">'+
+        '<button class="cbtn go" id="cdgo" onclick="cdGo()" aria-label="start">'+
+          ICO.play+'</button>'+
+        '<button class="cbtn stop" id="cdstop" onclick="cdStop()" aria-label="stop and reset">'+
+          ICO.stop+'</button>'+
+      '</div></div>'})},
+
+{act:'backup \u00b7 listing animals', html:
+  cell({x:M,y:M,w:1792,h:952,
+    hl:'<span style="max-width:1420px;display:inline-block">'+
+      'Memory search: listing animals</span>',
+    say:'<span style="max-width:1340px;display:inline-block">Listing animals is '+
+      'internal: the same explore and exploit, in memory rather than in '+
+      'space.</span>',
+    body:'<div class="bktag" style="top:330px">BACKUP</div><div style="position:absolute;left:52px;top:362px;width:1688px">'+
+      trackSVG(1688)+'</div>'+
+      '<img class="kbook" src="'+K_BOOKS+'" alt="searching memory" '+
+        'style="right:46px;top:34px;width:286px">'})},
 
 {act:'backup \u00b7 how the algorithm works', steps:4, html:
   cell({x:M,y:M,w:1792,h:952,
